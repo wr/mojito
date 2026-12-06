@@ -1977,6 +1977,19 @@ footer {
   .nav-links { gap: 18px; }
   .nav-links a { font-size: 13px; }
   .brand span { display: none; }
+  /* Translated labels don't fit beside the download button on a phone, so the
+     top bar keeps only the language picker and the button. GitHub and Donate
+     are also linked further down the pages that show them here. */
+  .topbar .nav-links > a:not(.nav-cta) { display: none; }
+  .topbar { gap: 12px; }
+  .topbar .brand,
+  .lang-picker { flex-shrink: 0; }
+  /* A label that still doesn't fit ends in an ellipsis instead of wrapping
+     or pushing the page sideways. */
+  .topbar .nav-links,
+  .topbar .nav-cta { min-width: 0; }
+  .topbar .nav-cta { white-space: nowrap; }
+  .topbar .nav-cta span { overflow: hidden; text-overflow: ellipsis; }
   .picker { left: 12px; }
   .hero-card { min-height: 320px; }
   .carousel,
@@ -1986,6 +1999,15 @@ footer {
   .icon-label   { font-size: 10px; }
   .desktop-trash { width: 48px; }
   .trash-img    { height: 31px; }
+}
+
+/* Small phones (320px): the longest translations ("Für macOS herunterladen")
+   need the icon's room to fit without an ellipsis. */
+@media (max-width: 360px) {
+  .topbar { padding-inline: 16px; gap: 10px; }
+  .nav-links { gap: 10px; }
+  .topbar .nav-cta svg { display: none; }
+  .topbar .nav-links > .nav-cta { padding-inline: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
