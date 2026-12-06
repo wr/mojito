@@ -626,9 +626,23 @@
 /* The hub's card grid sits inside .prose, whose list padding would indent it. */
 .prose .guide-cards { padding: 0; }
 
-/* Guide footers carry six links; tighten the pill so it fits a phone. */
+/* Guide footers carry seven links, too many for one row on a phone, so they wrap. */
 @media (max-width: 520px) {
-  .guide-main ~ footer .footer-text-links { gap: 12px; padding: 0 10px; font-size: 12.5px; }
+  .guide-main ~ footer .footer-pill {
+    height: auto;
+    min-height: 44px;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    border-radius: 22px;
+  }
+  .guide-main ~ footer .footer-text-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+    padding: 0;
+    font-size: 13px;
+  }
 }
 
 /* ---------- copy button ---------- */
