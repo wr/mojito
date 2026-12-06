@@ -1855,13 +1855,54 @@ footer {
 
 .footer-text-links a:hover { color: rgba(0, 0, 0, 0.88); }
 
-/* Four icons and three links only just fit a phone; tighten so they still fit in English
-   (longer translations already ran past the edge and now run past it less). */
+/* On a phone the icons and links share one row while they fit (English does at 375px) and
+   wrap to two centred rows when a translation is longer. The hairline moves onto the links
+   as ::before, in the column gap; once the links wrap to their own row it lands outside the
+   padding box and overflow clips it, so its offset must stay larger than the pill's
+   padding-inline-start. It sits nearer the icons because their glyphs are inset in their
+   30px circles. */
 @media (max-width: 520px) {
-  .footer-socials { gap: 2px; padding: 0 2px; }
+  .footer-pill {
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 16px;
+    box-sizing: border-box;
+    max-width: 100%;
+    height: auto;
+    min-height: 44px;
+    padding-block: 6px;
+    padding-inline: 6px 10px;
+    border-radius: 22px;
+    overflow: hidden;
+  }
+  .footer-socials {
+    flex-grow: 1;
+    justify-content: center;
+    gap: 0;
+    padding: 0 2px;
+  }
+  .footer-socials li { display: flex; }
   .footer-socials a { width: 30px; height: 30px; }
-  .footer-pill-divider { margin: 0 10px; }
-  .footer-text-links { gap: 14px; padding: 0 10px 0 4px; }
+  .footer-pill-divider { display: none; }
+  .footer-pill-divider + .footer-text-links {
+    position: relative;
+    flex-grow: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+    min-height: 30px;
+    padding: 0;
+  }
+  .footer-pill-divider + .footer-text-links::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    inset-inline-start: -12px;
+    width: 0.5px;
+    height: 18px;
+    margin-top: -9px;
+    background: rgba(0, 0, 0, 0.12);
+  }
 }
 
 .copyright {
@@ -2087,7 +2128,8 @@ footer {
       0 1px 2px rgba(0, 0, 0, 0.30),
       0 10px 30px rgba(46, 184, 103, 0.11);
   }
-  .footer-pill-divider { background: rgba(255, 255, 255, 0.12); }
+  .footer-pill-divider,
+  .footer-pill-divider + .footer-text-links::before { background: rgba(255, 255, 255, 0.12); }
   .footer-socials a { color: rgba(255, 255, 255, 0.65); }
   .footer-socials a:hover {
     color: #fff;
