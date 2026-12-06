@@ -1855,6 +1855,15 @@ footer {
 
 .footer-text-links a:hover { color: rgba(0, 0, 0, 0.88); }
 
+/* Four icons and three links only just fit a phone; tighten so they still fit in English
+   (longer translations already ran past the edge and now run past it less). */
+@media (max-width: 520px) {
+  .footer-socials { gap: 2px; padding: 0 2px; }
+  .footer-socials a { width: 30px; height: 30px; }
+  .footer-pill-divider { margin: 0 10px; }
+  .footer-text-links { gap: 14px; padding: 0 10px 0 4px; }
+}
+
 .copyright {
   margin: 0;
   unicode-bidi: plaintext;
