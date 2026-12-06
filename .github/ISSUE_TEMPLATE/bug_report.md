@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Use this template to get help.
+about: Something in Mojito isn't working as it should.
 title: ''
 labels: bug
 assignees: ''
