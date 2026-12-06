@@ -133,6 +133,15 @@ struct AboutSettingsView: View {
             HStack(spacing: 8) {
                 Link("Website", destination: URL(string: "https://github.com/wr/mojito")!)
                     .font(.callout)
+                Text(verbatim: "·")
+                    .font(.callout)
+                    .foregroundStyle(.tertiary)
+                // Questions go to the Wells Workshop Discord; "Report an issue" above is for bugs.
+                // Verbatim because it's a brand name, so it stays out of the string catalog.
+                Link(destination: URL(string: "https://discord.gg/gACNgfyB7k")!) {
+                    Text(verbatim: "Discord")
+                }
+                .font(.callout)
                 if !copyright.isEmpty {
                     Text(verbatim: "·")
                         .font(.callout)

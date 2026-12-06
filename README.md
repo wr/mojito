@@ -47,6 +47,10 @@ Arrow keys pick, Return or Tab inserts, Esc dismisses. Type the closing colon (`
 - **Works in every app:** and skips the ones with their own shortcodes (Slack, Discord, Notion, GitHub), plus terminals and code editors. Edit the list in Settings → Exclusions.
 - **Speaks 19 languages:** with localized shortcodes in 14 of them, so `:fuego` works in Spanish.
 
+## Get help
+
+Questions? Ask in [Wells Workshop on Discord](https://discord.gg/gACNgfyB7k), where other Mojito users can help too. Found a bug or want a feature? Open an [issue](https://github.com/wr/mojito/issues) and paste in the debug info from Settings → About → Copy debug info.
+
 ## Privacy
 
 What you type stays on your Mac.
