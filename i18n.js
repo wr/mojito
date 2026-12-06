@@ -261,7 +261,10 @@
 
   // The menu is portaled to <body> (out of the backdrop-filtered .topbar so its
   // own backdrop-filter can actually blur the page), so position it under the
-  // button by hand — aligning its inline-end edge to the button's.
+  // button by hand — aligning its inline-end edge to the button's. On a phone
+  // the button sits too close to the far edge for that, so the menu is then
+  // pulled back inside the window. Call only while the menu is visible: the
+  // clamp needs its measured width.
   function positionMenu() {
     var r = btn.getBoundingClientRect();
     menu.style.top = (r.bottom + 8) + "px";
@@ -272,13 +275,19 @@
       menu.style.right = (window.innerWidth - r.right) + "px";
       menu.style.left = "auto";
     }
+    var m = menu.getBoundingClientRect();
+    var edge = 8, vw = document.documentElement.clientWidth;
+    if (m.left < edge || m.right > vw - edge) {
+      menu.style.left = Math.max(edge, Math.min(m.left, vw - edge - m.width)) + "px";
+      menu.style.right = "auto";
+    }
   }
 
   function openMenu() {
     if (menuOpen) return;
     menuOpen = true;
-    positionMenu();
     menu.hidden = false;
+    positionMenu();
     btn.setAttribute("aria-expanded", "true");
     var opts = menu.querySelectorAll('[role="option"]');
     for (var i = 0; i < opts.length; i++) {
