@@ -1,7 +1,7 @@
 /*
  * Mojito anonymous usage stats — Cloudflare Worker.
  *
- *   POST /ingest          one daily aggregate per install (no ID, IP discarded)
+ *   POST /ingest          one daily ping per install (no ID, IP discarded)
  *   GET  /api/stats.json  public marginal aggregates (the dataset *is* the page)
  *
  * Privacy posture:
@@ -88,6 +88,12 @@ async function ingest(request, env) {
 
   // Daily-active ping (the active-user signal — one per install per day).
   stmts.push(totalStmt(env, day, "active", 1));
+
+  // Every install pings, but only those sharing usage stats send `features`
+  // and the rest of the detail below. `sharing` counts those pings, so
+  // usage-derived figures have their own denominator instead of `active`.
+  const sharesUsage = !!body.features && typeof body.features === "object";
+  if (sharesUsage) stmts.push(totalStmt(env, day, "sharing", 1));
 
   // Pings from releases that predate the flags still count as `active` but
   // never set them; `usageReporting` (one per flag-carrying ping) lets the
@@ -224,7 +230,7 @@ async function stats(env) {
   const monthHi = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1) / 86_400_000;
 
   const [emoji, os, arch, lang, app, skin, features, totals, active30, active7,
-         eggs, qaActive7, favorites, topFav, usage] =
+         eggs, qaActive7, favorites, topFav, sharing7, usage] =
     await Promise.all([
       env.DB.prepare(
         `SELECT hexcode, SUM(count) c FROM emoji_daily WHERE day >= ?
@@ -261,6 +267,12 @@ async function stats(env) {
         `SELECT hexcode, SUM(count) c FROM favorite_daily WHERE day >= ?
          GROUP BY hexcode ORDER BY c DESC LIMIT 20`
       ).bind(win).all(),
+      // Installs sharing usage stats, same 7-complete-day window. Days before
+      // the `sharing` kind existed have no row and drop out of the mean.
+      env.DB.prepare(
+        `SELECT COALESCE(SUM(count), 0) c, COUNT(DISTINCT day) d
+         FROM totals_daily WHERE kind = 'sharing' AND day >= ? AND day < ?`
+      ).bind(activeLo, day).all(),
       env.DB.prepare(
         `SELECT
            COALESCE(SUM(CASE WHEN kind = 'new' THEN count END), 0) reported,
@@ -289,8 +301,9 @@ async function stats(env) {
     .map((k) => ({ feature: k, enabled: featMap[k].e, total: featMap[k].t,
                    pct: Math.round((featMap[k].e / featMap[k].t) * 100) }));
 
-  // macsSharingStats is 30-day person-days (kept for compat); avgDailyActive is
-  // the headline per-day mean over the last 7 complete UTC days.
+  // macsSharingStats is 30-day person-days of every ping (name kept for
+  // compat); avgDailyActive is the headline per-day mean over the last 7
+  // complete UTC days.
   const activeTotal = active30.results[0]?.c || 0;
   const a7Total = active7.results[0]?.c || 0;
   const a7Days = active7.results[0]?.d || 0;
@@ -300,6 +313,13 @@ async function stats(env) {
   const qaTotal = qaActive7.results[0]?.c || 0;
   const qaDays = qaActive7.results[0]?.d || 0;
   const avgQuickAccessActive = qaDays ? Math.round(qaTotal / qaDays) : 0;
+
+  // Per-day mean of installs sharing usage stats — the denominator for
+  // avgQuickAccessActive. Falls back to avgDailyActive until `sharing` has
+  // data, since before it every ping carried usage stats.
+  const shTotal = sharing7.results[0]?.c || 0;
+  const shDays = sharing7.results[0]?.d || 0;
+  const avgDailySharing = shDays ? Math.round(shTotal / shDays) : avgDailyActive;
 
   // Favorites adoption: share of reporting installs that pinned ≥1 favorite.
   let favWith = 0, favAll = 0;
@@ -315,6 +335,7 @@ async function stats(env) {
     activeWindow: { days: 7 },
     macsSharingStats: activeTotal,
     avgDailyActive,
+    avgDailySharing,
     avgQuickAccessActive,
     favoritesPinnedPct,
     // Exact unique-install counts from the usage flags — but only of installs

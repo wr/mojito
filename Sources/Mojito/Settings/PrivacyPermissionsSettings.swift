@@ -209,9 +209,6 @@ struct PrivacyDetailsSheet: View {
         }
         .frame(width: 500, height: ControlAccess.systemHasScopedGrants ? 620 : 560)
         .onAppear {
-            // Seeing the privacy sheet (with the stats toggle + anonymity
-            // explanation) satisfies the one-time stats-consent gate.
-            UserDefaults.standard.set(true, forKey: PrefsKey.telemetryConsentSeen)
             // The sheet otherwise opens with a focus ring on its first
             // button, which reads as a suggestion to press it. Tab still
             // reaches every control.

@@ -1,14 +1,14 @@
 import Foundation
 
-/// Accumulates the anonymous daily-aggregate deltas that `TelemetryUploader`
+/// Accumulates the anonymous usage-stats deltas that `TelemetryUploader`
 /// batches once a day. Every counter here stays local until an upload
 /// succeeds, at which point `clearPending()` resets it.
 ///
 /// These are plain statics that touch `UserDefaults` (thread-safe), so they're
 /// safe to call straight from the keystroke/insert path. Nothing recorded here
 /// is an identifier, a timestamp, or free text — just counts. The recording
-/// calls short-circuit when telemetry is disabled, so a user who opted out
-/// never even builds a local pending set.
+/// calls short-circuit when usage stats are off, so a user who turned them
+/// off never even builds a local pending set.
 enum TelemetryStore {
     private static var defaults: UserDefaults { .standard }
 
@@ -16,7 +16,8 @@ enum TelemetryStore {
     /// can't skew the public ranking. Anti-skew, not an identification control.
     static let perEmojiDailyCap = 100
 
-    /// Mirrors the uploader's gate: opt-out, default on.
+    /// Whether usage stats are shared: opt-out, default on. The daily base
+    /// ping is sent either way.
     static var isEnabled: Bool {
         (defaults.object(forKey: PrefsKey.telemetryEnabled) as? Bool) ?? true
     }

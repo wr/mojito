@@ -8,7 +8,7 @@ of the Xcode build.
 
 | Route | Who calls it | Notes |
 |-------|--------------|-------|
-| `POST /ingest` | Mojito.app, once a day | One anonymous aggregate per install. No identifier; the IP is never read or stored. |
+| `POST /ingest` | Mojito.app, once a day | One anonymous ping per install, with usage stats unless the install switched them off. No identifier; the IP is never read or stored. |
 | `GET /api/stats.json` | `mojito.wells.ee/stats` | Public marginal aggregates (CORS-allowed for the site). |
 
 Storage is per-UTC-day counters only (see `schema.sql`) — no per-request rows,

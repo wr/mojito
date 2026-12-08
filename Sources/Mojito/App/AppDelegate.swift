@@ -64,8 +64,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
             UserDefaults.standard.set(false, forKey: PrefsKey.arrowConversionEnabled)
         }
 
-        // Anonymous, consent-gated daily stats. Self-gates — a no-op until the
-        // user has seen the notice and left it enabled.
+        // Anonymous daily ping. Self-gates to once per UTC day.
         TelemetryUploader.shared.uploadIfDue()
         scheduleTelemetryFlush()
 
@@ -107,7 +106,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
             if permissions.control == .limited { engine.start() }
         } else {
             engine.start()
-            TelemetryConsent.presentIfNeeded()
         }
 
         NotificationCenter.default.publisher(for: .mojitoShouldShowOnboarding)
@@ -122,8 +120,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
                 self?.engine.start()
                 // Drop the onboarding fast-poll back to the baseline cadence.
                 self?.permissions.startMonitoring()
-                // First run reaches "running" here — surface the stats consent.
-                TelemetryConsent.presentIfNeeded()
             }
             .store(in: &observers)
 

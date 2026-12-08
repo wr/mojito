@@ -107,13 +107,9 @@ enum PrefsKey {
     static let priorCharacterPaletteEnabled    = "mojito.replaceSystemEmojiPicker.priorPaletteEnabled"
 
     // MARK: Anonymous usage statistics
-    /// Opt-out master switch. Default true, but nothing is sent until
-    /// `telemetryConsentSeen` is also true (Homebrew-style consent gate).
+    /// Opt-out switch for the usage stats (emoji counts, feature settings,
+    /// favorites). Default true. The daily base ping doesn't depend on it.
     static let telemetryEnabled        = "mojito.telemetry.enabled"
-    /// Flipped once the user has seen the one-time consent notice (or the
-    /// Privacy settings tab). Gates all uploads so nothing leaves the Mac
-    /// before disclosure.
-    static let telemetryConsentSeen    = "mojito.telemetry.consentSeen"
     /// UTC day number of the last successful upload — throttles to ≤1/day.
     static let telemetryLastUploadDay  = "mojito.telemetry.lastUploadDay"
     /// Daily-aggregate deltas, cleared on a successful upload. Per-emoji map

@@ -73,10 +73,6 @@ struct GeneralSettingsView: View {
                     }
                 }
                 .toggleStyle(.switch)
-                .onChange(of: telemetryEnabled) { _, _ in
-                    // Interacting with the toggle is itself the consent decision.
-                    UserDefaults.standard.set(true, forKey: PrefsKey.telemetryConsentSeen)
-                }
             }
 
             Section {
