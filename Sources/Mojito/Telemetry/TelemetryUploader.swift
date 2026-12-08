@@ -1,14 +1,15 @@
 import Foundation
 import os.log
 
-/// Builds and sends Mojito's once-a-day anonymous aggregate.
+/// Builds and sends Mojito's once-a-day anonymous ping.
 ///
-/// Gating (all must hold): telemetry enabled (opt-out, default on), the
-/// one-time consent notice has been seen, and we haven't already uploaded
-/// today (UTC). The payload carries no identifier and no timestamp; the
-/// server discards the IP. On a 2xx the pending deltas are cleared so the
-/// next day starts fresh. Failures are silent — the deltas survive and
-/// retry next launch. See mojito.wells.ee/stats.
+/// Every install sends the base ping (app version, coarse environment, the
+/// unique-install flags) once per UTC day. The usage stats ride along only
+/// while "Share anonymous usage stats" is on (default). The payload carries
+/// no identifier and no timestamp; the server discards the IP. On a 2xx the
+/// pending deltas are cleared so the next day starts fresh. Failures are
+/// silent — the deltas survive and retry next launch. See
+/// mojito.wells.ee/stats.
 @MainActor
 final class TelemetryUploader {
     static let shared = TelemetryUploader()
@@ -42,14 +43,12 @@ final class TelemetryUploader {
         let defaults = UserDefaults.standard
         let today = Self.utcDay()
         let lastUploadDay = defaults.integer(forKey: PrefsKey.telemetryLastUploadDay)
-        guard Self.uploadsEnabled,
-              !inFlight,
-              TelemetryStore.isEnabled,
-              defaults.bool(forKey: PrefsKey.telemetryConsentSeen),
-              lastUploadDay != today
-        else { return }
+        guard Self.uploadsEnabled, !inFlight, lastUploadDay != today else { return }
 
-        var payload = makePayload(pending: TelemetryStore.snapshotPending())
+        var payload = makePayload(
+            pending: TelemetryStore.snapshotPending(),
+            includeUsageStats: TelemetryStore.isEnabled
+        )
         payload["usage"] = Self.usageFlags(lastUploadDay: lastUploadDay, today: today)
         guard let body = try? JSONSerialization.data(withJSONObject: payload) else { return }
 
@@ -107,12 +106,20 @@ final class TelemetryUploader {
 
     // MARK: - Payload
 
-    private func makePayload(pending: TelemetryStore.Pending) -> [String: Any] {
+    /// The base ping is `v`, `app`, `os`, `arch` and `lang` (plus the `usage`
+    /// flags the caller adds). Everything else is usage stats, and the server
+    /// reads the presence of `features` as "this ping carries them".
+    func makePayload(pending: TelemetryStore.Pending, includeUsageStats: Bool) -> [String: Any] {
         var payload: [String: Any] = [
             "v": schemaVersion,
             "os": osMajor(),
             "arch": arch(),
             "lang": language(),
+        ]
+        if let app = appVersion() { payload["app"] = app }
+        guard includeUsageStats else { return payload }
+
+        let usageStats: [String: Any] = [
             "skinTone": UserDefaults.standard.string(forKey: PrefsKey.skinTone) ?? "default",
             "features": features(),
             "totals": [
@@ -124,7 +131,7 @@ final class TelemetryUploader {
             ],
             "eggs": pending.eggs,
         ]
-        if let app = appVersion() { payload["app"] = app }
+        payload.merge(usageStats) { _, new in new }
         // Quick Access favorites: how many of the 8 slots are pinned, plus the
         // pinned hexcodes for the public "top favorites" rollup. Hexcodes are
         // the same already-public emoji codepoints we send in `emoji`; symbol

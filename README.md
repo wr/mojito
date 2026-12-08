@@ -57,7 +57,7 @@ What you type stays on your Mac.
 
 - Keystrokes are never logged or uploaded, and password fields are ignored.
 - After `:::`, only your search words and country go to KLIPY.
-- Anonymous daily usage counts help guide what gets built. You're asked once, can opt out anytime, and the whole dataset is public at [mojito.wells.ee/stats](https://mojito.wells.ee/stats).
+- Mojito sends a small anonymous daily ping, plus usage counts you can turn off in Settings. The whole dataset is public at [mojito.wells.ee/stats](https://mojito.wells.ee/stats).
 
 Full details: [mojito.wells.ee/privacy](https://mojito.wells.ee/privacy).
 

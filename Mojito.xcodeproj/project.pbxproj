@@ -23,6 +23,7 @@
 		119AB156C660D1E5159A06CD /* CommandKeyLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C8E6316DB8AA96A48D7D5FA /* CommandKeyLayout.swift */; };
 		13A5B7C53702606B6868EB50 /* s05.bin in Resources */ = {isa = PBXBuildFile; fileRef = 9C90F0A490BC13D9CC5ADF90 /* s05.bin */; };
 		155360187C1F8C68452934E7 /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABF01308E9212227B8106776 /* SettingsWindowController.swift */; };
+		16157E958D89ADA83AE4B49C /* TelemetryPayloadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85C2CF019ACE20C9BBD4F90D /* TelemetryPayloadTests.swift */; };
 		19BEC88C7D1AFE4BAD6C0539 /* GifPickerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC98E3E280416083D33326C7 /* GifPickerViewModel.swift */; };
 		19F991C97D4BEC5232B710AF /* BrowserURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FB7AB3DB0E63AF30880FE66 /* BrowserURL.swift */; };
 		1A80F47103BB59733D6292B7 /* QuickAccessStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 964D290D66BB33D1F21333A0 /* QuickAccessStore.swift */; };
@@ -186,7 +187,6 @@
 		E9340C650BD416393A44ACC3 /* DockIconManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02F1996A3DED7A0A133E24C /* DockIconManager.swift */; };
 		EAF2B984187615EBAF67954E /* DiskOptimizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDDFF6254C8A58E63AC223D5 /* DiskOptimizer.swift */; };
 		ECC3936D06DC519BCE249F8D /* PermissionsCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2027256AFD59D65C41FAA2AD /* PermissionsCoordinator.swift */; };
-		EE298513CD9C097AD2AEA237 /* TelemetryConsent.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAD51C35233BDBC98AE0418B /* TelemetryConsent.swift */; };
 		EF12FA0699114C96BC4FEFC2 /* s09.bin in Resources */ = {isa = PBXBuildFile; fileRef = 4678DF22D8E1B41FC8359CF1 /* s09.bin */; };
 		EF68C901592CF3ACF08A344B /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = 8B43031B38814AF859998A56 /* KeyboardShortcuts */; };
 		EFCA5419E2CE5D16F2DE7DB3 /* AmbientEmoticonTableTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F36FC6BE9A109EAEE6A18CE1 /* AmbientEmoticonTableTests.swift */; };
@@ -310,6 +310,7 @@
 		7EE0400354B7B76C1E28F725 /* MojitoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MojitoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		80B08003428CEFA7AECC2E66 /* AppRelauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRelauncher.swift; sourceTree = "<group>"; };
 		83366C0C02EF9F599EC2B65A /* VideoBlob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoBlob.swift; sourceTree = "<group>"; };
+		85C2CF019ACE20C9BBD4F90D /* TelemetryPayloadTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryPayloadTests.swift; sourceTree = "<group>"; };
 		8616DAC09008096A70541CEE /* v12.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = v12.bin; sourceTree = "<group>"; };
 		877AFBCD3CD8EE7B154C73BD /* DefaultExclusions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultExclusions.swift; sourceTree = "<group>"; };
 		8792D3A9CA964FE06B29F30F /* PrideWave.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrideWave.swift; sourceTree = "<group>"; };
@@ -373,7 +374,6 @@
 		C876AD00FBA92A6CA56ABD95 /* s07.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = s07.bin; sourceTree = "<group>"; };
 		C95680766E7F3D9EEC81CC04 /* KlipyAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KlipyAPI.swift; sourceTree = "<group>"; };
 		CA63191496890C8C59C31610 /* spongebob-omfg.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = "spongebob-omfg.gif"; sourceTree = "<group>"; };
-		CAD51C35233BDBC98AE0418B /* TelemetryConsent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryConsent.swift; sourceTree = "<group>"; };
 		CB7ACE7E64FDA50492BD8570 /* WordleGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordleGame.swift; sourceTree = "<group>"; };
 		CC7FAA0B07F70AE965ACC79B /* TriggerMatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriggerMatcherTests.swift; sourceTree = "<group>"; };
 		CDB886D82441D68D2F815AD3 /* AppIconDev.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIconDev.icon; sourceTree = "<group>"; };
@@ -460,6 +460,7 @@
 				9E0C646543028E968FB6287E /* SeasonalGatesTests.swift */,
 				D74BDC060E2EAACF7A71A3A6 /* SkinToneTests.swift */,
 				E25EC50F4D58E03E218947DF /* SymbolsDatabaseTests.swift */,
+				85C2CF019ACE20C9BBD4F90D /* TelemetryPayloadTests.swift */,
 				E4A02F340415DE388061081C /* TelemetryUsageFlagsTests.swift */,
 				F335AAB3008F02F987CB8DC2 /* TriggerConfigStoreTests.swift */,
 				CC7FAA0B07F70AE965ACC79B /* TriggerMatcherTests.swift */,
@@ -645,7 +646,6 @@
 		99F596222650D0CE2403371E /* Telemetry */ = {
 			isa = PBXGroup;
 			children = (
-				CAD51C35233BDBC98AE0418B /* TelemetryConsent.swift */,
 				7CC88D13B457E17EBC5B68C5 /* TelemetryStore.swift */,
 				AEA05D792327D50DA2FCF35B /* TelemetryUploader.swift */,
 			);
@@ -1117,7 +1117,6 @@
 				62417E7F0AA71DEF9928E2B9 /* SynthRenderer.swift in Sources */,
 				492E99ABC57E92DE1DDE5A1E /* SystemEmojiPicker.swift in Sources */,
 				5EBE8D89D81DB7FF6AF09968 /* TadaSound.swift in Sources */,
-				EE298513CD9C097AD2AEA237 /* TelemetryConsent.swift in Sources */,
 				6CFD48A60F308CA1FCBF059A /* TelemetryStore.swift in Sources */,
 				9F550EAD8B9A90F2874E8F22 /* TelemetryUploader.swift in Sources */,
 				340DAC1A3E1A94B6CB4C21D1 /* TextInserter.swift in Sources */,
@@ -1168,6 +1167,7 @@
 				C025CD4AE30320C3FE69028A /* SeasonalGatesTests.swift in Sources */,
 				917B8512B30F3B6E8C9D2B8C /* SkinToneTests.swift in Sources */,
 				91A5F2A800EA1FC0700394EA /* SymbolsDatabaseTests.swift in Sources */,
+				16157E958D89ADA83AE4B49C /* TelemetryPayloadTests.swift in Sources */,
 				20024F5CE8551C80EBED5C12 /* TelemetryUsageFlagsTests.swift in Sources */,
 				9FE6DD159CABAE6FAC74E6BD /* TriggerConfigStoreTests.swift in Sources */,
 				C60E14A1170CE1823562E131 /* TriggerMatcherTests.swift in Sources */,
