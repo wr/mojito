@@ -58,7 +58,8 @@
     <tbody>
       <tr><td>Update check</td><td>Periodically, in the background</td><td>A request for <code>mojito.wells.ee/appcast.xml</code>. Updates download from GitHub.</td></tr>
       <tr><td>GIF search</td><td>Only after you type <code>:::</code> and a word</td><td>Your search words and your country, sent to KLIPY. No account, no device ID.</td></tr>
-      <tr><td>Usage stats</td><td>At most once a day, unless switched off</td><td>Anonymous counts of features and emoji. Never text, apps, sites, or an ID. All published at <a href="/stats">/stats</a>.</td></tr>
+      <tr><td>Daily ping</td><td>Once a day</td><td>Mojito version, macOS version, chip type, and language. No ID.</td></tr>
+      <tr><td>Usage stats</td><td>With the daily ping, unless switched off</td><td>Anonymous counts of features and emoji. Never text, apps, sites, or an ID. All published at <a href="/stats">/stats</a>.</td></tr>
       <tr><td>Anything else</td><td>Never</td><td>No analytics or crash-reporting libraries, no ads, no account. (Links you click open in your browser, and one hidden easter egg opens homestarrunner.com.)</td></tr>
     </tbody>
   </table>
@@ -99,14 +100,23 @@
   </ul>
   <p>None of it is the text you type. The closest is which emoji you use, your alias words, and, briefly, a GIF search word.</p>
 
-  <h2>Anonymous usage stats: exactly what’s sent</h2>
-  <p><strong>On by default</strong>, but nothing is sent until Mojito has shown a one-time notice; choose “Not now” there, or switch stats off any time. A report contains only this:</p>
+  <h2>The daily ping and usage stats: exactly what’s sent</h2>
+  <p>Mojito sends <strong>one anonymous ping a day</strong>, with no ID. Usage stats ride along with it. They’re <strong>on by default</strong>, and you can switch them off in Settings › General.</p>
   <div class="table-scroll">
   <table class="code-table text-first fit">
-    <thead><tr><th scope="col">Sent</th><th scope="col">Example</th></tr></thead>
+    <thead><tr><th scope="col">Daily ping (always sent)</th><th scope="col">Example</th></tr></thead>
     <tbody>
       <tr><td>Mojito version, macOS major version, chip type</td><td>1.10.0, macOS 27, Apple silicon</td></tr>
-      <tr><td>Your language and default skin tone</td><td>en, medium</td></tr>
+      <tr><td>Your language</td><td>en</td></tr>
+      <tr><td>Three yes/no answers worked out on your Mac, to count active users with no ID</td><td>New install? Used this week? This month?</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="table-scroll">
+  <table class="code-table text-first fit">
+    <thead><tr><th scope="col">Usage stats (can be switched off)</th><th scope="col">Example</th></tr></thead>
+    <tbody>
+      <tr><td>Your default skin tone</td><td>medium</td></tr>
       <tr><td>Which features are switched on (16 on/off flags)</td><td>GIF search on, arrows off</td></tr>
       <tr><td>Counts of emoji, symbols, GIFs, and emoticons inserted</td><td>42 emoji, 3 GIFs</td></tr>
       <tr><td>Which emoji you used, and how often (up to 300 emoji, each capped at 100)</td><td>🎉 × 7, ❤️ × 12</td></tr>
@@ -118,7 +128,6 @@
   <ul>
     <li><strong>Never sent:</strong> anything you type, apps or sites, GIF searches, aliases, timestamps, or any ID linking one day’s report to the next.</li>
     <li><strong>On the server:</strong> it never reads your IP address or device details, and stores only daily totals, all public at <a href="/stats">/stats</a>.</li>
-    <li><strong>Next release:</strong> three yes/no answers worked out on your Mac (new install? used this week? this month?), to count active users with no ID.</li>
   </ul>
 
   <h2>GIF search and KLIPY</h2>
@@ -134,7 +143,7 @@
   <h2>How to check all this yourself</h2>
   <ul>
     <li><strong>Read the code.</strong> The keyboard hook, field checks and network code are all <a href="https://github.com/wr/mojito">on GitHub</a>.</li>
-    <li><strong>Watch its connections</strong> with <a href="https://objective-see.org/products/lulu.html">LuLu</a>, Little Snitch, or <code>lsof -nP -i -a -c Mojito</code>: <code>mojito.wells.ee</code> and <code>github.com</code> (updates), <code>api.klipy.com</code> and KLIPY’s image servers (GIF search only), <code>stats.mojito.wells.ee</code> (at most daily).</li>
+    <li><strong>Watch its connections</strong> with <a href="https://objective-see.org/products/lulu.html">LuLu</a>, Little Snitch, or <code>lsof -nP -i -a -c Mojito</code>: <code>mojito.wells.ee</code> and <code>github.com</code> (updates), <code>api.klipy.com</code> and KLIPY’s image servers (GIF search only), <code>stats.mojito.wells.ee</code> (once a day).</li>
     <li><strong>Check the signature.</strong> Notarized by Apple, with signed updates and a checksum-pinned Homebrew cask.</li>
   </ul>
 
@@ -158,6 +167,7 @@
   <table class="code-table text-first nowrap-first">
     <thead><tr><th scope="col">Version</th><th scope="col">What changed</th></tr></thead>
     <tbody>
+      <tr><td>VERSION · DATE</td><td>Every install sends the daily ping. The one-time notice is gone, and the stats switch now covers usage stats only.</td></tr>
       <tr><td>1.10.0 · Oct 1, 2026</td><td>GIF search moved from GIPHY to KLIPY. No customer or device ID is sent.</td></tr>
       <tr><td>1.9.1 · Sep 22, 2026</td><td>Turns on accessibility support in Electron apps such as Slack, to find the cursor there.</td></tr>
       <tr><td>1.8.1 · Jul 22, 2026</td><td>Fields Mojito can’t identify are treated as off-limits, like password fields.</td></tr>
