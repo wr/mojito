@@ -122,8 +122,8 @@ final class FocusedElementCache {
     /// kAXErrorCannotComplete for its first seconds, so the first seed gets
     /// neither a focused element nor an observer — and with no observer no
     /// focus notification will ever correct it. Chromium also builds its tree
-    /// asynchronously after AXManualAccessibility is set and doesn't announce
-    /// the already-focused field once it's up. Either way only a re-read helps.
+    /// asynchronously once enabled (see `seed`) and doesn't announce the
+    /// already-focused field once it's up. Either way only a re-read helps.
     private static let seedRetryDelays: [TimeInterval] =
         [0.25, 0.5, 1] + Array(repeating: 2, count: 12)
 
@@ -262,15 +262,18 @@ final class FocusedElementCache {
             seeded = (ref as! AXUIElement)
         }
 
-        // Chromium/Electron apps (Slack, VS Code, Discord…) gate their AX tree
-        // behind AXManualAccessibility: until a client sets it the app exposes
-        // no focused element, so every trigger fails closed as "unknown →
-        // secure" (W-572). Only flip it when the read above came back empty —
-        // native apps hand back a focused element and never reach here, so we
-        // never touch them. Chromium builds the tree asynchronously, so an
-        // empty seed is retried (see `seedRetryDelays`).
+        // Chromium-based apps expose no focused element until a client asks for
+        // their AX tree, so every trigger would fail closed as "unknown →
+        // secure". Electron apps (Slack, VS Code…) turn it on when
+        // AXManualAccessibility is set; Chromium browsers (Chrome, Vivaldi…)
+        // don't implement that attribute and turn it on when a client reads
+        // the application's role instead. Only reached when the read above
+        // came back empty, so native apps are never touched. The tree builds
+        // asynchronously, so an empty seed is retried (see `seedRetryDelays`).
         if seeded == nil {
             AXUIElementSetAttributeValue(axApp, "AXManualAccessibility" as CFString, kCFBooleanTrue)
+            var role: AnyObject?
+            _ = AXUIElementCopyAttributeValue(axApp, kAXRoleAttribute as CFString, &role)
         }
 
         // Classify while we're already off the main thread and holding the app's
