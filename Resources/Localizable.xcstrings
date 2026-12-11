@@ -6190,13 +6190,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "انقر على الزر «تجاوز حمايات النظام»"
+            "value": "انقر على الزر «Override System Protections»"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klicke auf die Taste „Schutzfunktionen des Systems umgehen“"
+            "value": "Klicke auf die Taste „Override System Protections“"
           }
         },
         "en-GB": {
@@ -6208,13 +6208,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haz clic en el botón «Anular protecciones del sistema»"
+            "value": "Haz clic en el botón «Override System Protections»"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haz clic en el botón «Anular protecciones del sistema»"
+            "value": "Haz clic en el botón «Override System Protections»"
           }
         },
         "fa": {
@@ -6226,73 +6226,73 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cliquez sur le bouton « Ignorer les protections système »"
+            "value": "Cliquez sur le bouton « Override System Protections »"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לחץ על הכפתור ״עקיפת הגנות המערכת״"
+            "value": "לחץ על הכפתור ״Override System Protections״"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "‘सिस्टम सुरक्षाएँ ओवरराइड करें’ बटन पर क्लिक करें"
+            "value": "‘Override System Protections’ बटन पर क्लिक करें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fai clic sul pulsante «Ignora protezioni di sistema»"
+            "value": "Fai clic sul pulsante «Override System Protections»"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「システム保護を上書き」ボタンをクリックします"
+            "value": "「Override System Protections」ボタンをクリックします"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "‘시스템 보호 기능 오버라이드’ 버튼을 클릭하세요"
+            "value": "‘Override System Protections’ 버튼을 클릭하세요"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klik op de knop ‘Opheffing systeembeveiligingen’"
+            "value": "Klik op de knop ‘Override System Protections’"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kliknij przycisk „Obejście ochrony systemowej”"
+            "value": "Kliknij przycisk „Override System Protections”"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clique no botão “Ignorar Proteções do Sistema”"
+            "value": "Clique no botão “Override System Protections”"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нажмите кнопку «Обойти защиту системы»"
+            "value": "Нажмите кнопку «Override System Protections»"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "点按“覆盖系统保护”按钮"
+            "value": "点按“Override System Protections”按钮"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "點按「覆蓋系統防護」按鈕"
+            "value": "點按「Override System Protections」按鈕"
           }
         }
       }
@@ -12726,13 +12726,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Monitorización de entrada"
+            "value": "Monitorización de los dispositivos de entrada"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Monitoreo de entrada"
+            "value": "Monitorización de entrada"
           }
         },
         "fa": {
@@ -12744,7 +12744,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Surveillance des entrées"
+            "value": "Surveillance de l’entrée"
           }
         },
         "he": {
@@ -12762,7 +12762,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Monitoraggio dell'input"
+            "value": "Monitoraggio input"
           }
         },
         "ja": {
@@ -12780,7 +12780,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invoercontrole"
+            "value": "Invoer vastleggen"
           }
         },
         "pl": {
@@ -12792,7 +12792,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Monitoramento de Entrada"
+            "value": "Monitoração de Entrada"
           }
         },
         "ru": {
@@ -15182,13 +15182,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "افتح %@ الخصوصية والأمن ← %@ تجاوز حماية النظام والتطبيقات"
+            "value": "افتح %@ الخصوصية والأمن ← %@ System & App Protection Override"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne %@ Datenschutz & Sicherheit → %@ Umgehen von Schutzfunktionen für System und Apps"
+            "value": "Öffne %@ Datenschutz & Sicherheit → %@ System & App Protection Override"
           }
         },
         "en": {
@@ -15206,13 +15206,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre %@ Privacidad y seguridad → %@ Anulación de las protecciones del sistema y las apps"
+            "value": "Abre %@ Privacidad y seguridad → %@ System & App Protection Override"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre %@ Privacidad y seguridad → %@ Anular protección del sistema y de las apps"
+            "value": "Abre %@ Privacidad y seguridad → %@ System & App Protection Override"
           }
         },
         "fa": {
@@ -15224,73 +15224,73 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez %@ Confidentialité et sécurité → %@ Ignorer les protections du système et des apps"
+            "value": "Ouvrez %@ Confidentialité et sécurité → %@ System & App Protection Override"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "פתח %@ פרטיות ואבטחה ← %@ עקיפת הגנות המערכת והיישומים"
+            "value": "פתח %@ פרטיות ואבטחה ← %@ System & App Protection Override"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ गोपनीयता और सुरक्षा → %@ सिस्टम और ऐप सुरक्षा ओवरराइड खोलें"
+            "value": "%@ गोपनीयता और सुरक्षा → %@ System & App Protection Override खोलें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri %@ Privacy e sicurezza → %@ Ignora protezioni di sistema e app"
+            "value": "Apri %@ Privacy e sicurezza → %@ System & App Protection Override"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ プライバシーとセキュリティ → %@ システムとアプリの保護の上書き を開きます"
+            "value": "%@ プライバシーとセキュリティ → %@ System & App Protection Override を開きます"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 개인정보 보호 및 보안 → %@ 시스템 및 앱 보호 기능 오버라이드를 여세요"
+            "value": "%@ 개인정보 보호 및 보안 → %@ System & App Protection Override를 여세요"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open %@ Privacy en beveiliging → %@ Opheffing systeem- en appbeveiliging"
+            "value": "Open %@ Privacy en beveiliging → %@ System & App Protection Override"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz %@ Prywatność i ochrona → %@ Obejście ochrony systemowej i aplikacji"
+            "value": "Otwórz %@ Prywatność i ochrona → %@ System & App Protection Override"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abra %@ Privacidade e Segurança → %@ Ignorar Proteção do Sistema e dos Apps"
+            "value": "Abra %@ Privacidade e Segurança → %@ System & App Protection Override"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте %@ Конфиденциальность и безопасность → %@ Обход защиты системы и приложений"
+            "value": "Откройте %@ Конфиденциальность и безопасность → %@ System & App Protection Override"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 %@ 隐私与安全 → %@ 系统与App保护覆盖"
+            "value": "打开 %@ 隐私与安全 → %@ System & App Protection Override"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "打開 %@ 隱私權與安全性 → %@ 覆蓋系統與App防護"
+            "value": "打開 %@ 隱私權與安全性 → %@ System & App Protection Override"
           }
         }
       }
