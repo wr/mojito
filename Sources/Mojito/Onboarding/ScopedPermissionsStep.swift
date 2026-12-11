@@ -52,7 +52,7 @@ struct ScopedPermissionsStep: View {
                         step(
                             2,
                             done: added,
-                            title: "Click the \(plusIcon) button at the bottom of the list and choose \(name) in the file browser"
+                            title: "Click the \(plusIcon) button at the bottom of the list and choose \(name) under Recently Requested"
                         )
                         if control == .limited {
                             step(

@@ -6067,120 +6067,120 @@
         }
       }
     },
-    "Click the %@ button at the bottom of the list and choose %@ in the file browser": {
+    "Click the %@ button at the bottom of the list and choose %@ under Recently Requested": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "انقر على الزر %@ في أسفل القائمة، ثم اختر %@ في متصفح الملفات"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klicke unten in der Liste auf die Taste %@ und wähle im Dateibrowser %@ aus"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "new",
-            "value": "Click the %1$@ button at the bottom of the list and choose %2$@ in the file browser"
+            "value": "Click the %1$@ button at the bottom of the list and choose %2$@ under Recently Requested"
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Click the %@ button at the bottom of the list and choose %@ in the file browser"
+            "value": "Click the %@ button at the bottom of the list and choose %@ under Recently Requested"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke unten in der Liste auf die Taste %@ und wähle %@ unter „Zuletzt angefordert“ aus"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haz clic en el botón %@ de la parte inferior de la lista y elige %@ en el explorador de archivos"
+            "value": "Haz clic en el botón %@ de la parte inferior de la lista y elige %@ en «Solicitudes recientes»"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haz clic en el botón %@ de la parte inferior de la lista y elige %@ en el explorador de archivos"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "روی دکمه %@ در پایین فهرست کلیک کنید و در مرورگر فایل، %@ را انتخاب کنید"
+            "value": "Haz clic en el botón %@ de la parte inferior de la lista y elige %@ en «Solicitudes recientes»"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cliquez sur le bouton %@ en bas de la liste et choisissez %@ dans le navigateur de fichiers"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "לחץ על הכפתור %@ בתחתית הרשימה ובחר את %@ בדפדפן הקבצים"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सूची के नीचे %@ बटन पर क्लिक करें और फ़ाइल ब्राउज़र में %@ चुनें"
+            "value": "Cliquez sur le bouton %@ en bas de la liste et choisissez %@ sous « Demande récente »"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fai clic sul pulsante %@ in fondo all’elenco e scegli %@ nel browser dei file"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "リストの下部にある %@ ボタンをクリックし、ファイルブラウザで %@ を選択します"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "목록 하단의 %@ 버튼을 클릭하고 파일 브라우저에서 %@을(를) 선택하세요"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klik op de knop %@ onderaan de lijst en kies %@ in de bestandsbrowser"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kliknij przycisk %@ u dołu listy i wybierz %@ w przeglądarce plików"
+            "value": "Fai clic sul pulsante %@ in fondo all’elenco e scegli %@ in «Richieste recenti»"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clique no botão %@ na parte de baixo da lista e escolha %@ no navegador de arquivos"
+            "value": "Clique no botão %@ na parte de baixo da lista e escolha %@ em “Solicitações recentes”"
           }
         },
-        "ru": {
+        "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нажмите кнопку %@ внизу списка и выберите %@ в окне выбора файлов"
+            "value": "リストの下部にある %@ ボタンをクリックし、「最近の要求」で %@ を選択します"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "点按列表底部的 %@ 按钮，然后在文件浏览器中选择 %@"
+            "value": "点按列表底部的 %@ 按钮，然后在“Recently Requested”下选择 %@"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "點按列表底部的 %@ 按鈕，然後在檔案瀏覽器中選擇 %@"
+            "value": "點按列表底部的 %@ 按鈕，然後在「最近要求」下選擇 %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목록 하단의 %@ 버튼을 클릭하고 ‘Recently Requested’에서 %@을(를) 선택하세요"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सूची के नीचे %@ बटन पर क्लिक करें और ‘हालिया अनुरोधित’ में %@ चुनें"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите кнопку %@ внизу списка и выберите %@ в разделе «Недавно запрошено»"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kliknij przycisk %@ u dołu listy i wybierz %@ w sekcji „Ostatnie prośby”"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klik op de knop %@ onderaan de lijst en kies %@ onder ‘Recent aangevraagd’"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقر على الزر %@ في أسفل القائمة، ثم اختر %@ ضمن «مطلوبة مؤخرًا»"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "روی دکمه %@ در پایین فهرست کلیک کنید و %@ را از بخش «Recently Requested» انتخاب کنید"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לחץ על הכפתור %@ בתחתית הרשימה ובחר את %@ תחת ״בקשות אחרונות״"
           }
         }
       }

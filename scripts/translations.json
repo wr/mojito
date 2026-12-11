@@ -4760,26 +4760,6 @@
       "fa": "روی همه دکمه‌های قرمز OK کلیک کنید تا دکمه قرمز «Allow System & App Protection Override» فعال شود، سپس روی آن کلیک کنید",
       "he": "לחץ על כל כפתורי OK האדומים כדי להפעיל את הכפתור האדום ״Allow System & App Protection Override״, ולחץ עליו"
     },
-    "Click the %@ button at the bottom of the list and choose %@ in the file browser": {
-      "en-GB": "Click the %@ button at the bottom of the list and choose %@ in the file browser",
-      "de": "Klicke unten in der Liste auf die Taste %@ und wähle im Dateibrowser %@ aus",
-      "es": "Haz clic en el botón %@ de la parte inferior de la lista y elige %@ en el explorador de archivos",
-      "es-419": "Haz clic en el botón %@ de la parte inferior de la lista y elige %@ en el explorador de archivos",
-      "fr": "Cliquez sur le bouton %@ en bas de la liste et choisissez %@ dans le navigateur de fichiers",
-      "it": "Fai clic sul pulsante %@ in fondo all’elenco e scegli %@ nel browser dei file",
-      "pt-BR": "Clique no botão %@ na parte de baixo da lista e escolha %@ no navegador de arquivos",
-      "ja": "リストの下部にある %@ ボタンをクリックし、ファイルブラウザで %@ を選択します",
-      "zh-Hans": "点按列表底部的 %@ 按钮，然后在文件浏览器中选择 %@",
-      "zh-Hant": "點按列表底部的 %@ 按鈕，然後在檔案瀏覽器中選擇 %@",
-      "ko": "목록 하단의 %@ 버튼을 클릭하고 파일 브라우저에서 %@을(를) 선택하세요",
-      "hi": "सूची के नीचे %@ बटन पर क्लिक करें और फ़ाइल ब्राउज़र में %@ चुनें",
-      "ru": "Нажмите кнопку %@ внизу списка и выберите %@ в окне выбора файлов",
-      "pl": "Kliknij przycisk %@ u dołu listy i wybierz %@ w przeglądarce plików",
-      "nl": "Klik op de knop %@ onderaan de lijst en kies %@ in de bestandsbrowser",
-      "ar": "انقر على الزر %@ في أسفل القائمة، ثم اختر %@ في متصفح الملفات",
-      "fa": "روی دکمه %@ در پایین فهرست کلیک کنید و در مرورگر فایل، %@ را انتخاب کنید",
-      "he": "לחץ על הכפתור %@ בתחתית הרשימה ובחר את %@ בדפדפן הקבצים"
-    },
     "Click the Override System Protections button": {
       "en-GB": "Click the Override System Protections button",
       "de": "Klicke auf die Taste „Override System Protections“",
@@ -5639,6 +5619,26 @@
       "ar": "GIF",
       "fa": "GIF",
       "he": "GIF"
+    },
+    "Click the %@ button at the bottom of the list and choose %@ under Recently Requested": {
+      "en-GB": "Click the %@ button at the bottom of the list and choose %@ under Recently Requested",
+      "de": "Klicke unten in der Liste auf die Taste %@ und wähle %@ unter „Zuletzt angefordert“ aus",
+      "es": "Haz clic en el botón %@ de la parte inferior de la lista y elige %@ en «Solicitudes recientes»",
+      "es-419": "Haz clic en el botón %@ de la parte inferior de la lista y elige %@ en «Solicitudes recientes»",
+      "fr": "Cliquez sur le bouton %@ en bas de la liste et choisissez %@ sous « Demande récente »",
+      "it": "Fai clic sul pulsante %@ in fondo all’elenco e scegli %@ in «Richieste recenti»",
+      "pt-BR": "Clique no botão %@ na parte de baixo da lista e escolha %@ em “Solicitações recentes”",
+      "ja": "リストの下部にある %@ ボタンをクリックし、「最近の要求」で %@ を選択します",
+      "zh-Hans": "点按列表底部的 %@ 按钮，然后在“Recently Requested”下选择 %@",
+      "zh-Hant": "點按列表底部的 %@ 按鈕，然後在「最近要求」下選擇 %@",
+      "ko": "목록 하단의 %@ 버튼을 클릭하고 ‘Recently Requested’에서 %@을(를) 선택하세요",
+      "hi": "सूची के नीचे %@ बटन पर क्लिक करें और ‘हालिया अनुरोधित’ में %@ चुनें",
+      "ru": "Нажмите кнопку %@ внизу списка и выберите %@ в разделе «Недавно запрошено»",
+      "pl": "Kliknij przycisk %@ u dołu listy i wybierz %@ w sekcji „Ostatnie prośby”",
+      "nl": "Klik op de knop %@ onderaan de lijst en kies %@ onder ‘Recent aangevraagd’",
+      "ar": "انقر على الزر %@ في أسفل القائمة، ثم اختر %@ ضمن «مطلوبة مؤخرًا»",
+      "fa": "روی دکمه %@ در پایین فهرست کلیک کنید و %@ را از بخش «Recently Requested» انتخاب کنید",
+      "he": "לחץ על הכפתור %@ בתחתית הרשימה ובחר את %@ תחת ״בקשות אחרונות״"
     }
   }
 }
