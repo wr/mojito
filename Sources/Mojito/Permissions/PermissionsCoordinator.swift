@@ -152,6 +152,14 @@ final class PermissionsCoordinator: ObservableObject {
         }
     }
 
+    /// For systems with scoped grants. The request shows no dialog there, but
+    /// it lists the app under Recently Requested in the + menu of the
+    /// override pane, so the user can pick it without the file browser.
+    func openControlSettings() {
+        promptAccessibility()
+        openAccessibilitySettings()
+    }
+
     func openInputMonitoringSettings() {
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
             NSWorkspace.shared.open(url)

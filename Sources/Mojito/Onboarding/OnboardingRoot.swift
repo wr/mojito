@@ -89,7 +89,7 @@ struct OnboardingRoot: View {
                 ScopedPermissionsStep(
                     control: permissions.control,
                     inputMonitoringGranted: permissions.inputMonitoring,
-                    openControlSettings: permissions.openAccessibilitySettings,
+                    openControlSettings: permissions.openControlSettings,
                     openInputMonitoringSettings: {
                         // Asking first can add the row to the list.
                         _ = permissions.promptInputMonitoring()

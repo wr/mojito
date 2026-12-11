@@ -13,7 +13,7 @@ struct PrivacyPermissionsSettingsView: View {
             Section("Permissions") {
                 if ControlAccess.systemHasScopedGrants {
                     if permissions.control == .limited {
-                        LimitedAccessNotice(openSettings: permissions.openAccessibilitySettings)
+                        LimitedAccessNotice(openSettings: permissions.openControlSettings)
                             .listRowInsets(EdgeInsets(top: 6, leading: 6, bottom: 6, trailing: 6))
                     }
                     permissionRow(
@@ -21,7 +21,7 @@ struct PrivacyPermissionsSettingsView: View {
                         detail: "Watches for triggers, finds your text cursor and types the emoji.",
                         granted: permissions.control.isUsable,
                         actionTitle: "Open Settings",
-                        onAction: permissions.openAccessibilitySettings
+                        onAction: permissions.openControlSettings
                     )
                 } else {
                     permissionRow(
