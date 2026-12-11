@@ -6190,13 +6190,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "انقر على جميع أزرار OK الحمراء لتفعيل الزر الأحمر «Allow System & App Protection Override»، ثم انقر عليه"
+            "value": "انقر على جميع أزرار «موافق» الحمراء لتفعيل الزر الأحمر «السماح بتجاوز حمايات النظام والتطبيقات»، ثم انقر عليه"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klicke alle roten OK-Tasten an, um die rote Taste „Allow System & App Protection Override“ zu aktivieren, und klicke dann darauf"
+            "value": "Klicke auf alle roten OK-Tasten und dann auf die nun aktive rote Taste „Umgehen der Schutzfunktionen für System und Apps erlauben“"
           }
         },
         "en-GB": {
@@ -6208,13 +6208,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haz clic en todos los botones OK rojos para activar el botón rojo «Allow System & App Protection Override» y haz clic en él"
+            "value": "Haz clic en todos los botones «Aceptar» rojos para activar el botón rojo «Permitir anular las protecciones del sistema y las apps» y haz clic en él"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haz clic en todos los botones OK rojos para activar el botón rojo «Allow System & App Protection Override» y haz clic en él"
+            "value": "Haz clic en todos los botones OK rojos para activar el botón rojo «Permitir anular la protección del sistema y de las apps» y haz clic en él"
           }
         },
         "fa": {
@@ -6226,73 +6226,73 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cliquez sur tous les boutons OK rouges pour activer le bouton rouge « Allow System & App Protection Override », puis cliquez dessus"
+            "value": "Cliquez sur tous les boutons OK rouges, puis sur le bouton rouge activé « Permettre d’ignorer les protections du système et des apps »"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לחץ על כל כפתורי OK האדומים כדי להפעיל את הכפתור האדום ״Allow System & App Protection Override״, ולחץ עליו"
+            "value": "לחץ על כל כפתורי ״אישור״ האדומים כדי להפעיל את הכפתור האדום ״אישור עקיפת הגנות המערכת והיישומים״, ולחץ עליו"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सभी लाल OK बटनों पर क्लिक करें ताकि लाल ‘Allow System & App Protection Override’ बटन चालू हो जाए, फिर उस पर क्लिक करें"
+            "value": "सभी लाल ‘ठीक’ बटनों पर क्लिक करें ताकि लाल ‘सिस्टम और ऐप सुरक्षा ओवरराइड की अनुमति दें’ बटन चालू हो जाए, फिर उस पर क्लिक करें"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fai clic su tutti i pulsanti OK rossi per attivare il pulsante rosso «Allow System & App Protection Override», poi fai clic su di esso"
+            "value": "Fai clic su tutti i pulsanti OK rossi per attivare il pulsante rosso «Consenti di ignorare le protezioni di sistema e app», poi fai clic su di esso"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "赤い OK ボタンをすべてクリックして、赤い「Allow System & App Protection Override」ボタンを有効にしてから、そのボタンをクリックします"
+            "value": "赤い OK ボタンをすべてクリックして、赤い「システムとアプリの保護の上書きを許可」ボタンを有効にしてから、そのボタンをクリックします"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "빨간색 OK 버튼을 모두 클릭해 빨간색 ‘Allow System & App Protection Override’ 버튼을 활성화한 다음 클릭하세요"
+            "value": "빨간색 ‘확인’ 버튼을 모두 클릭해 빨간색 ‘시스템 및 앱 보호 기능 오버라이드’ 허용 버튼을 활성화한 다음 클릭하세요"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klik op alle rode OK-knoppen om de rode knop ‘Allow System & App Protection Override’ in te schakelen en klik erop"
+            "value": "Klik op alle rode OK-knoppen om de rode knop “Sta 'Opheffing systeem- en appbeveiliging' toe” in te schakelen en klik erop"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kliknij wszystkie czerwone przyciski OK, aby włączyć czerwony przycisk „Allow System & App Protection Override”, a następnie kliknij go"
+            "value": "Kliknij wszystkie czerwone przyciski OK, a potem aktywny już czerwony przycisk „Pozwól na obchodzenie ochrony systemowej i aplikacji”"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clique em todos os botões OK vermelhos para ativar o botão vermelho “Allow System & App Protection Override” e clique nele"
+            "value": "Clique em todos os botões OK vermelhos para ativar o botão vermelho “Permitir Anulação da Proteção do Sistema e dos Apps” e clique nele"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нажмите все красные кнопки «OK», чтобы включить красную кнопку «Allow System & App Protection Override», и нажмите её"
+            "value": "Нажмите все красные кнопки «OK», чтобы включить красную кнопку «Разрешить обход защиты системы и приложений», и нажмите её"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "点按所有红色的“OK”按钮，以启用红色的“Allow System & App Protection Override”按钮，然后点按它"
+            "value": "点按所有红色的“好”按钮，以启用红色的“允许系统与App保护覆盖”按钮，然后点按它"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "點按所有紅色的「OK」按鈕，以啟用紅色的「Allow System & App Protection Override」按鈕，然後點按它"
+            "value": "點按所有紅色的「好」按鈕，以啟用紅色的「允許覆蓋系統與App防護」按鈕，然後點按它"
           }
         }
       }
@@ -12726,13 +12726,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Monitorización de entrada"
+            "value": "Monitorización de los dispositivos de entrada"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Monitoreo de entrada"
+            "value": "Monitorización de entrada"
           }
         },
         "fa": {
@@ -12744,7 +12744,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Surveillance des entrées"
+            "value": "Surveillance de l’entrée"
           }
         },
         "he": {
@@ -12762,7 +12762,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Monitoraggio dell'input"
+            "value": "Monitoraggio input"
           }
         },
         "ja": {
@@ -12780,7 +12780,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invoercontrole"
+            "value": "Invoer vastleggen"
           }
         },
         "pl": {
@@ -12792,7 +12792,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Monitoramento de Entrada"
+            "value": "Monitoração de Entrada"
           }
         },
         "ru": {
@@ -12820,13 +12820,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تمت إضافته عبر «اختيار التطبيقات». احذف %@ من القائمة، وأضفه مرة أخرى، ثم اختر «Override System Protections»."
+            "value": "تمت إضافته عبر «اختيار التطبيقات». احذف %@ من القائمة، وأضفه مرة أخرى، ثم اختر «تجاوز حمايات النظام»."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Es wurde über „Apps“ hinzugefügt. Entferne %@ aus der Liste, füge es erneut hinzu und wähle „Override System Protections“."
+            "value": "Es wurde über „Apps“ hinzugefügt. Entferne %@ aus der Liste, füge es erneut hinzu und wähle „Schutzfunktionen des Systems umgehen“."
           }
         },
         "en-GB": {
@@ -12838,13 +12838,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se añadió con «Seleccionar apps». Elimina %@ de la lista, vuelve a añadirlo y elige «Override System Protections»."
+            "value": "Se añadió con «Seleccionar apps». Elimina %@ de la lista, vuelve a añadirlo y elige «Anular protecciones del sistema»."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se agregó con «Elegir apps». Quita %@ de la lista, vuelve a agregarlo y elige «Override System Protections»."
+            "value": "Se agregó con «Elegir apps». Quita %@ de la lista, vuelve a agregarlo y elige «Anular protecciones del sistema»."
           }
         },
         "fa": {
@@ -12856,73 +12856,73 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il a été ajouté avec « Choisir des apps ». Retirez %@ de la liste, ajoutez-le à nouveau et choisissez « Override System Protections »."
+            "value": "Il a été ajouté avec « Choisir des apps ». Retirez %@ de la liste, ajoutez-le à nouveau et choisissez « Ignorer les protections système »."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הוא נוסף דרך ״בחירת יישומים״. הסר את %@ מהרשימה, הוסף אותו שוב ובחר ״Override System Protections״."
+            "value": "הוא נוסף דרך ״בחירת יישומים״. הסר את %@ מהרשימה, הוסף אותו שוב ובחר ״עקיפת הגנות המערכת״."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इसे ‘ऐप्स चुनें’ से जोड़ा गया था। सूची से %@ हटाएँ, उसे फिर से जोड़ें और ‘Override System Protections’ चुनें।"
+            "value": "इसे ‘ऐप्स चुनें’ से जोड़ा गया था। सूची से %@ हटाएँ, उसे फिर से जोड़ें और ‘सिस्टम सुरक्षाएँ ओवरराइड करें’ चुनें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "È stato aggiunto con «Scegli app». Rimuovi %@ dall’elenco, aggiungilo di nuovo e scegli «Override System Protections»."
+            "value": "È stato aggiunto con «Scegli app». Rimuovi %@ dall’elenco, aggiungilo di nuovo e scegli «Ignora protezioni di sistema»."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「アプリを選択」で追加されています。リストから %@ を削除して追加し直し、「Override System Protections」を選択してください。"
+            "value": "「アプリを選択」で追加されています。リストから %@ を削除して追加し直し、「システム保護を上書き」を選択してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "‘앱 선택’으로 추가되었습니다. 목록에서 %@을(를) 제거하고 다시 추가한 다음 ‘Override System Protections’를 선택하세요."
+            "value": "‘앱 선택’으로 추가되었습니다. 목록에서 %@을(를) 제거하고 다시 추가한 다음 ‘시스템 보호 기능 오버라이드’를 선택하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Het is toegevoegd met ‘Kies apps’. Verwijder %@ uit de lijst, voeg het opnieuw toe en kies ‘Override System Protections’."
+            "value": "Het is toegevoegd met ‘Kies apps’. Verwijder %@ uit de lijst, voeg het opnieuw toe en kies ‘Opheffing systeembeveiligingen’."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Został dodany przez „Wybierz aplikacje”. Usuń %@ z listy, dodaj go ponownie i wybierz „Override System Protections”."
+            "value": "Został dodany przez „Wybierz aplikacje”. Usuń %@ z listy, dodaj go ponownie i wybierz „Obejście ochrony systemowej”."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ele foi adicionado com “Escolher Apps”. Remova o %@ da lista, adicione-o novamente e escolha “Override System Protections”."
+            "value": "Ele foi adicionado com “Escolher Apps”. Remova o %@ da lista, adicione-o novamente e escolha “Ignorar Proteções do Sistema”."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Он был добавлен через «Выбор приложений». Удалите %@ из списка, добавьте снова и выберите «Override System Protections»."
+            "value": "Он был добавлен через «Выбор приложений». Удалите %@ из списка, добавьте снова и выберите «Обойти защиту системы»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "它是通过“选取App”添加的。请从列表中移除 %@，重新添加，然后选择“Override System Protections”。"
+            "value": "它是通过“选取App”添加的。请从列表中移除 %@，重新添加，然后选择“覆盖系统保护”。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "它是透過「選擇App」加入的。請從列表中移除 %@，重新加入，然後選擇「Override System Protections」。"
+            "value": "它是透過「選擇App」加入的。請從列表中移除 %@，重新加入，然後選擇「覆蓋系統防護」。"
           }
         }
       }
@@ -15094,7 +15094,7 @@
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre %@ Privacidad y seguridad → %@ Monitoreo de entrada, haz clic en el botón %@ y elige %@"
+            "value": "Abre %@ Privacidad y seguridad → %@ Monitorización de entrada, haz clic en el botón %@ y elige %@"
           }
         },
         "fa": {
@@ -19116,13 +19116,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "احذف %@ من القائمة، وأضفه مرة أخرى، ثم انقر على «Override System Protections»."
+            "value": "احذف %@ من القائمة، وأضفه مرة أخرى، ثم انقر على «تجاوز حمايات النظام»."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Entferne %@ aus der Liste, füge es erneut hinzu und klicke auf „Override System Protections“."
+            "value": "Entferne %@ aus der Liste, füge es erneut hinzu und klicke auf „Schutzfunktionen des Systems umgehen“."
           }
         },
         "en-GB": {
@@ -19134,13 +19134,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elimina %@ de la lista, vuelve a añadirlo y haz clic en «Override System Protections»."
+            "value": "Elimina %@ de la lista, vuelve a añadirlo y haz clic en «Anular protecciones del sistema»."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quita %@ de la lista, vuelve a agregarlo y haz clic en «Override System Protections»."
+            "value": "Quita %@ de la lista, vuelve a agregarlo y haz clic en «Anular protecciones del sistema»."
           }
         },
         "fa": {
@@ -19152,73 +19152,73 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retirez %@ de la liste, ajoutez-le à nouveau et cliquez sur « Override System Protections »."
+            "value": "Retirez %@ de la liste, ajoutez-le à nouveau et cliquez sur « Ignorer les protections système »."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הסר את %@ מהרשימה, הוסף אותו שוב ולחץ על ״Override System Protections״."
+            "value": "הסר את %@ מהרשימה, הוסף אותו שוב ולחץ על ״עקיפת הגנות המערכת״."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सूची से %@ हटाएँ, उसे फिर से जोड़ें और ‘Override System Protections’ पर क्लिक करें।"
+            "value": "सूची से %@ हटाएँ, उसे फिर से जोड़ें और ‘सिस्टम सुरक्षाएँ ओवरराइड करें’ पर क्लिक करें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rimuovi %@ dall’elenco, aggiungilo di nuovo e fai clic su «Override System Protections»."
+            "value": "Rimuovi %@ dall’elenco, aggiungilo di nuovo e fai clic su «Ignora protezioni di sistema»."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "リストから %@ を削除して追加し直し、「Override System Protections」をクリックしてください。"
+            "value": "リストから %@ を削除して追加し直し、「システム保護を上書き」をクリックしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "목록에서 %@을(를) 제거하고 다시 추가한 다음 ‘Override System Protections’를 클릭하세요."
+            "value": "목록에서 %@을(를) 제거하고 다시 추가한 다음 ‘시스템 보호 기능 오버라이드’를 클릭하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verwijder %@ uit de lijst, voeg het opnieuw toe en klik op ‘Override System Protections’."
+            "value": "Verwijder %@ uit de lijst, voeg het opnieuw toe en klik op ‘Opheffing systeembeveiligingen’."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usuń %@ z listy, dodaj go ponownie i kliknij „Override System Protections”."
+            "value": "Usuń %@ z listy, dodaj go ponownie i kliknij „Obejście ochrony systemowej”."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remova o %@ da lista, adicione-o novamente e clique em “Override System Protections”."
+            "value": "Remova o %@ da lista, adicione-o novamente e clique em “Ignorar Proteções do Sistema”."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Удалите %@ из списка, добавьте снова и нажмите «Override System Protections»."
+            "value": "Удалите %@ из списка, добавьте снова и нажмите «Обойти защиту системы»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请从列表中移除 %@，重新添加，然后点按“Override System Protections”。"
+            "value": "请从列表中移除 %@，重新添加，然后点按“覆盖系统保护”。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請從列表中移除 %@，重新加入，然後點按「Override System Protections」。"
+            "value": "請從列表中移除 %@，重新加入，然後點按「覆蓋系統防護」。"
           }
         }
       }
@@ -24280,13 +24280,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "System & App Protection Override"
+            "value": "تجاوز حماية النظام والتطبيقات"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "System & App Protection Override"
+            "value": "Umgehen von Schutzfunktionen für System und Apps"
           }
         },
         "en-GB": {
@@ -24298,13 +24298,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "System & App Protection Override"
+            "value": "Anulación de las protecciones del sistema y las apps"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "System & App Protection Override"
+            "value": "Anular protección del sistema y de las apps"
           }
         },
         "fa": {
@@ -24316,73 +24316,73 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "System & App Protection Override"
+            "value": "Ignorer les protections du système et des apps"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "System & App Protection Override"
+            "value": "עקיפת הגנות המערכת והיישומים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "System & App Protection Override"
+            "value": "सिस्टम और ऐप सुरक्षा ओवरराइड"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "System & App Protection Override"
+            "value": "Ignora protezioni di sistema e app"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "System & App Protection Override"
+            "value": "システムとアプリの保護の上書き"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "System & App Protection Override"
+            "value": "시스템 및 앱 보호 기능 오버라이드"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "System & App Protection Override"
+            "value": "Opheffing systeem- en appbeveiliging"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "System & App Protection Override"
+            "value": "Obejście ochrony systemowej i aplikacji"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "System & App Protection Override"
+            "value": "Ignorar Proteção do Sistema e dos Apps"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "System & App Protection Override"
+            "value": "Обход защиты системы и приложений"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "System & App Protection Override"
+            "value": "系统与App保护覆盖"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "System & App Protection Override"
+            "value": "覆蓋系統與App防護"
           }
         }
       }
