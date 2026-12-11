@@ -28,7 +28,7 @@ struct ScopedPermissionsStep: View {
     var body: some View {
         VStack(spacing: OnboardingHeader.contentSpacing) {
             OnboardingHeader(
-                systemImage: "lock.shield",
+                systemImage: "accessibility.fill",
                 title: "\(name) needs your permission",
                 subtitle: "The steps below are required to use \(name)."
             )
@@ -42,7 +42,7 @@ struct ScopedPermissionsStep: View {
                         step(
                             1,
                             done: added || openedControlSettings,
-                            title: "Open \(privacyIcon) Privacy & Security → \(overrideIcon) System & App Protection Override",
+                            title: "Open \(overrideIcon) System & App Protection Override",
                             actionTitle: overridden ? nil : "Open Settings",
                             action: {
                                 openedControlSettings = true
@@ -52,7 +52,7 @@ struct ScopedPermissionsStep: View {
                         step(
                             2,
                             done: added,
-                            title: "Click the \(plusIcon) button at the bottom of the list and choose \(name) under Recently Requested"
+                            title: "Click \(plusIcon) and choose \(name) under Recently Requested"
                         )
                         if control == .limited {
                             step(
@@ -66,7 +66,7 @@ struct ScopedPermissionsStep: View {
                             step(
                                 3,
                                 done: overridden,
-                                title: "Click the Override System Protections button",
+                                title: "Click **Override System Protections**",
                                 detail: "Don't click Choose Apps — \(name) will not work with app-level permissions."
                             )
                         }

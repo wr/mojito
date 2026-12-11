@@ -5843,6 +5843,236 @@
         }
       }
     },
+    "Click %@ and choose %@ under Recently Requested": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Click %1$@ and choose %2$@ under Recently Requested"
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click %@ and choose %@ under Recently Requested"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke auf %@ und wähle %@ unter „Zuletzt angefordert“"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en %@ y elige %@ en «Solicitudes recientes»"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en %@ y elige %@ en «Solicitudes recientes»"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur %@ et choisissez %@ sous « Demande récente »"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fai clic su %@ e scegli %@ in «Richieste recenti»"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clique em %@ e escolha %@ em “Solicitações recentes”"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ をクリックし、「最近の要求」で %@ を選択します"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按 %@，然后在“Recently Requested”下选择 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點按 %@，然後在「最近要求」下選擇 %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 버튼을 클릭하고 ‘Recently Requested’에서 %@을(를) 선택하세요"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ पर क्लिक करें और ‘हालिया अनुरोधित’ में %@ चुनें"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите %@ и выберите %@ в разделе «Недавно запрошено»"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kliknij %@ i wybierz %@ w sekcji „Ostatnie prośby”"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klik op %@ en kies %@ onder ‘Recent aangevraagd’"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقر على %@، ثم اختر %@ ضمن «مطلوبة مؤخرًا»"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "روی %@ کلیک کنید و %@ را از بخش «Recently Requested» انتخاب کنید"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לחץ על %@ ובחר את %@ תחת ״בקשות אחרונות״"
+          }
+        }
+      }
+    },
+    "Click **Override System Protections**": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click **Override System Protections**"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke auf **Schutzfunktionen des Systems umgehen**"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en **Anular protecciones del sistema**"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en **Anular protecciones del sistema**"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur **Ignorer les protections système**"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fai clic su **Ignora protezioni di sistema**"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clique em **Ignorar Proteções do Sistema**"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**システム保護を上書き** をクリックします"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按 **覆盖系统保护**"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點按 **覆蓋系統防護**"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**시스템 보호 기능 오버라이드**를 클릭하세요"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**सिस्टम सुरक्षाएँ ओवरराइड करें** पर क्लिक करें"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите **Обойти защиту системы**"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kliknij **Obejście ochrony systemowej**"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klik op **Opheffing systeembeveiligingen**"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقر على **تجاوز حمايات النظام**"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "روی **Override System Protections** کلیک کنید"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לחץ על **עקיפת הגנות המערכת**"
+          }
+        }
+      }
+    },
     "Click a slot to pin a specific emoji or symbol.": {
       "localizations": {
         "ar": {
@@ -6063,236 +6293,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "點按所有紅色的「OK」按鈕，以啟用紅色的「Allow System & App Protection Override」按鈕，然後點按它"
-          }
-        }
-      }
-    },
-    "Click the %@ button at the bottom of the list and choose %@ under Recently Requested": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "Click the %1$@ button at the bottom of the list and choose %2$@ under Recently Requested"
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Click the %@ button at the bottom of the list and choose %@ under Recently Requested"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klicke unten in der Liste auf die Taste %@ und wähle %@ unter „Zuletzt angefordert“ aus"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Haz clic en el botón %@ de la parte inferior de la lista y elige %@ en «Solicitudes recientes»"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Haz clic en el botón %@ de la parte inferior de la lista y elige %@ en «Solicitudes recientes»"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cliquez sur le bouton %@ en bas de la liste et choisissez %@ sous « Demande récente »"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fai clic sul pulsante %@ in fondo all’elenco e scegli %@ in «Richieste recenti»"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clique no botão %@ na parte de baixo da lista e escolha %@ em “Solicitações recentes”"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "リストの下部にある %@ ボタンをクリックし、「最近の要求」で %@ を選択します"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "点按列表底部的 %@ 按钮，然后在“Recently Requested”下选择 %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "點按列表底部的 %@ 按鈕，然後在「最近要求」下選擇 %@"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "목록 하단의 %@ 버튼을 클릭하고 ‘Recently Requested’에서 %@을(를) 선택하세요"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सूची के नीचे %@ बटन पर क्लिक करें और ‘हालिया अनुरोधित’ में %@ चुनें"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нажмите кнопку %@ внизу списка и выберите %@ в разделе «Недавно запрошено»"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kliknij przycisk %@ u dołu listy i wybierz %@ w sekcji „Ostatnie prośby”"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klik op de knop %@ onderaan de lijst en kies %@ onder ‘Recent aangevraagd’"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "انقر على الزر %@ في أسفل القائمة، ثم اختر %@ ضمن «مطلوبة مؤخرًا»"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "روی دکمه %@ در پایین فهرست کلیک کنید و %@ را از بخش «Recently Requested» انتخاب کنید"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "לחץ על הכפתור %@ בתחתית הרשימה ובחר את %@ תחת ״בקשות אחרונות״"
-          }
-        }
-      }
-    },
-    "Click the Override System Protections button": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "انقر على الزر «Override System Protections»"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klicke auf die Taste „Override System Protections“"
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Click the Override System Protections button"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Haz clic en el botón «Override System Protections»"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Haz clic en el botón «Override System Protections»"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "روی دکمه «Override System Protections» کلیک کنید"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cliquez sur le bouton « Override System Protections »"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "לחץ על הכפתור ״Override System Protections״"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‘Override System Protections’ बटन पर क्लिक करें"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fai clic sul pulsante «Override System Protections»"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「Override System Protections」ボタンをクリックします"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‘Override System Protections’ 버튼을 클릭하세요"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klik op de knop ‘Override System Protections’"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kliknij przycisk „Override System Protections”"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clique no botão “Override System Protections”"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нажмите кнопку «Override System Protections»"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "点按“Override System Protections”按钮"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "點按「Override System Protections」按鈕"
           }
         }
       }
@@ -15177,120 +15177,114 @@
         }
       }
     },
-    "Open %@ Privacy & Security → %@ System & App Protection Override": {
+    "Open %@ System & App Protection Override": {
       "localizations": {
-        "ar": {
+        "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "افتح %@ الخصوصية والأمن ← %@ System & App Protection Override"
+            "value": "Open %@ System & App Protection Override"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne %@ Datenschutz & Sicherheit → %@ System & App Protection Override"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "Open %1$@ Privacy & Security → %2$@ System & App Protection Override"
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open %@ Privacy & Security → %@ System & App Protection Override"
+            "value": "Öffne %@ Umgehen von Schutzfunktionen für System und Apps"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre %@ Privacidad y seguridad → %@ System & App Protection Override"
+            "value": "Abre %@ Anulación de las protecciones del sistema y las apps"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre %@ Privacidad y seguridad → %@ System & App Protection Override"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏%@ Privacy & Security ← %@ System & App Protection Override را باز کنید"
+            "value": "Abre %@ Anular protección del sistema y de las apps"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez %@ Confidentialité et sécurité → %@ System & App Protection Override"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פתח %@ פרטיות ואבטחה ← %@ System & App Protection Override"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ गोपनीयता और सुरक्षा → %@ System & App Protection Override खोलें"
+            "value": "Ouvrez %@ Ignorer les protections du système et des apps"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri %@ Privacy e sicurezza → %@ System & App Protection Override"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ プライバシーとセキュリティ → %@ System & App Protection Override を開きます"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 개인정보 보호 및 보안 → %@ System & App Protection Override를 여세요"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open %@ Privacy en beveiliging → %@ System & App Protection Override"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otwórz %@ Prywatność i ochrona → %@ System & App Protection Override"
+            "value": "Apri %@ Ignora protezioni di sistema e app"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abra %@ Privacidade e Segurança → %@ System & App Protection Override"
+            "value": "Abra %@ Ignorar Proteção do Sistema e dos Apps"
           }
         },
-        "ru": {
+        "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте %@ Конфиденциальность и безопасность → %@ System & App Protection Override"
+            "value": "%@ システムとアプリの保護の上書き を開きます"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 %@ 隐私与安全 → %@ System & App Protection Override"
+            "value": "打开 %@ 系统与App保护覆盖"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "打開 %@ 隱私權與安全性 → %@ System & App Protection Override"
+            "value": "打開 %@ 覆蓋系統與App防護"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 시스템 및 앱 보호 기능 오버라이드를 여세요"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ सिस्टम और ऐप सुरक्षा ओवरराइड खोलें"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте %@ Обход защиты системы и приложений"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz %@ Obejście ochrony systemowej i aplikacji"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open %@ Opheffing systeem- en appbeveiliging"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح %@ تجاوز حماية النظام والتطبيقات"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏%@ System & App Protection Override را باز کنید"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתח %@ עקיפת הגנות המערכת והיישומים"
           }
         }
       }
