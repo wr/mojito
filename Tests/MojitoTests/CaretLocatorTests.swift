@@ -54,6 +54,17 @@ struct CaretLocatorTests {
         #expect(resolve(fake, caret: 3) == zeroLength)
     }
 
+    /// Chrome's answers for a textarea holding "ab\ncd" with the caret after
+    /// "ab": the line break's rect sits at the start of the next line.
+    @Test func caretBeforeLineBreakStaysOnItsLine() {
+        let fake = FakeText(text: "ab\ncd", rects: [
+            "2,1": CGRect(x: 65, y: 254, width: 0, height: 18),
+            "1,1": CGRect(x: 74, y: 235, width: 8, height: 19),
+            "2,0": CGRect(x: 82, y: 235, width: 0, height: 19),
+        ])
+        #expect(resolve(fake, caret: 2) == CGRect(x: 82, y: 235, width: 0, height: 19))
+    }
+
     @Test func unreadablePrecedingCharacterFallsBackToZeroLengthRange() {
         let zeroLength = CGRect(x: 475, y: 244, width: 0, height: 14)
         let fake = FakeText(text: "", rects: [
