@@ -138,7 +138,7 @@ struct AboutSettingsView: View {
                     .foregroundStyle(.tertiary)
                 // Questions go to the Wells Workshop Discord; "Report an issue" above is for bugs.
                 // Verbatim because it's a brand name, so it stays out of the string catalog.
-                Link(destination: URL(string: "https://discord.gg/gACNgfyB7k")!) {
+                Link(destination: AppInfo.discordURL) {
                     Text(verbatim: "Discord")
                 }
                 .font(.callout)
