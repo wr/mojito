@@ -83,23 +83,31 @@ enum CaretLocator {
     /// answers. The next glyph `(loc, 1)` is the reliable probe, but it fails
     /// at the end of the text — exactly where people type — and NSTextView
     /// answers the zero-length fallback `(loc, 0)` one line too high. So the
-    /// preceding glyph's trailing edge comes first, unless it's a line break
-    /// (whose rect sits on the line above the caret).
+    /// preceding glyph's trailing edge comes next, unless it's a line break
+    /// (whose rect sits on the line above the caret). A line break as the
+    /// next glyph is skipped too: Chromium puts its rect at the start of the
+    /// following line.
     static func resolveCaret(
         selection: CFRange,
         bounds: (CFRange) -> CGRect?,
         character: (Int) -> String?
     ) -> CGRect? {
-        if let next = bounds(CFRange(location: selection.location, length: max(selection.length, 1))) {
+        let nextIsLineBreak = selection.length == 0 && character(selection.location).map(isLineBreak) == true
+        if !nextIsLineBreak,
+           let next = bounds(CFRange(location: selection.location, length: max(selection.length, 1))) {
             return next
         }
         if selection.location > 0,
            let previous = character(selection.location - 1),
-           previous.rangeOfCharacter(from: .newlines) == nil,
+           !isLineBreak(previous),
            let glyph = bounds(CFRange(location: selection.location - 1, length: 1)) {
             return CGRect(x: glyph.maxX, y: glyph.minY, width: 0, height: glyph.height)
         }
         return bounds(CFRange(location: selection.location, length: 0))
+    }
+
+    private static func isLineBreak(_ character: String) -> Bool {
+        character.rangeOfCharacter(from: .newlines) != nil
     }
 
     private static func boundsForRange(_ range: CFRange, in element: AXUIElement) -> CGRect? {
