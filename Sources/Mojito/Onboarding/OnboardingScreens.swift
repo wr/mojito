@@ -774,8 +774,23 @@ struct DoneStep: View {
     @FocusState private var tryItFocused: Bool
 
     var body: some View {
-        // No spacing: the grouped form's own inset already separates it from its neighbours,
-        // and the window is a fixed height that 3-line translations of the invite fill.
+        // The window is a fixed height, so this scrolls only when a long translation plus
+        // the logout notice under "Replace system emoji picker" outgrows it.
+        ScrollView {
+            content
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .onAppear {
+            // Bring the engine live so the "try it out" field actually expands
+            // shortcuts — it isn't started until onboarding finishes otherwise.
+            NotificationCenter.default.post(name: .mojitoShouldStartEngine, object: nil)
+            // Focus the field once the step's transition has settled.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { tryItFocused = true }
+        }
+    }
+
+    private var content: some View {
+        // No spacing: the grouped form's own inset already separates it from its neighbours.
         VStack(spacing: 0) {
             VStack(spacing: 12) {
                 Image(systemName: "checkmark.circle.fill")
@@ -858,14 +873,6 @@ struct DoneStep: View {
 
             DiscordInvite()
                 .frame(maxWidth: 420)
-        }
-        .frame(maxHeight: .infinity, alignment: .top)
-        .onAppear {
-            // Bring the engine live so the "try it out" field actually expands
-            // shortcuts — it isn't started until onboarding finishes otherwise.
-            NotificationCenter.default.post(name: .mojitoShouldStartEngine, object: nil)
-            // Focus the field once the step's transition has settled.
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { tryItFocused = true }
         }
     }
 
