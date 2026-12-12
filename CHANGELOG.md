@@ -5,6 +5,21 @@ single source of truth for that release: `scripts/release.sh` extracts it for
 both the GitHub Release body and the Sparkle update notes shown in the in-app
 updater.
 
+## v1.11.0
+
+## New
+- Setup walks you through the new permission steps in macOS 27.3. It names each System Settings page and button the way your Mac shows them, in your language, lists Mojito under Recently Requested, and warns you if you picked Choose Apps, which leaves Mojito unable to type. ([#259](https://github.com/wr/mojito/pull/259), [#260](https://github.com/wr/mojito/pull/260), [#273](https://github.com/wr/mojito/pull/273), [#274](https://github.com/wr/mojito/pull/274))
+- The welcome screen's demo shows symbols and GIFs as well as emoji. ([#261](https://github.com/wr/mojito/pull/261))
+- Questions and ideas have a home: the Wells Workshop Discord, linked from the last setup step and from Settings → About. ([#265](https://github.com/wr/mojito/pull/265), [#275](https://github.com/wr/mojito/pull/275))
+
+## Changed
+- Anonymous stats are simpler. Every Mac sends one anonymous ping a day with its app version, macOS version, chip type and language, and whether it's the Mac's first report ever, this week or this month. There's no identifier. "Share anonymous usage stats" now controls only the usage counts sent with that ping; if you turned it off, it stays off. The one-time stats prompt is gone. ([#269](https://github.com/wr/mojito/pull/269))
+
+## Fixed
+- Shortcodes and the emoji browser shortcut work in Chrome and Vivaldi text fields. Before, Mojito could treat every field there as a possible password field and stay out. ([#272](https://github.com/wr/mojito/pull/272))
+- In Chrome text areas with VoiceOver or another assistive app running, the picker opens under the cursor instead of a line below it. ([#276](https://github.com/wr/mojito/pull/276))
+- The welcome screen's title fits on one line in longer translations. ([#262](https://github.com/wr/mojito/pull/262))
+
 ## v1.10.2
 
 ## New
