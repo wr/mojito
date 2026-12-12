@@ -35,6 +35,23 @@ a { color: #0a7aff; }
 </style>
 </head>
 <body>
+<h2>v1.11.0</h2>
+<h2>New</h2>
+<ul>
+<li>Setup walks you through the new permission steps in macOS 27.3. It names each System Settings page and button the way your Mac shows them, in your language, lists Mojito under Recently Requested, and warns you if you picked Choose Apps, which leaves Mojito unable to type. (<a href="https://github.com/wr/mojito/pull/259">#259</a>, <a href="https://github.com/wr/mojito/pull/260">#260</a>, <a href="https://github.com/wr/mojito/pull/273">#273</a>, <a href="https://github.com/wr/mojito/pull/274">#274</a>)</li>
+<li>The welcome screen's demo shows symbols and GIFs as well as emoji. (<a href="https://github.com/wr/mojito/pull/261">#261</a>)</li>
+<li>Questions and ideas have a home: the Wells Workshop Discord, linked from the last setup step and from Settings → About. (<a href="https://github.com/wr/mojito/pull/265">#265</a>, <a href="https://github.com/wr/mojito/pull/275">#275</a>)</li>
+</ul>
+<h2>Changed</h2>
+<ul>
+<li>Anonymous stats are simpler. Every Mac sends one anonymous ping a day with its app version, macOS version, chip type and language, and whether it's the Mac's first report ever, this week or this month. There's no identifier. "Share anonymous usage stats" now controls only the usage counts sent with that ping; if you turned it off, it stays off. The one-time stats prompt is gone. (<a href="https://github.com/wr/mojito/pull/269">#269</a>)</li>
+</ul>
+<h2>Fixed</h2>
+<ul>
+<li>Shortcodes and the emoji browser shortcut work in Chrome and Vivaldi text fields. Before, Mojito could treat every field there as a possible password field and stay out. (<a href="https://github.com/wr/mojito/pull/272">#272</a>)</li>
+<li>In Chrome text areas with VoiceOver or another assistive app running, the picker opens under the cursor instead of a line below it. (<a href="https://github.com/wr/mojito/pull/276">#276</a>)</li>
+<li>The welcome screen's title fits on one line in longer translations. (<a href="https://github.com/wr/mojito/pull/262">#262</a>)</li>
+</ul>
 <h2>v1.10.2</h2>
 <h2>New</h2>
 <ul>
