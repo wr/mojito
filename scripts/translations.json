@@ -5639,6 +5639,26 @@
       "ar": "انقر على **تجاوز حمايات النظام**",
       "fa": "روی **Override System Protections** کلیک کنید",
       "he": "לחץ על **עקיפת הגנות המערכת**"
+    },
+    "[Join the Wells Workshop Discord](discord) to get help, share ideas, and connect with other %@ users.": {
+      "en-GB": "[Join the Wells Workshop Discord](discord) to get help, share ideas, and connect with other %@ users.",
+      "de": "[Tritt dem Wells-Workshop-Discord bei](discord), um Hilfe zu bekommen, Ideen zu teilen und dich mit anderen %@-Nutzern auszutauschen.",
+      "es": "[Únete al Discord de Wells Workshop](discord) para pedir ayuda, compartir ideas y conectar con otros usuarios de %@.",
+      "es-419": "[Únete al Discord de Wells Workshop](discord) para pedir ayuda, compartir ideas y conectar con otros usuarios de %@.",
+      "fr": "[Rejoignez le Discord Wells Workshop](discord) pour obtenir de l’aide, partager vos idées et échanger avec d’autres utilisateurs de %@.",
+      "it": "[Unisciti al Discord di Wells Workshop](discord) per ricevere aiuto, condividere idee e conoscere altri utenti di %@.",
+      "pt-BR": "[Entre no Discord do Wells Workshop](discord) para pedir ajuda, compartilhar ideias e conversar com outros usuários do %@.",
+      "ja": "[Wells Workshop の Discord に参加](discord)して、質問したり、アイデアを共有したり、ほかの %@ ユーザーと交流したりしましょう。",
+      "zh-Hans": "[加入 Wells Workshop Discord](discord)，获取帮助、分享想法，并与其他 %@ 用户交流。",
+      "zh-Hant": "[加入 Wells Workshop Discord](discord)，取得協助、分享想法，並與其他 %@ 使用者交流。",
+      "ko": "[Wells Workshop Discord에 참여](discord)해 도움을 받고, 아이디어를 나누고, 다른 %@ 사용자와 소통해 보세요.",
+      "hi": "मदद पाने, आइडिया साझा करने और दूसरे %@ उपयोगकर्ताओं से जुड़ने के लिए [Wells Workshop Discord से जुड़ें](discord)।",
+      "ru": "[Присоединяйтесь к Discord-серверу Wells Workshop](discord), чтобы получить помощь, делиться идеями и общаться с другими пользователями %@.",
+      "pl": "[Dołącz do Discorda Wells Workshop](discord), aby uzyskać pomoc, dzielić się pomysłami i poznać innych użytkowników %@.",
+      "nl": "[Word lid van de Wells Workshop-Discord](discord) om hulp te krijgen, ideeën te delen en andere %@-gebruikers te ontmoeten.",
+      "ar": "[انضم إلى Discord الخاص بـ Wells Workshop](discord) للحصول على المساعدة ومشاركة الأفكار والتواصل مع مستخدمي %@ الآخرين.",
+      "fa": "[به Discord ‏Wells Workshop بپیوندید](discord) تا کمک بگیرید، ایده‌هایتان را به اشتراک بگذارید و با دیگر کاربران %@ در ارتباط باشید.",
+      "he": "[הצטרפו ל-Discord של Wells Workshop](discord) כדי לקבל עזרה, לשתף רעיונות ולהכיר משתמשים אחרים של %@."
     }
   }
 }

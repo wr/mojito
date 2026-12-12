@@ -7,6 +7,9 @@ enum AppInfo {
         (Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String) ?? "Mojito"
     }()
 
+    /// Wells Workshop, where questions go; bugs go to GitHub issues.
+    static let discordURL = URL(string: "https://discord.gg/gACNgfyB7k")!
+
     /// Loaded straight off disk — `NSWorkspace.icon(forFile:)` hits
     /// LaunchServices' icon cache, which lags behind bundle icon changes.
     static let appIcon: NSImage? = {
