@@ -5,6 +5,11 @@ single source of truth for that release: `scripts/release.sh` extracts it for
 both the GitHub Release body and the Sparkle update notes shown in the in-app
 updater.
 
+## v1.12.1
+
+## Changed
+- The last setup screen glows green to match the app icon, with one quick pulse, and the note under the menu bar icon is now Liquid Glass. ([#282](https://github.com/wr/mojito/pull/282), [#284](https://github.com/wr/mojito/pull/284))
+
 ## v1.12.0
 
 ## New
