@@ -24,6 +24,9 @@ enum PermissionTopic: CaseIterable {
         }
     }
 
+    /// The layers symbol's drawing sits 1 pt low in its frame.
+    var symbolOffset: CGFloat { symbol == "square.2.layers.3d.fill" ? -1 : 0 }
+
     /// The colours System Settings gives these panes.
     var tint: NSColor {
         self == .control ? .systemBlue : .systemGray

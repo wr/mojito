@@ -35,7 +35,7 @@ struct PermissionsStep: View {
 
             OnboardingCopy(
                 title: Text("\(name) needs your permission"),
-                subtitle: Text("macOS checks with you before an app can type for you.")
+                subtitle: Text("\(name) types in your other apps, so macOS asks you first.")
             )
             .padding(.top, 24)
 
@@ -80,7 +80,7 @@ struct PermissionsStep: View {
             }
         } else {
             VStack(spacing: 8) {
-                Button("Why does an emoji tool need this?") { showPrivacyDetails = true }
+                Button("What about my privacy?") { showPrivacyDetails = true }
                     .buttonStyle(.plain)
                     .foregroundStyle(OnboardingStyle.greenText)
                 // Before scoped grants, a fresh grant sometimes only registers
@@ -111,6 +111,7 @@ struct PermissionsStep: View {
                     Image(systemName: topic.symbol)
                         .font(.system(size: 18, weight: .medium))
                         .foregroundStyle(.white)
+                        .offset(y: topic.symbolOffset)
                 }
 
             VStack(alignment: .leading, spacing: 2) {
@@ -160,9 +161,9 @@ struct PermissionsStep: View {
         case .control where limited:
             return Text("It was added with Choose Apps. Remove \(name) from the list, add it again, and choose Override System Protections.")
         case .control:
-            return Text("Watches for triggers, finds your text cursor and types the emoji.")
+            return Text("To find your cursor and type the emoji there.")
         case .inputMonitoring:
-            return Text("Lets \(name) watch keystrokes for `:` triggers. Nothing is logged.")
+            return Text("To know when you type `:`. Keystrokes aren't saved.")
         }
     }
 

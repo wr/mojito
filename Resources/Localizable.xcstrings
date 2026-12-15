@@ -1571,6 +1571,118 @@
         }
       }
     },
+    "%@ types in your other apps, so macOS asks you first.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يكتب %@ في تطبيقاتك الأخرى، لذلك يستأذنك macOS أولاً."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tippt in deinen anderen Apps, daher fragt macOS dich zuerst."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ types in your other apps, so macOS asks you first."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ escribe en tus otras apps, así que macOS te pregunta primero."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ escribe en tus otras apps, así que macOS te pregunta primero."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏%@ در برنامه‌های دیگر شما تایپ می‌کند، برای همین macOS اول از شما اجازه می‌گیرد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ écrit dans vos autres apps, macOS vous demande donc d’abord votre accord."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏%@ מקליד ביישומים האחרים שלך, ולכן macOS מבקש קודם את אישורך."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ आपके दूसरे ऐप में टाइप करता है, इसलिए macOS पहले आपसे पूछता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ scrive nelle altre app, quindi macOS ti chiede prima conferma."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ はほかのアプリに入力するため、macOS が先に確認を求めます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@은(는) 다른 앱에 입력하므로 macOS가 먼저 확인을 요청합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ typt in je andere apps, dus vraagt macOS eerst je toestemming."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pisze w innych aplikacjach, więc macOS najpierw pyta Cię o zgodę."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O %@ digita nos seus outros apps, então o macOS pergunta antes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ печатает в других приложениях, поэтому macOS сначала спрашивает вас."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 会在其他 App 中输入，因此 macOS 会先征得你的同意。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 會在其他 App 中輸入，因此 macOS 會先徵得你的同意。"
+          }
+        }
+      }
+    },
     "%lld of %lld": {
       "localizations": {
         "ar": {
@@ -8320,16 +8432,22 @@
     },
     "Drag this into the file window:": {
       "localizations": {
-        "en-GB": {
+        "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drag this into the file window:"
+            "value": "اسحب هذا إلى نافذة الملفات:"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Ziehe dies in das Dateifenster:"
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag this into the file window:"
           }
         },
         "es": {
@@ -8344,10 +8462,28 @@
             "value": "Arrastra esto a la ventana de archivos:"
           }
         },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این را به پنجره فایل بکشید:"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Faites glisser ceci dans la fenêtre des fichiers :"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרור את זה אל חלון הקבצים:"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसे फ़ाइल विंडो में खींचें:"
           }
         },
         "it": {
@@ -8356,16 +8492,40 @@
             "value": "Trascina questo nella finestra dei file:"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これをファイルウインドウにドラッグします："
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이것을 파일 윈도우로 드래그하세요:"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep dit naar het bestandsvenster:"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przeciągnij to do okna plików:"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Arraste isto para a janela de arquivos:"
           }
         },
-        "ja": {
+        "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "これをファイルウインドウにドラッグします："
+            "value": "Перетащите это в окно выбора файлов:"
           }
         },
         "zh-Hans": {
@@ -8378,54 +8538,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "將此項拖入檔案視窗："
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이것을 파일 윈도우로 드래그하세요:"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इसे फ़ाइल विंडो में खींचें:"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Перетащите это в окно выбора файлов:"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przeciągnij to do okna plików:"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sleep dit naar het bestandsvenster:"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اسحب هذا إلى نافذة الملفات:"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "این را به پنجره فایل بکشید:"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "גרור את זה אל חלון הקבצים:"
           }
         }
       }
@@ -13706,118 +13818,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "在已排除的 App 中仍允許 GIF 搜尋"
-          }
-        }
-      }
-    },
-    "Lets %@ watch keystrokes for `:` triggers. Nothing is logged.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يتيح لـ %@ مراقبة الضغطات بحثاً عن `:`. لا يُسجَّل شيء."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erlaubt %@, Tastenanschläge auf `:` zu beobachten. Es wird nichts protokolliert."
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lets %@ watch keystrokes for `:` triggers. Nothing is logged."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permite que %@ vigile las pulsaciones en busca del `:`. No se registra nada."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permite que %@ vigile las pulsaciones en busca del `:`. No se registra nada."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "به %@ اجازه می‌دهد ضربه‌های `:` را پی بگیرد. هیچ‌چیز ذخیره نمی‌شود."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permet à %@ de surveiller les frappes pour détecter `:`. Rien n'est journalisé."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מאפשר ל-%@ לעקוב אחר הקשות `:`. דבר לא נשמר."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ को `:` के लिए कीस्ट्रोक देखने देता है। कुछ भी लॉग नहीं होता।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permette a %@ di osservare le digitazioni in cerca di `:`. Nulla viene registrato."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ が `:` のキー入力を監視できるようにします。何も記録されません。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@이(가) `:` 입력을 감지하도록 합니다. 아무것도 기록되지 않습니다."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Laat %@ toetsaanslagen volgen voor `:`. Er wordt niets vastgelegd."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pozwala aplikacji %@ obserwować naciśnięcia `:`. Nic nie jest zapisywane."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permite que o %@ observe as teclas em busca de `:`. Nada é registrado."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Позволяет %@ отслеживать нажатия `:`. Ничего не записывается."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "让 %@ 监听 `:` 触发键。不会记录任何内容。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "讓 %@ 監聽 `:` 觸發鍵。不會記錄任何內容。"
           }
         }
       }
@@ -25505,6 +25505,230 @@
         }
       }
     },
+    "To find your cursor and type the emoji there.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للعثور على المؤشر وكتابة الإيموجي في مكانه."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um deinen Cursor zu finden und das Emoji dort einzutippen."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To find your cursor and type the emoji there."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para encontrar tu cursor y escribir ahí el emoji."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para encontrar tu cursor y escribir ahí el emoji."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برای پیدا کردن مکان‌نما و تایپ ایموجی در همان‌جا."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour trouver votre curseur et y saisir l’emoji."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כדי למצוא את הסמן ולהקליד שם את האימוג'י."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका कर्सर ढूँढकर वहीं इमोजी टाइप करने के लिए।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per trovare il cursore e scrivere lì l’emoji."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カーソルの位置を見つけて、そこに絵文字を入力するためです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "커서를 찾아 그 자리에 이모지를 입력하기 위해서입니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om je cursor te vinden en daar de emoji te typen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aby znaleźć kursor i wpisać tam emoji."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para encontrar o cursor e digitar o emoji ali."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтобы найти курсор и ввести там эмодзи."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于找到光标，并在该处输入表情符号。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用來找到游標，並在該處輸入表情符號。"
+          }
+        }
+      }
+    },
+    "To know when you type `:`. Keystrokes aren't saved.": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To know when you type `:`. Keystrokes aren't saved."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um zu merken, wann du `:` tippst. Tastenanschläge werden nie gespeichert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para saber cuándo escribes `:`. Las pulsaciones nunca se guardan."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para saber cuándo escribes `:`. Las pulsaciones nunca se guardan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour savoir quand vous tapez `:`. Les frappes ne sont jamais enregistrées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per sapere quando digiti `:`. Le digitazioni non vengono mai salvate."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para saber quando você digita `:`. As teclas nunca são salvas."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "`:` の入力を検知するためです。キー入力は保存されません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于得知你何时输入 `:`。按键内容绝不会被保存。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用來得知你何時輸入 `:`。按鍵內容絕不會被儲存。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "`:` 입력을 알아채기 위해서입니다. 키 입력은 절대 저장되지 않습니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह जानने के लिए कि आप `:` कब टाइप करते हैं। कीस्ट्रोक कभी सहेजे नहीं जाते।"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтобы знать, когда вы вводите `:`. Нажатия клавиш никогда не сохраняются."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aby wiedzieć, kiedy wpisujesz `:`. Naciśnięcia klawiszy nigdy nie są zapisywane."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om te weten wanneer je `:` typt. Toetsaanslagen worden nooit bewaard."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لمعرفة متى تكتب `:`. لا تُحفظ ضغطات المفاتيح أبداً."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برای اینکه بداند چه زمانی `:` را تایپ می‌کنید. ضربه‌های کلید هرگز ذخیره نمی‌شوند."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כדי לדעת מתי מקלידים `:`. ההקשות לעולם לא נשמרות."
+          }
+        }
+      }
+    },
     "To watch for triggers and type emoji, %@ needs the same permission that lets an app control your Mac. macOS warns about every app that asks for it.": {
       "localizations": {
         "ar": {
@@ -28882,6 +29106,118 @@
         }
       }
     },
+    "What about my privacy?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ماذا عن خصوصيتي؟"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was ist mit meiner Privatsphäre?"
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What about my privacy?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Y mi privacidad?"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Y mi privacidad?"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حریم خصوصی من چه می‌شود؟"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et ma vie privée ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ומה עם הפרטיות שלי?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेरी गोपनीयता का क्या?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E la mia privacy?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プライバシーは大丈夫？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제 개인정보는 안전한가요?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En mijn privacy?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A co z moją prywatnością?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E a minha privacidade?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "А как же моя конфиденциальность?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我的隐私呢？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我的隱私呢？"
+          }
+        }
+      }
+    },
     "What should %@ autofill?": {
       "localizations": {
         "ar": {
@@ -28990,118 +29326,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 應自動填寫什麼？"
-          }
-        }
-      }
-    },
-    "Why does an emoji tool need this?": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لماذا تحتاج أداة إيموجي إلى هذا؟"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Warum braucht ein Emoji-Tool das?"
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Why does an emoji tool need this?"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Por qué necesita esto una herramienta de emoji?"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Por qué necesita esto una herramienta de emoji?"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "چرا یک ابزار ایموجی به این نیاز دارد؟"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pourquoi un outil d’emoji a-t-il besoin de cette autorisation ?"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "למה כלי אימוג'י צריך את זה?"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इमोजी टूल को इसकी ज़रूरत क्यों है?"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Perché serve a uno strumento per emoji?"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "絵文字ツールになぜこの権限が必要なのですか？"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이모지 도구에 왜 이 권한이 필요한가요?"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waarom heeft een emoji-tool dit nodig?"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dlaczego narzędzie do emoji tego potrzebuje?"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Por que uma ferramenta de emoji precisa disso?"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Зачем инструменту для эмодзи это разрешение?"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "为什么表情符号工具需要这个权限？"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "為什麼表情符號工具需要這個權限？"
           }
         }
       }
@@ -31461,118 +31685,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "插入"
-          }
-        }
-      }
-    },
-    "macOS checks with you before an app can type for you.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يستأذنك macOS قبل أن يتمكن أي تطبيق من الكتابة نيابةً عنك."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS fragt dich, bevor eine App für dich tippen darf."
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS checks with you before an app can type for you."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS te pregunta antes de que una app pueda escribir por ti."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS te pregunta antes de que una app pueda escribir por ti."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏macOS پیش از آنکه برنامه‌ای بتواند به‌جای شما تایپ کند، از شما اجازه می‌گیرد."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS vous demande votre accord avant qu’une app puisse écrire à votre place."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏macOS מבקש את אישורך לפני שיישום יכול להקליד עבורך."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कोई ऐप आपके लिए टाइप करे, उससे पहले macOS आपसे पूछता है।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS chiede conferma prima che un’app possa scrivere per te."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アプリがあなたの代わりに入力する前に、macOS が確認を求めます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "앱이 대신 입력하려면 먼저 macOS가 확인을 요청합니다."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS vraagt je toestemming voordat een app voor je kan typen."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS pyta o zgodę, zanim aplikacja zacznie pisać za Ciebie."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O macOS pergunta antes que um app possa digitar por você."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS спрашивает вас, прежде чем приложение сможет печатать за вас."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App 代你输入之前，macOS 会先征得你的同意。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App 代你輸入之前，macOS 會先徵得你的同意。"
           }
         }
       }
