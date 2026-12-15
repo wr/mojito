@@ -5740,25 +5740,25 @@
       "fa": "روی %@ در زیر فهرست کلیک کنید",
       "he": "לחץ על %@ מתחת לרשימה"
     },
-    "Drag this into the file window, then click Open:": {
-      "en-GB": "Drag this into the file window, then click Open:",
-      "de": "Ziehe dies in das Dateifenster und klicke dann auf „Öffnen“:",
-      "es": "Arrastra esto a la ventana de archivos y haz clic en «Abrir»:",
-      "es-419": "Arrastra esto a la ventana de archivos y haz clic en «Abrir»:",
-      "fr": "Faites glisser ceci dans la fenêtre des fichiers, puis cliquez sur « Ouvrir » :",
-      "it": "Trascina questo nella finestra dei file, poi fai clic su «Apri»:",
-      "pt-BR": "Arraste isto para a janela de arquivos e clique em “Abrir”:",
-      "ja": "これをファイルウインドウにドラッグして「開く」をクリックします：",
-      "zh-Hans": "将此项拖入文件窗口，然后点按“打开”：",
-      "zh-Hant": "將此項拖入檔案視窗，然後點按「打開」：",
-      "ko": "이것을 파일 윈도우로 드래그한 다음 ‘열기’를 클릭하세요:",
-      "hi": "इसे फ़ाइल विंडो में खींचें, फिर ‘खोलें’ पर क्लिक करें:",
-      "ru": "Перетащите это в окно выбора файлов и нажмите «Открыть»:",
-      "pl": "Przeciągnij to do okna plików i kliknij „Otwórz”:",
-      "nl": "Sleep dit naar het bestandsvenster en klik op ‘Open’:",
-      "ar": "اسحب هذا إلى نافذة الملفات، ثم انقر على «فتح»:",
-      "fa": "این را به پنجره فایل بکشید و روی «Open» کلیک کنید:",
-      "he": "גרור את זה אל חלון הקבצים ולחץ על ״פתח״:"
+    "Drag this into the file window:": {
+      "en-GB": "Drag this into the file window:",
+      "de": "Ziehe dies in das Dateifenster:",
+      "es": "Arrastra esto a la ventana de archivos:",
+      "es-419": "Arrastra esto a la ventana de archivos:",
+      "fr": "Faites glisser ceci dans la fenêtre des fichiers :",
+      "it": "Trascina questo nella finestra dei file:",
+      "pt-BR": "Arraste isto para a janela de arquivos:",
+      "ja": "これをファイルウインドウにドラッグします：",
+      "zh-Hans": "将此项拖入文件窗口：",
+      "zh-Hant": "將此項拖入檔案視窗：",
+      "ko": "이것을 파일 윈도우로 드래그하세요:",
+      "hi": "इसे फ़ाइल विंडो में खींचें:",
+      "ru": "Перетащите это в окно выбора файлов:",
+      "pl": "Przeciągnij to do okna plików:",
+      "nl": "Sleep dit naar het bestandsvenster:",
+      "ar": "اسحب هذا إلى نافذة الملفات:",
+      "fa": "این را به پنجره فایل بکشید:",
+      "he": "גרור את זה אל חלון הקבצים:"
     }
   }
 }

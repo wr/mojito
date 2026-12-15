@@ -199,7 +199,7 @@ private struct SettingsGuideView: View {
         if ControlAccess.systemHasScopedGrants {
             return [
                 Step(title: "Click \(plus) below the list"),
-                Step(title: "Drag this into the file window, then click Open:", showsApp: true),
+                Step(title: "Drag this into the file window:", showsApp: true),
             ]
         }
         return [
@@ -252,6 +252,7 @@ private struct SettingsGuideView: View {
         .padding(.top, 2)
         .frame(width: 268)
         .fixedSize(horizontal: false, vertical: true)
+        .background(Color(nsColor: .windowBackgroundColor).opacity(0.72))
         .background(VisualEffect(material: .popover, blending: .behindWindow))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.primary.opacity(0.10)))
@@ -283,17 +284,17 @@ private struct SettingsGuideView: View {
     private func row(_ index: Int, _ step: Step) -> some View {
         let isCurrent = index == current
         let isDone = index < current
-        return HStack(alignment: .top, spacing: 9) {
-            ZStack {
-                Circle().fill(isCurrent || isDone ? OnboardingStyle.green : Color.primary.opacity(0.10))
-                if isDone {
-                    Image(systemName: "checkmark").font(.system(size: 9, weight: .heavy))
-                } else {
-                    Text(verbatim: "\(index + 1)").font(.system(size: 11, weight: .semibold, design: .rounded))
+        return HStack(alignment: .firstTextBaseline, spacing: 9) {
+            // The number stays under the checkmark to hold the baseline.
+            Text(verbatim: "\(index + 1)")
+                .font(.system(size: 11, weight: .semibold, design: .rounded))
+                .opacity(isDone ? 0 : 1)
+                .frame(width: 20, height: 20)
+                .background(Circle().fill(isCurrent || isDone ? OnboardingStyle.green : Color.primary.opacity(0.10)))
+                .overlay {
+                    if isDone { Image(systemName: "checkmark").font(.system(size: 9, weight: .heavy)) }
                 }
-            }
-            .foregroundStyle(isCurrent || isDone ? Color.white : Color.secondary)
-            .frame(width: 20, height: 20)
+                .foregroundStyle(isCurrent || isDone ? Color.white : Color.secondary)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(step.title)
@@ -307,7 +308,6 @@ private struct SettingsGuideView: View {
                 if step.showsApp { DraggableApp().padding(.top, 3) }
             }
             .fixedSize(horizontal: false, vertical: true)
-            .padding(.top, 2)
             Spacer(minLength: 0)
         }
         .padding(8)
