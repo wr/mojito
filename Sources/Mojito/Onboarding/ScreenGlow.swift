@@ -13,8 +13,8 @@ final class ScreenGlow {
 
     /// Over the menu bar and the Dock, under the icon's flight to the menu bar.
     private static let level = NSWindow.Level(NSWindow.Level.popUpMenu.rawValue - 1)
-    private static let hold: TimeInterval = 0.5
-    private static let fade: TimeInterval = 1.6
+    private static let hold: TimeInterval = 0.1
+    private static let fade: TimeInterval = 0.8
 
     /// Golden rather than orange, which goes muddy over a blue desktop.
     private static func tone(dark: Bool) -> (core: NSColor, middle: NSColor, rim: NSColor, ripple: NSColor) {
@@ -31,7 +31,7 @@ final class ScreenGlow {
         guard let frame = screen(at: origin)?.frame else { return nil }
         let farthest = hypot(max(origin.x - frame.minX, frame.maxX - origin.x),
                              max(origin.y - frame.minY, frame.maxY - origin.y))
-        return farthest / RippleView.solid
+        return farthest / (1 - RippleView.gap)
     }
 
     func pulse(from origin: CGPoint) {
@@ -48,10 +48,9 @@ final class ScreenGlow {
             panel.animator().alphaValue = 1
         } else {
             view = RippleView(frame: CGRect(origin: .zero, size: screen.frame.size))
-            let glow = RippleView.disc(
-                [(tone.core, 0.16), (tone.middle, 0.36), (tone.rim, RippleView.solid), (tone.rim.withAlphaComponent(0), 1)],
-                center: center, reach: reach
-            )
+            let glow = RippleView.disc([tone.core, tone.middle, tone.rim, tone.rim.withAlphaComponent(0)], center: center, reach: reach) {
+                [0.16, 0.36, max(1 - RippleView.gap / $0, 0.36), 1]
+            }
             view.layer?.addSublayer(glow)
             show(view, on: screen, under: window)
             if still {
@@ -60,7 +59,7 @@ final class ScreenGlow {
                 appear.duration = 0.8
                 glow.add(appear, forKey: "appear")
             } else {
-                RippleView.spread(glow, with: [])
+                RippleView.spread(glow)
             }
         }
         if !still {
