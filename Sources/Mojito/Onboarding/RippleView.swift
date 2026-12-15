@@ -4,12 +4,14 @@ import SwiftUI
 /// Rings of light that spread from a point. Core Animation draws them, so they
 /// stay smooth across a whole display and match inside and outside the window.
 ///
-/// They speed up a little on the way: with equal gaps all the way out, the
+/// They speed up and swell on the way: with equal gaps all the way out, the
 /// rings look as if they bunch up once the circles are large.
 final class RippleView: NSView {
     static let duration: TimeInterval = 2.2
     private static let rings = 3
-    private static let stagger: TimeInterval = 0.26
+    private static let stagger: TimeInterval = 0.6
+    /// Until the last ring is too faint to see.
+    static let run = duration + stagger
 
     /// The speed at the start, where 1 is the average. It rises evenly to 2 minus this.
     private static let launch = 0.6
@@ -17,17 +19,19 @@ final class RippleView: NSView {
     private static let curve = (x1: 1.0 / 3, y1: launch / 3, x2: 2.0 / 3, y2: (1 + launch) / 3)
     static let travel = Animation.timingCurve(curve.x1, curve.y1, curve.x2, curve.y2, duration: duration)
 
-    /// From a ring to the next one behind it, as a share of the whole distance,
-    /// once it has gone `progress` of the way. The glow behind the first ring
-    /// takes as long to build up to full strength.
-    static func gap(at progress: CGFloat) -> CGFloat {
-        stagger / duration * (launch * launch + 4 * (1 - launch) * progress).squareRoot()
+    /// How far behind its front the glow is at full strength, as a share of the
+    /// whole distance, once it has gone `progress` of the way.
+    static func front(at progress: CGFloat) -> CGFloat {
+        0.26 / duration * (launch * launch + 4 * (1 - launch) * progress).squareRoot()
     }
 
-    /// How thick a ring is there, on the same scale. It starts thin and fills
-    /// the gap by the end, so the rings swell as they go but never overlap.
-    private static func thickness(at progress: CGFloat) -> CGFloat {
-        gap(at: progress) * (0.25 + 0.75 * progress.squareRoot())
+    /// How thick a ring is there, on the same scale.
+    private static func thickness(at progress: CGFloat) -> CGFloat { 0.14 + 0.32 * progress }
+
+    /// How strong a ring is there. It's gone before the corners of the display,
+    /// and very faint by the sides.
+    private static func strength(at progress: CGFloat) -> CGFloat {
+        min(progress / 0.08, 1) * pow(cos(min(progress / 0.75, 1) * .pi / 2), 2)
     }
 
     /// Across a ring, from its back to its front: where each stop is and how
@@ -51,10 +55,11 @@ final class RippleView: NSView {
     func pulse(from center: CGPoint, reach: CGFloat, color: NSColor) {
         let colors = Self.profile.map { color.withAlphaComponent(color.alphaComponent * $0.strength) }
         for order in 0..<Self.rings {
-            let strength = 0.75 - 0.15 * Double(order)
+            let peak = 0.75 - 0.15 * CGFloat(order)
+            let steps = (0...25).map { CGFloat($0) / 25 }
             let fade = CAKeyframeAnimation(keyPath: "opacity")
-            fade.values = [0, strength, 0]
-            fade.keyTimes = [0, 0.08, 1]
+            fade.values = steps.map { peak * Self.strength(at: $0) }
+            fade.keyTimes = steps.map { $0 as NSNumber }
             CATransaction.begin()
             let ring = Self.disc(colors, center: center, reach: reach) { size in
                 Self.profile.map { 1 - Self.thickness(at: size) * (1 - $0.across) / size }

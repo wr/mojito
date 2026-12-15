@@ -83,7 +83,7 @@ private struct Spread: View, Animatable {
     var body: some View {
         let radius = max(progress * reach, 1)
         RadialGradient(
-            stops: [.init(color: .black, location: 0), .init(color: .black, location: max(1 - RippleView.gap(at: progress) / max(progress, 0.001), 0)), .init(color: .clear, location: 1)],
+            stops: [.init(color: .black, location: 0), .init(color: .black, location: max(1 - RippleView.front(at: progress) / max(progress, 0.001), 0)), .init(color: .clear, location: 1)],
             center: center, startRadius: 0, endRadius: radius
         )
         .opacity(min(progress * 12, 1))

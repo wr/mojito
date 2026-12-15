@@ -46,7 +46,8 @@ struct ReadyStep: View {
             try? await Task.sleep(for: .milliseconds(750))
             guard !Task.isCancelled else { return }
             pulse()
-            try? await Task.sleep(for: .milliseconds(2600))
+            // As the glow starts to leave the display.
+            try? await Task.sleep(for: .seconds(Self.pressTime + RippleView.run + 0.1))
             if !Task.isCancelled { greet(iconFrame) }
         }
     }

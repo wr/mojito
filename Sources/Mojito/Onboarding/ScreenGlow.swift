@@ -13,7 +13,6 @@ final class ScreenGlow {
 
     /// Over the menu bar and the Dock, under the icon's flight to the menu bar.
     private static let level = NSWindow.Level(NSWindow.Level.popUpMenu.rawValue - 1)
-    private static let hold: TimeInterval = 0.1
     private static let fade: TimeInterval = 0.8
 
     /// Lime at the icon to teal at the rim, like the window's own glow.
@@ -31,7 +30,7 @@ final class ScreenGlow {
         guard let frame = screen(at: origin)?.frame else { return nil }
         let farthest = hypot(max(origin.x - frame.minX, frame.maxX - origin.x),
                              max(origin.y - frame.minY, frame.maxY - origin.y))
-        return farthest / (1 - RippleView.gap(at: 1))
+        return farthest / (1 - RippleView.front(at: 1))
     }
 
     func pulse(from origin: CGPoint) {
@@ -49,7 +48,7 @@ final class ScreenGlow {
         } else {
             view = RippleView(frame: CGRect(origin: .zero, size: screen.frame.size))
             let glow = RippleView.disc([tone.core, tone.middle, tone.rim, tone.rim.withAlphaComponent(0)], center: center, reach: reach) {
-                [0.16, 0.36, max(1 - RippleView.gap(at: $0) / $0, 0.36), 1]
+                [0.16, 0.36, max(1 - RippleView.front(at: $0) / $0, 0.36), 1]
             }
             view.layer?.addSublayer(glow)
             show(view, on: screen, under: window)
@@ -69,7 +68,7 @@ final class ScreenGlow {
 
         ending?.cancel()
         ending = Task { [weak self] in
-            try? await Task.sleep(for: .seconds((still ? 0.8 : RippleView.duration) + Self.hold))
+            try? await Task.sleep(for: .seconds(still ? 0.9 : RippleView.run))
             guard !Task.isCancelled else { return }
             self?.fadeOut(Self.fade)
             try? await Task.sleep(for: .seconds(Self.fade))
