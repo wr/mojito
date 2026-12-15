@@ -16,14 +16,14 @@ final class ScreenGlow {
     private static let hold: TimeInterval = 0.1
     private static let fade: TimeInterval = 0.8
 
-    /// Golden rather than orange, which goes muddy over a blue desktop.
+    /// Lime at the icon to teal at the rim, like the window's own glow.
     private static func tone(dark: Bool) -> (core: NSColor, middle: NSColor, rim: NSColor, ripple: NSColor) {
         func rgb(_ hex: UInt32, _ alpha: CGFloat) -> NSColor {
             NSColor(srgbRed: CGFloat(hex >> 16 & 0xFF) / 255, green: CGFloat(hex >> 8 & 0xFF) / 255, blue: CGFloat(hex & 0xFF) / 255, alpha: alpha)
         }
         return dark
-            ? (rgb(0xFFB450, 0.74), rgb(0xF59A3C, 0.50), rgb(0xE0702A, 0.36), rgb(0xFFC978, 0.9))
-            : (rgb(0xFFE69E, 0.92), rgb(0xFFC76B, 0.74), rgb(0xFFA34D, 0.58), rgb(0xFFEDBD, 1))
+            ? (rgb(0x7FDC6A, 0.70), rgb(0x33B073, 0.50), rgb(0x168A74, 0.38), rgb(0xB6F09A, 0.9))
+            : (rgb(0xE6FBC0, 0.92), rgb(0xB2EBA6, 0.74), rgb(0x7FD9B2, 0.58), rgb(0xF3FFDF, 1))
     }
 
     /// How far a pulse has to go to fill the display it starts on.

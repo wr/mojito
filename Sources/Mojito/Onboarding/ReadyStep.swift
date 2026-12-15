@@ -39,7 +39,7 @@ struct ReadyStep: View {
                 .entrance(2)
         }
         .background(alignment: .top) {
-            WarmPulse(center: Self.center, reach: reach, pulses: pulses)
+            WindowGlow(center: Self.center, reach: reach, pulses: pulses)
         }
         .task {
             // Once the icon has settled.
