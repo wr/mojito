@@ -580,7 +580,7 @@ final class Engine: ObservableObject, KeyMonitorDelegate {
                     "elem": "\(context.focusedElement != nil)",
                     "editable": "\(context.focusedFieldIsEditable)",
                 ])
-                FocusedElementCache.shared.reseedIfEmpty()
+                FocusedElementCache.shared.reseedIfUnresolved()
                 stateMachine.reset()
                 return false
             }
