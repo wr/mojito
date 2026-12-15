@@ -29,6 +29,7 @@
 		19BEC88C7D1AFE4BAD6C0539 /* GifPickerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC98E3E280416083D33326C7 /* GifPickerViewModel.swift */; };
 		19F991C97D4BEC5232B710AF /* BrowserURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FB7AB3DB0E63AF30880FE66 /* BrowserURL.swift */; };
 		1A80F47103BB59733D6292B7 /* QuickAccessStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 964D290D66BB33D1F21333A0 /* QuickAccessStore.swift */; };
+		1B89C572F6F72042F6C692B3 /* WarmPulse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43542E281C1C24F6EF7D4F2B /* WarmPulse.swift */; };
 		1DC3EE2F1DEC8B82242557E2 /* DemoPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 316F4B21B9003F877F40761B /* DemoPicker.swift */; };
 		1FAF192B04A61639E66B16C8 /* Trogdor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0953EA30C5D11ACF280D7A2 /* Trogdor.swift */; };
 		20024F5CE8551C80EBED5C12 /* TelemetryUsageFlagsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4A02F340415DE388061081C /* TelemetryUsageFlagsTests.swift */; };
@@ -51,7 +52,6 @@
 		340DAC1A3E1A94B6CB4C21D1 /* TextInserter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F34180D15CF8B53F58B2A2 /* TextInserter.swift */; };
 		360D9A77047F8C93CAFD35A2 /* ControlAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = B149788E0755856D2000EF59 /* ControlAccess.swift */; };
 		368FCAE7AAA6BB9F89291A1D /* SosumiSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300590ABBE9E070A97FCFF92 /* SosumiSound.swift */; };
-		3850271F88798240370EC85D /* EmojiPile.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1ED8BD91A6F607E02A45D83 /* EmojiPile.swift */; };
 		385A6398C10A67B807AF56BC /* KlipyAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = C95680766E7F3D9EEC81CC04 /* KlipyAPI.swift */; };
 		39B9D624EF57D466C90D82B6 /* FlyingToasters.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF44D58B49F923004BEED6E7 /* FlyingToasters.swift */; };
 		3A1D0703956CF479D99BBB1A /* WordleGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB7ACE7E64FDA50492BD8570 /* WordleGame.swift */; };
@@ -288,6 +288,7 @@
 		392847FD44ED870B7154ED09 /* s03.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = s03.bin; sourceTree = "<group>"; };
 		3AF871C78C453CCF7F39733D /* CaretLocatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaretLocatorTests.swift; sourceTree = "<group>"; };
 		42FA18E36A4027D4CB96ADA5 /* FuzzyMatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuzzyMatcherTests.swift; sourceTree = "<group>"; };
+		43542E281C1C24F6EF7D4F2B /* WarmPulse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WarmPulse.swift; sourceTree = "<group>"; };
 		4512D76E20BD99269775200B /* OnboardingRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingRoot.swift; sourceTree = "<group>"; };
 		463478D4F770642DDCBA5C8F /* Snowfall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Snowfall.swift; sourceTree = "<group>"; };
 		4678DF22D8E1B41FC8359CF1 /* s09.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = s09.bin; sourceTree = "<group>"; };
@@ -414,7 +415,6 @@
 		CDDFF6254C8A58E63AC223D5 /* DiskOptimizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskOptimizer.swift; sourceTree = "<group>"; };
 		D05EB6710B1D2B6310DE45AC /* s14.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = s14.bin; sourceTree = "<group>"; };
 		D1732A13138B365E5C880F62 /* EggSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EggSound.swift; sourceTree = "<group>"; };
-		D1ED8BD91A6F607E02A45D83 /* EmojiPile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiPile.swift; sourceTree = "<group>"; };
 		D2C4C16E01184684E33C3437 /* MyLegSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyLegSound.swift; sourceTree = "<group>"; };
 		D2F34180D15CF8B53F58B2A2 /* TextInserter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInserter.swift; sourceTree = "<group>"; };
 		D3C7F5A4189B7652C993C384 /* v11.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = v11.bin; sourceTree = "<group>"; };
@@ -617,7 +617,6 @@
 			children = (
 				8F65B4AA9FDADABDE5375BFB /* DemoApps.swift */,
 				316F4B21B9003F877F40761B /* DemoPicker.swift */,
-				D1ED8BD91A6F607E02A45D83 /* EmojiPile.swift */,
 				353F0990B0FAB3A9B2464301 /* FeaturesStep.swift */,
 				16DD612F75A8413F6199A473 /* MenuBarGreeting.swift */,
 				25392484BF6E6DFE17C1C80D /* OnboardingHeader.swift */,
@@ -634,6 +633,7 @@
 				1DB2B43D8EC16D2098939E1F /* SettingsGlyph.swift */,
 				B0832835A001C69CBE2D794B /* SettingsGuide.swift */,
 				26D448E33A1EA359976A27A0 /* SettingsWindows.swift */,
+				43542E281C1C24F6EF7D4F2B /* WarmPulse.swift */,
 				92E45D979A2C378499399AC4 /* WelcomeStep.swift */,
 			);
 			path = Onboarding;
@@ -1109,7 +1109,6 @@
 				A637DCA2905238217427E806 /* EmojiBrowserCatalog.swift in Sources */,
 				8D584DDFB9305768A3547EAA /* EmojiBrowserViewModel.swift in Sources */,
 				786D4AD196F221CD0F7887DA /* EmojiDatabase.swift in Sources */,
-				3850271F88798240370EC85D /* EmojiPile.swift in Sources */,
 				67560B8C0EC9028ED9659937 /* EmojiRain.swift in Sources */,
 				2B36C9A8EE648C8DC1836F33 /* EmoticonTable.swift in Sources */,
 				75BBF0FDC76C3BB733E4C6C8 /* Engine.swift in Sources */,
@@ -1202,6 +1201,7 @@
 				D69A33630F4FD6D6EB950C67 /* UpdaterCoordinator.swift in Sources */,
 				2BF7E787E46AB243597A38CB /* VideoBlob.swift in Sources */,
 				F922D406959B592EDADFE6B5 /* VisualEffect.swift in Sources */,
+				1B89C572F6F72042F6C692B3 /* WarmPulse.swift in Sources */,
 				4C024B6EA9665C5DFDB80CE7 /* WarpDrive.swift in Sources */,
 				3A290EFA4E50DE37FFEDF912 /* WarpSound.swift in Sources */,
 				F36DCA1ED6601874FD22F1E4 /* WelcomeStep.swift in Sources */,

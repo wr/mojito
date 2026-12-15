@@ -93,7 +93,8 @@ struct OnboardingRoot: View {
 
     private var footer: some View {
         ZStack {
-            if !repairing { dots }
+            // Nothing left to count on the last screen, and its buttons can be wide.
+            if !repairing, step != .ready { dots.transition(.opacity) }
             HStack(spacing: 10) {
                 if !repairing, step != .welcome, step != .ready {
                     Button { go(-1) } label: {

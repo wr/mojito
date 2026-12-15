@@ -7,16 +7,22 @@ struct OnboardingStage: View {
 
     let height: CGFloat
 
+    private var window: CGSize { OnboardingRoot.windowSize }
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [tone.top, tone.bottom], startPoint: .topLeading, endPoint: .bottomTrailing)
             glow(tone.left, diameter: 460, x: -230, y: 130)
             glow(tone.right, diameter: 520, x: 250, y: -150)
             glow(tone.low, diameter: 420, x: 130, y: 220)
         }
         .frame(width: Self.size.width, height: Self.size.height)
+        // Drawn for the whole window, so nothing shifts as the height changes.
+        .frame(height: window.height, alignment: .top)
+        .background {
+            LinearGradient(colors: [tone.top, tone.bottom], startPoint: .topLeading,
+                           endPoint: UnitPoint(x: 1, y: Self.size.height / window.height))
+        }
         .drawingGroup()
         .frame(height: height, alignment: .top)
         .clipped()

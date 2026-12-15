@@ -16,7 +16,7 @@ enum OnboardingStep: Int, CaseIterable {
         case .welcome: return OnboardingStage.size.height
         case .practiceEmoji, .practiceSymbols: return 372
         case .permissions, .features, .preferences: return 180
-        case .ready: return 318
+        case .ready: return OnboardingRoot.windowSize.height
         }
     }
 
