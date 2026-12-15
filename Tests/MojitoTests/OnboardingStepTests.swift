@@ -18,8 +18,25 @@ struct OnboardingStepTests {
         #expect(OnboardingStep.resume(saved: OnboardingStep.ready.rawValue, permissionsGranted: true) == .welcome)
     }
 
+    @Test func practicesEachKindOfShortcutOnItsOwnScreen() {
+        let steps = OnboardingStep.all(for: .default)
+        #expect(steps == OnboardingStep.allCases)
+        #expect(steps.compactMap { $0.shortcode(.default) } == [":tada", "::star"])
+    }
+
+    @Test func practiceFollowsTheTriggersTheUserHas() {
+        var triggers = TriggerConfig.default
+        triggers.emoji.open = ";"
+        triggers.symbols.enabled = false
+        #expect(OnboardingStep.all(for: triggers).compactMap { $0.shortcode(triggers) } == [";tada"])
+
+        triggers.symbols.enabled = true
+        triggers.symbolsFollowEmoji = true
+        #expect(!OnboardingStep.all(for: triggers).contains(.practiceSymbols))
+    }
+
     @Test func laterScreensWaitForThePermissions() {
-        for step in [OnboardingStep.practice, .features, .preferences] {
+        for step in [OnboardingStep.practiceEmoji, .practiceSymbols, .features, .preferences] {
             #expect(OnboardingStep.resume(saved: step.rawValue, permissionsGranted: false) == .permissions)
         }
         #expect(OnboardingStep.resume(saved: OnboardingStep.permissions.rawValue, permissionsGranted: false) == .permissions)
@@ -28,23 +45,6 @@ struct OnboardingStepTests {
 
 @MainActor
 struct PracticeStepTests {
-
-    @Test func asksForOneShortcodePerTrigger() {
-        let rounds = PracticeStep.Round.all(.default)
-        #expect(rounds.map(\.shortcode) == [":tada", "::star"])
-        #expect(rounds.map(\.isSymbol) == [false, true])
-    }
-
-    @Test func followsTheTriggersTheUserHas() {
-        var config = TriggerConfig.default
-        config.emoji.open = ";"
-        config.symbols.enabled = false
-        #expect(PracticeStep.Round.all(config).map(\.shortcode) == [";tada"])
-
-        config.symbols.enabled = true
-        config.symbolsFollowEmoji = true
-        #expect(PracticeStep.Round.all(config).count == 1)
-    }
 
     @Test func noticesWhatWasInsertedButNotWhatWasTyped() {
         #expect(PracticeStep.insertedGlyphs(in: ":tada").isEmpty)

@@ -32,7 +32,7 @@ enum DemoLayout {
 struct DemoAppWindow: View {
     let app: DemoApp
     let content: DemoContent
-    /// In front, with an insertion point and coloured window buttons.
+    /// In front, with an insertion point.
     let active: Bool
 
     var body: some View {
@@ -59,20 +59,14 @@ struct DemoAppWindow: View {
 
 // MARK: - Shared parts
 
+/// Plain, so they aren't taken for this window's own.
 private struct WindowButtons: View {
-    let active: Bool
-
-    private static let colors = [Color(.sRGB, red: 1, green: 0.37, blue: 0.34),
-                                 Color(.sRGB, red: 1, green: 0.74, blue: 0.18),
-                                 Color(.sRGB, red: 0.16, green: 0.78, blue: 0.25)]
+    var tint: Color = .primary
 
     var body: some View {
         HStack(spacing: 9) {
-            ForEach(0..<3, id: \.self) { index in
-                Circle()
-                    .fill(active ? Self.colors[index] : Color.primary.opacity(0.16))
-                    .overlay(Circle().strokeBorder(.black.opacity(0.12), lineWidth: 0.5))
-                    .frame(width: 14, height: 14)
+            ForEach(0..<3, id: \.self) { _ in
+                Circle().fill(tint.opacity(0.13)).frame(width: 12, height: 12)
             }
         }
         .padding(.leading, 18)
@@ -81,12 +75,11 @@ private struct WindowButtons: View {
 }
 
 private struct Sidebar<Content: View>: View {
-    let active: Bool
     @ViewBuilder let content: Content
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            WindowButtons(active: active)
+            WindowButtons()
             content
             Spacer(minLength: 0)
         }
@@ -200,7 +193,7 @@ private struct MessagesApp: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            Sidebar(active: active) {
+            Sidebar {
                 HStack(spacing: 5) {
                     Image(systemName: "magnifyingglass").font(.system(size: 11))
                     Text(verbatim: "Search").font(.system(size: 12))
@@ -351,7 +344,7 @@ private struct NotesApp: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            Sidebar(active: active) {
+            Sidebar {
                 Text(verbatim: "Today")
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.secondary)
@@ -456,7 +449,7 @@ private struct TeamApp: View {
 
     private var sidebar: some View {
         VStack(alignment: .leading, spacing: 0) {
-            WindowButtons(active: active)
+            WindowButtons(tint: .white)
             HStack(spacing: 4) {
                 Text(verbatim: "Juniper Studio").font(.system(size: 14, weight: .bold))
                 Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold))
@@ -560,7 +553,7 @@ private struct MailApp: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 14) {
-                WindowButtons(active: active)
+                WindowButtons()
                 ToolbarGroup(symbols: ["paperplane"])
                 Spacer()
                 ToolbarGroup(symbols: ["arrowshape.turn.up.left", "paperclip"])

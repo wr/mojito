@@ -59,6 +59,18 @@ private struct Entrance: ViewModifier {
 extension View {
     /// Brings a piece of a screen into focus; a higher `order` arrives later.
     func entrance(_ order: Int) -> some View { modifier(Entrance(order: order)) }
+
+    /// The hand cursor over something clickable that doesn't look like a button.
+    @ViewBuilder
+    func pointingHand() -> some View {
+        if #available(macOS 15.0, *) {
+            pointerStyle(.link)
+        } else {
+            onHover { inside in
+                if inside { NSCursor.pointingHand.push() } else { NSCursor.pop() }
+            }
+        }
+    }
 }
 
 // MARK: - Surfaces

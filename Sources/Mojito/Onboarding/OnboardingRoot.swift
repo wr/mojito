@@ -11,7 +11,9 @@ struct OnboardingRoot: View {
     @EnvironmentObject private var permissions: PermissionsCoordinator
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var step: OnboardingStep
-    @State private var practiced = false
+    /// The practice screens that have been done.
+    @State private var practiced: Set<OnboardingStep> = []
+    @State private var steps: [OnboardingStep]
 
     init(repairing: Bool, permissionsGranted: Bool, guide: SettingsGuide, greeting: MenuBarGreeting) {
         self.repairing = repairing
@@ -21,8 +23,11 @@ struct OnboardingRoot: View {
         let defaults = UserDefaults.standard
         let saved = defaults.object(forKey: PrefsKey.onboardingStep) == nil
             ? nil : defaults.integer(forKey: PrefsKey.onboardingStep)
+        let steps = OnboardingStep.all(for: TriggerConfigStore.load())
+        let resumed = OnboardingStep.resume(saved: saved, permissionsGranted: permissionsGranted)
+        _steps = State(initialValue: steps)
         _step = State(initialValue: repairing
-            ? .permissions : .resume(saved: saved, permissionsGranted: permissionsGranted))
+            ? .permissions : steps.first { $0.rawValue >= resumed.rawValue } ?? .welcome)
     }
 
     var body: some View {
@@ -65,8 +70,14 @@ struct OnboardingRoot: View {
                 guide: guide,
                 open: openSettings
             )
-        case .practice:
-            PracticeStep(finished: $practiced)
+        case .practiceEmoji, .practiceSymbols:
+            PracticeStep(
+                shortcode: step.shortcode(TriggerConfigStore.load()) ?? "",
+                forSymbols: step == .practiceSymbols,
+                isFirst: step == steps.first(where: \.isPractice),
+                isLast: step == steps.last(where: \.isPractice),
+                landed: { [step] in finishPractice(step) }
+            )
         case .features:
             FeaturesStep()
         case .preferences:
@@ -114,7 +125,7 @@ struct OnboardingRoot: View {
 
     private var dots: some View {
         HStack(spacing: 6) {
-            ForEach(OnboardingStep.allCases, id: \.self) { item in
+            ForEach(steps, id: \.self) { item in
                 Capsule()
                     .fill(item == step ? OnboardingStyle.greenText : Color.primary.opacity(0.16))
                     .frame(width: item == step ? 18 : 6, height: 6)
@@ -122,12 +133,12 @@ struct OnboardingRoot: View {
         }
         .animation(.spring(duration: 0.4, bounce: 0.2), value: step)
         .accessibilityElement()
-        .accessibilityLabel(Text("Step \(step.rawValue + 1) of \(OnboardingStep.allCases.count)"))
+        .accessibilityLabel(Text("Step \((steps.firstIndex(of: step) ?? 0) + 1) of \(steps.count)"))
     }
 
     @ViewBuilder
     private var primary: some View {
-        if step == .practice, !practiced {
+        if step.isPractice, !practiced.contains(step) {
             // Not the default button: Return belongs to the picker here.
             Button("Skip") { advance() }
                 .buttonStyle(.bordered)
@@ -159,9 +170,21 @@ struct OnboardingRoot: View {
     }
 
     private func go(_ offset: Int) {
-        guard let next = OnboardingStep(rawValue: step.rawValue + offset) else { return }
+        // Turning a kind of shortcut on or off adds or removes its practice.
+        steps = OnboardingStep.all(for: TriggerConfigStore.load())
+        guard let next = offset > 0 ? steps.first(where: { $0.rawValue > step.rawValue })
+                                    : steps.last(where: { $0.rawValue < step.rawValue }) else { return }
         withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.55, bounce: 0.12)) {
             step = next
+        }
+    }
+
+    /// The last one waits for Continue; the others move on once it has sunk in.
+    private func finishPractice(_ done: OnboardingStep) {
+        practiced.insert(done)
+        guard done != steps.last(where: \.isPractice) else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.1) {
+            if step == done { go(1) }
         }
     }
 

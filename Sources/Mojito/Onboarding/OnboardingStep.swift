@@ -4,7 +4,8 @@ import CoreGraphics
 enum OnboardingStep: Int, CaseIterable {
     case welcome
     case permissions
-    case practice
+    case practiceEmoji
+    case practiceSymbols
     case features
     case preferences
     case ready
@@ -13,9 +14,29 @@ enum OnboardingStep: Int, CaseIterable {
     var stageHeight: CGFloat {
         switch self {
         case .welcome: return OnboardingStage.size.height
-        case .practice: return 372
+        case .practiceEmoji, .practiceSymbols: return 372
         case .permissions, .features, .preferences: return 180
         case .ready: return 318
+        }
+    }
+
+    /// The screens to go through. There's nothing to practice for a kind of
+    /// shortcut that's turned off.
+    static func all(for triggers: TriggerConfig) -> [OnboardingStep] {
+        allCases.filter { !$0.isPractice || $0.shortcode(triggers) != nil }
+    }
+
+    var isPractice: Bool { self == .practiceEmoji || self == .practiceSymbols }
+
+    /// What to type on a practice screen, using the triggers the user has now.
+    func shortcode(_ triggers: TriggerConfig) -> String? {
+        switch self {
+        case .practiceEmoji where triggers.emoji.enabled:
+            return triggers.emoji.open + "tada"
+        case .practiceSymbols where triggers.symbols.enabled && !triggers.symbolsFollowEmoji:
+            return triggers.symbols.open + "star"
+        default:
+            return nil
         }
     }
 

@@ -86,6 +86,7 @@ struct WelcomeStep: View {
                     .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
+                .pointingHand()
                 .accessibilityAddTraits(item == act ? .isSelected : [])
             }
         }

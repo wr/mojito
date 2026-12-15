@@ -12,17 +12,23 @@ struct DemoPicker: View {
     @ObservedObject var list: PickerViewModel
     @ObservedObject var gifs: GifPickerViewModel
 
-    /// Shorter than the real one, which is taller than the stage.
-    private static let gifContentHeight: CGFloat = 186
+    /// The apps are drawn smaller than life, so the pickers are too.
+    static let scale: CGFloat = 0.8
+    /// Two rows. The real one is taller than the stage.
+    private static let gifContentHeight: CGFloat = 242
 
     var body: some View {
         if kind == .gifs || !list.results.isEmpty {
             let frame = placement
-            content
-                .frame(width: frame.width, height: frame.height, alignment: .top)
-                .background(PanelShadow(cornerRadius: cornerRadius))
-                .offset(x: frame.minX, y: frame.minY)
-                .allowsHitTesting(false)
+            PanelGlass(cornerRadius: cornerRadius) {
+                content
+                    .frame(width: size.width, height: size.height, alignment: .top)
+                    .scaleEffect(Self.scale, anchor: .topLeading)
+                    .frame(width: frame.width, height: frame.height, alignment: .topLeading)
+            }
+            .background(PanelShadow(cornerRadius: cornerRadius))
+            .offset(x: frame.minX, y: frame.minY)
+            .allowsHitTesting(false)
         }
     }
 
@@ -30,29 +36,30 @@ struct DemoPicker: View {
     private var content: some View {
         switch kind {
         case .list:
-            PanelGlass(cornerRadius: cornerRadius) { PickerView(viewModel: list) }
+            PickerView(viewModel: list)
         case .gifs:
-            PanelGlass(cornerRadius: cornerRadius) {
-                GifPickerView(viewModel: gifs, onPick: { _ in }, onDismiss: {}, contentHeight: Self.gifContentHeight)
-            }
+            GifPickerView(viewModel: gifs, onPick: { _ in }, onDismiss: {}, contentHeight: Self.gifContentHeight)
         }
     }
 
     private var cornerRadius: CGFloat {
-        kind == .gifs ? GifPickerLayout.cornerRadius : PickerLayout.cornerRadius
+        (kind == .gifs ? GifPickerLayout.cornerRadius : PickerLayout.cornerRadius) * Self.scale
+    }
+
+    /// Before scaling.
+    private var size: CGSize {
+        guard kind == .gifs else { return PickerLayout.listSize(resultCount: list.results.count) }
+        return CGSize(width: GifPickerLayout.width,
+                      height: Self.gifContentHeight + GifPickerLayout.panelHeight - GifPickerLayout.contentHeight - 12)
     }
 
     /// Where the panels would open if the stage were the screen. AppKit's
     /// origin is at the bottom.
     private var placement: CGRect {
         let stage = OnboardingStage.size
-        let size = kind == .gifs
-            ? CGSize(width: GifPickerLayout.width,
-                     height: Self.gifContentHeight + GifPickerLayout.panelHeight - GifPickerLayout.contentHeight - 12)
-            : PickerLayout.listSize(resultCount: list.results.count)
         let up = PanelPositioner.frame(
             anchor: CGRect(x: caret.minX, y: stage.height - caret.maxY, width: 0, height: caret.height),
-            size: size,
+            size: CGSize(width: size.width * Self.scale, height: size.height * Self.scale),
             in: CGRect(origin: .zero, size: stage),
             clampMinY: true
         )
