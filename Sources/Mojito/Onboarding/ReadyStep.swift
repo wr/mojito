@@ -39,14 +39,15 @@ struct ReadyStep: View {
                 .entrance(2)
         }
         .background(alignment: .top) {
-            WarmPulse(center: Self.center, reach: reach, pulses: pulses)
+            WindowGlow(center: Self.center, reach: reach, pulses: pulses)
         }
         .task {
             // Once the icon has settled.
             try? await Task.sleep(for: .milliseconds(750))
             guard !Task.isCancelled else { return }
             pulse()
-            try? await Task.sleep(for: .milliseconds(2600))
+            // As the glow starts to leave the display.
+            try? await Task.sleep(for: .seconds(Self.pressTime + RippleView.duration + 0.2))
             if !Task.isCancelled { greet(iconFrame) }
         }
     }

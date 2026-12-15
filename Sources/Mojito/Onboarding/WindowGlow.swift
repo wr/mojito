@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// Ripples of light that leave the window in a warm glow. `ScreenGlow` takes
-/// them on from the window's edge.
-struct WarmPulse: View {
-    /// Where the ripples start, from the top left of the window.
+/// A ripple of light that leaves the window lit from behind the app icon.
+/// `ScreenGlow` takes it on from the window's edge.
+struct WindowGlow: View {
+    /// Where the ripple starts, from the top left of the window.
     let center: CGPoint
-    /// How far they go, which is well past the window.
+    /// How far it goes, which is well past the window.
     let reach: CGFloat
     /// Goes up by one for each pulse. The first one brings the glow.
     let pulses: Int
@@ -40,19 +40,32 @@ struct WarmPulse: View {
     private var glow: some View {
         ZStack {
             LinearGradient(colors: [tone.top, tone.bottom], startPoint: .top, endPoint: .bottom)
-            RadialGradient(colors: [tone.side, tone.side.opacity(0)], center: UnitPoint(x: 1, y: 0.12), startRadius: 0, endRadius: 460)
-            RadialGradient(colors: [tone.core, tone.core.opacity(0)], center: unit, startRadius: 30, endRadius: colorScheme == .dark ? 250 : 300)
+            RadialGradient(stops: Self.fade(tone.light), center: unit, startRadius: 0, endRadius: 380)
+            RoundedRectangle(cornerRadius: 30, style: .continuous)
+                .fill(tone.halo)
+                .frame(width: 122, height: 122)
+                .blur(radius: 32)
+                .position(center)
         }
         .drawingGroup()
     }
 
-    private var tone: (top: Color, bottom: Color, side: Color, core: Color, ripple: Color) {
+    /// Eases out at both ends. A straight fade stops at an edge you can see.
+    private static func fade(_ color: Color) -> [Gradient.Stop] {
+        (0...16).map { step in
+            let distance = Double(step) / 16
+            return .init(color: color.opacity(pow(cos(distance * .pi / 2), 2)), location: distance)
+        }
+    }
+
+    /// Greens from the icon and the backdrop. Anything warm clashes with the icon.
+    private var tone: (top: Color, bottom: Color, light: Color, halo: Color, ripple: Color) {
         func rgb(_ hex: UInt32) -> Color {
             Color(.sRGB, red: Double(hex >> 16 & 0xFF) / 255, green: Double(hex >> 8 & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
         }
         return colorScheme == .dark
-            ? (rgb(0x34190F), rgb(0x1D1513), rgb(0x55211C), rgb(0xC26A1C), rgb(0xFFC978))
-            : (rgb(0xFFD08A), rgb(0xFFF8EE), rgb(0xFFBC98), rgb(0xFFF0C4), rgb(0xFFFFFF))
+            ? (rgb(0x12302A), rgb(0x0C1715), rgb(0x2FA66A).opacity(0.42), rgb(0x7BE32B).opacity(0.4), rgb(0xB6F09A))
+            : (rgb(0xA4DDB8), rgb(0xF2FAF1), rgb(0xF1FFD6).opacity(0.9), rgb(0xD2F78E).opacity(0.7), rgb(0xFFFFFF))
     }
 }
 
@@ -70,7 +83,7 @@ private struct Spread: View, Animatable {
     var body: some View {
         let radius = max(progress * reach, 1)
         RadialGradient(
-            stops: [.init(color: .black, location: 0), .init(color: .black, location: max(1 - RippleView.gap(at: progress) / max(progress, 0.001), 0)), .init(color: .clear, location: 1)],
+            stops: [.init(color: .black, location: 0), .init(color: .black, location: max(1 - RippleView.front(at: progress) / max(progress, 0.001), 0)), .init(color: .clear, location: 1)],
             center: center, startRadius: 0, endRadius: radius
         )
         .opacity(min(progress * 12, 1))
