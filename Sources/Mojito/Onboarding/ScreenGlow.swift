@@ -13,6 +13,7 @@ final class ScreenGlow {
 
     /// Over the menu bar and the Dock, under the icon's flight to the menu bar.
     private static let level = NSWindow.Level(NSWindow.Level.popUpMenu.rawValue - 1)
+    private static let hold: TimeInterval = 0.1
     private static let fade: TimeInterval = 0.8
 
     /// Lime at the icon to teal at the rim, like the window's own glow.
@@ -68,7 +69,7 @@ final class ScreenGlow {
 
         ending?.cancel()
         ending = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(still ? 0.9 : RippleView.run))
+            try? await Task.sleep(for: .seconds((still ? 0.8 : RippleView.duration) + Self.hold))
             guard !Task.isCancelled else { return }
             self?.fadeOut(Self.fade)
             try? await Task.sleep(for: .seconds(Self.fade))

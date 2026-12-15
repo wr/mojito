@@ -1,17 +1,11 @@
 import AppKit
 import SwiftUI
 
-/// Rings of light that spread from a point. Core Animation draws them, so they
-/// stay smooth across a whole display and match inside and outside the window.
-///
-/// They speed up and swell on the way: with equal gaps all the way out, the
-/// rings look as if they bunch up once the circles are large.
+/// A ring of light that spreads from a point. Core Animation draws it, so it
+/// stays smooth across a whole display and matches inside and outside the window.
+/// It speeds up and swells on the way.
 final class RippleView: NSView {
-    static let duration: TimeInterval = 2.2
-    private static let rings = 3
-    private static let stagger: TimeInterval = 0.6
-    /// Until the last ring is too faint to see.
-    static let run = duration + stagger
+    static let duration: TimeInterval = 1.3
 
     /// The speed at the start, where 1 is the average. It rises evenly to 2 minus this.
     private static let launch = 0.6
@@ -22,19 +16,19 @@ final class RippleView: NSView {
     /// How far behind its front the glow is at full strength, as a share of the
     /// whole distance, once it has gone `progress` of the way.
     static func front(at progress: CGFloat) -> CGFloat {
-        0.26 / duration * (launch * launch + 4 * (1 - launch) * progress).squareRoot()
+        0.12 * (launch * launch + 4 * (1 - launch) * progress).squareRoot()
     }
 
-    /// How thick a ring is there, on the same scale.
+    /// How thick the ring is there, on the same scale.
     private static func thickness(at progress: CGFloat) -> CGFloat { 0.14 + 0.32 * progress }
 
-    /// How strong a ring is there. It's gone before the corners of the display,
+    /// How strong the ring is there. It's gone before the corners of the display,
     /// and very faint by the sides.
     private static func strength(at progress: CGFloat) -> CGFloat {
-        min(progress / 0.08, 1) * pow(cos(min(progress / 0.75, 1) * .pi / 2), 2)
+        0.75 * min(progress / 0.08, 1) * pow(cos(min(progress / 0.75, 1) * .pi / 2), 2)
     }
 
-    /// Across a ring, from its back to its front: where each stop is and how
+    /// Across the ring, from its back to its front: where each stop is and how
     /// strong. Both edges ease to nothing.
     private static let profile = (0...8).map { step in
         let across = CGFloat(step) / 8
@@ -54,28 +48,25 @@ final class RippleView: NSView {
 
     func pulse(from center: CGPoint, reach: CGFloat, color: NSColor) {
         let colors = Self.profile.map { color.withAlphaComponent(color.alphaComponent * $0.strength) }
-        for order in 0..<Self.rings {
-            let peak = 0.75 - 0.15 * CGFloat(order)
-            let steps = (0...25).map { CGFloat($0) / 25 }
-            let fade = CAKeyframeAnimation(keyPath: "opacity")
-            fade.values = steps.map { peak * Self.strength(at: $0) }
-            fade.keyTimes = steps.map { $0 as NSNumber }
-            CATransaction.begin()
-            let ring = Self.disc(colors, center: center, reach: reach) { size in
-                Self.profile.map { 1 - Self.thickness(at: size) * (1 - $0.across) / size }
-            }
-            ring.opacity = 0
-            CATransaction.setCompletionBlock { ring.removeFromSuperlayer() }
-            layer?.addSublayer(ring)
-            Self.spread(ring, with: [fade], delay: Self.stagger * Double(order))
-            CATransaction.commit()
+        let steps = (0...25).map { CGFloat($0) / 25 }
+        let fade = CAKeyframeAnimation(keyPath: "opacity")
+        fade.values = steps.map { Self.strength(at: $0) }
+        fade.keyTimes = steps.map { $0 as NSNumber }
+        CATransaction.begin()
+        let ring = Self.disc(colors, center: center, reach: reach) { size in
+            Self.profile.map { 1 - Self.thickness(at: size) * (1 - $0.across) / size }
         }
+        ring.opacity = 0
+        CATransaction.setCompletionBlock { ring.removeFromSuperlayer() }
+        layer?.addSublayer(ring)
+        Self.spread(ring, with: [fade])
+        CATransaction.commit()
     }
 
     /// Call with each pulse that starts behind another window. macOS stops
     /// drawing animations that are wholly covered by a solid window and only
-    /// looks again once a second, so the rings would come out late. A layer too
-    /// faint to see, animating across the whole view, keeps them going.
+    /// looks again once a second, so the ring would come out late. A layer too
+    /// faint to see, animating across the whole view, keeps it going.
     func stayAwake(color: NSColor) {
         let veil = CALayer()
         veil.frame = bounds
@@ -83,7 +74,7 @@ final class RippleView: NSView {
         layer?.addSublayer(veil)
         let fade = CABasicAnimation(keyPath: "opacity")
         fade.fromValue = 0.5
-        fade.duration = Self.duration + Self.stagger * Double(Self.rings - 1)
+        fade.duration = Self.duration
         CATransaction.begin()
         CATransaction.setCompletionBlock { veil.removeFromSuperlayer() }
         veil.add(fade, forKey: "fade")
@@ -117,7 +108,7 @@ final class RippleView: NSView {
     }
 
     /// Grows a disc from its centre to full size.
-    static func spread(_ disc: CAGradientLayer, with others: [CAAnimation] = [], delay: TimeInterval = 0) {
+    static func spread(_ disc: CAGradientLayer, with others: [CAAnimation] = []) {
         let grow = CABasicAnimation(keyPath: "transform.scale")
         grow.fromValue = 0.001
         grow.toValue = 1
@@ -125,13 +116,11 @@ final class RippleView: NSView {
         group.animations = [grow, disc.value(forKey: "settle") as? CAAnimation].compactMap { $0 } + others
         group.duration = duration
         group.timingFunction = CAMediaTimingFunction(controlPoints: Float(curve.x1), Float(curve.y1), Float(curve.x2), Float(curve.y2))
-        group.beginTime = disc.convertTime(CACurrentMediaTime(), from: nil) + delay
-        group.fillMode = .backwards
         disc.add(group, forKey: "spread")
     }
 }
 
-/// Sends out rings each time `pulses` goes up.
+/// Sends out a ring each time `pulses` goes up.
 struct Ripples: NSViewRepresentable {
     let pulses: Int
     let center: CGPoint

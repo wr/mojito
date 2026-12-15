@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// Ripples of light that leave the window lit from behind the app icon.
-/// `ScreenGlow` takes them on from the window's edge.
+/// A ripple of light that leaves the window lit from behind the app icon.
+/// `ScreenGlow` takes it on from the window's edge.
 struct WindowGlow: View {
-    /// Where the ripples start, from the top left of the window.
+    /// Where the ripple starts, from the top left of the window.
     let center: CGPoint
-    /// How far they go, which is well past the window.
+    /// How far it goes, which is well past the window.
     let reach: CGFloat
     /// Goes up by one for each pulse. The first one brings the glow.
     let pulses: Int
