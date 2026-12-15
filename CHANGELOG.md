@@ -7,8 +7,9 @@ updater.
 
 ## v1.12.1
 
-## Changed
-- The last setup screen glows green to match the app icon, with one quick pulse, and the note under the menu bar icon is now Liquid Glass. ([#282](https://github.com/wr/mojito/pull/282), [#284](https://github.com/wr/mojito/pull/284))
+## Fixed
+- Fixed a visual glitch in onboarding. ([#282](https://github.com/wr/mojito/pull/282), [#284](https://github.com/wr/mojito/pull/284))
+- Fixed an issue with automatic updates. ([#285](https://github.com/wr/mojito/pull/285))
 
 ## v1.12.0
 
