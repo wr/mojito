@@ -4,6 +4,9 @@ import SwiftUI
 enum OnboardingStyle {
     /// For buttons and badges with white on top.
     static let green = Color(.sRGB, red: 0.07, green: 0.52, blue: 0.28)
+    /// The backdrop's other two hues, for telling the kinds of shortcut apart.
+    static let yellow = Color(.sRGB, red: 0.95, green: 0.66, blue: 0.05)
+    static let teal = Color(.sRGB, red: 0.05, green: 0.50, blue: 0.53)
     /// For green text, which needs to be lighter on a dark window.
     static let greenText = Color(nsColor: NSColor(name: nil) { appearance in
         appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua

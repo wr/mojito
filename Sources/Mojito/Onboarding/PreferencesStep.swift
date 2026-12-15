@@ -11,7 +11,7 @@ struct PreferencesStep: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            StepIcon(symbol: "slider.horizontal.3", tint: .purple)
+            StepIcon(symbol: "slider.horizontal.3")
                 .frame(height: OnboardingStep.preferences.stageHeight)
                 .entrance(0)
 

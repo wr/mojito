@@ -23,8 +23,7 @@ struct PermissionsStep: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            StepIcon(symbol: allGranted ? "lock.open.fill" : "lock.fill",
-                     tint: allGranted ? OnboardingStyle.green : .blue)
+            StepIcon(symbol: allGranted ? "lock.open.fill" : "lock.fill")
                 .frame(height: OnboardingStep.permissions.stageHeight)
                 .entrance(0)
 

@@ -41,10 +41,10 @@ struct OnboardingStage: View {
 }
 
 /// An SF Symbol on a coloured tile, like System Settings' icons, for the top of
-/// a screen.
+/// a screen. Keep tints to the backdrop's own hues; others clash with it.
 struct StepIcon: View {
     let symbol: String
-    let tint: Color
+    var tint: Color = OnboardingStyle.green
     var side: CGFloat = 84
 
     @State private var arrived = false

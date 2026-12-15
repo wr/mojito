@@ -8,9 +8,9 @@ struct FeaturesStep: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 18) {
-                icon("face.smiling.fill", .orange, on: triggers.emoji.enabled)
-                icon("command", .indigo, on: triggers.symbols.enabled)
-                icon("photo.fill", .pink, on: triggers.gif.enabled)
+                icon("face.smiling.fill", OnboardingStyle.yellow, on: triggers.emoji.enabled)
+                icon("command", OnboardingStyle.green, on: triggers.symbols.enabled)
+                icon("photo.fill", OnboardingStyle.teal, on: triggers.gif.enabled)
             }
             .frame(height: OnboardingStep.features.stageHeight)
             .entrance(0)
@@ -22,12 +22,12 @@ struct FeaturesStep: View {
             .padding(.top, 24)
 
             OnboardingGroup {
-                row(.emoji, icon: "face.smiling.fill", tint: .orange, title: "Emoji",
+                row(.emoji, icon: "face.smiling.fill", tint: OnboardingStyle.yellow, title: "Emoji",
                     subtitle: "Type a shortcut to insert any emoji.", setting: $triggers.emoji)
-                row(.symbols, icon: "command", tint: .indigo, title: "Symbols",
+                row(.symbols, icon: "command", tint: OnboardingStyle.green, title: "Symbols",
                     subtitle: "Symbols like ★ ✓ ÷ ©.", setting: $triggers.symbols,
                     follows: $triggers.symbolsFollowEmoji)
-                row(.gif, icon: "photo.fill", tint: .pink, title: "GIF search",
+                row(.gif, icon: "photo.fill", tint: OnboardingStyle.teal, title: "GIF search",
                     subtitle: "GIFs from KLIPY.", setting: $triggers.gif, isLast: true)
             }
             .frame(width: 500)

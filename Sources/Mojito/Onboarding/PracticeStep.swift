@@ -19,8 +19,7 @@ struct PracticeStep: View {
     var body: some View {
         VStack(spacing: 0) {
             VStack(spacing: 26) {
-                StepIcon(symbol: done ? "checkmark" : "keyboard.fill",
-                         tint: done ? OnboardingStyle.green : .gray, side: 64)
+                StepIcon(symbol: done ? "checkmark" : "keyboard.fill", side: 64)
                 TextField(text: $text, prompt: Text(verbatim: shortcode)) { EmptyView() }
                     .textFieldStyle(.plain)
                     .font(.system(size: 20))
