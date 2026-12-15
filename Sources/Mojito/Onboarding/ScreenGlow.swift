@@ -31,7 +31,7 @@ final class ScreenGlow {
         guard let frame = screen(at: origin)?.frame else { return nil }
         let farthest = hypot(max(origin.x - frame.minX, frame.maxX - origin.x),
                              max(origin.y - frame.minY, frame.maxY - origin.y))
-        return farthest / (1 - RippleView.gap)
+        return farthest / (1 - RippleView.gap(at: 1))
     }
 
     func pulse(from origin: CGPoint) {
@@ -49,7 +49,7 @@ final class ScreenGlow {
         } else {
             view = RippleView(frame: CGRect(origin: .zero, size: screen.frame.size))
             let glow = RippleView.disc([tone.core, tone.middle, tone.rim, tone.rim.withAlphaComponent(0)], center: center, reach: reach) {
-                [0.16, 0.36, max(1 - RippleView.gap / $0, 0.36), 1]
+                [0.16, 0.36, max(1 - RippleView.gap(at: $0) / $0, 0.36), 1]
             }
             view.layer?.addSublayer(glow)
             show(view, on: screen, under: window)

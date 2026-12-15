@@ -1,17 +1,28 @@
 import AppKit
 import SwiftUI
 
-/// Rings of light that spread from a point, all at one steady speed so the
-/// gaps between them stay the same. Core Animation draws them, so they stay
-/// smooth across a whole display and match inside and outside the window.
+/// Rings of light that spread from a point. Core Animation draws them, so they
+/// stay smooth across a whole display and match inside and outside the window.
+///
+/// They speed up a little on the way: with equal gaps all the way out, the
+/// rings look as if they bunch up once the circles are large.
 final class RippleView: NSView {
     static let duration: TimeInterval = 2.2
-    static let travel = Animation.linear(duration: duration)
     private static let rings = 3
     private static let stagger: TimeInterval = 0.26
-    /// From one ring to the next, as a share of how far they go. The glow
-    /// behind the first ring takes as long to build up to full strength.
-    static let gap = CGFloat(stagger / duration)
+
+    /// The speed at the start, where 1 is the average. It rises evenly to 2 minus this.
+    private static let launch = 0.6
+    /// The curve that does that, for both animation systems.
+    private static let curve = (x1: 1.0 / 3, y1: launch / 3, x2: 2.0 / 3, y2: (1 + launch) / 3)
+    static let travel = Animation.timingCurve(curve.x1, curve.y1, curve.x2, curve.y2, duration: duration)
+
+    /// From a ring to the next one behind it, as a share of the whole distance,
+    /// once it has gone `progress` of the way. The glow behind the first ring
+    /// takes as long to build up to full strength.
+    static func gap(at progress: CGFloat) -> CGFloat {
+        stagger / duration * (launch * launch + 4 * (1 - launch) * progress).squareRoot()
+    }
 
     override var isFlipped: Bool { true }
 
@@ -34,7 +45,7 @@ final class RippleView: NSView {
             CATransaction.begin()
             // Half as thick as the gap, and brightest near the front.
             let ring = Self.disc([clear, color, clear], center: center, reach: reach) {
-                [1 - Self.gap * 0.5 / $0, 1 - Self.gap * 0.1 / $0, 1]
+                [1 - Self.gap(at: $0) * 0.5 / $0, 1 - Self.gap(at: $0) * 0.1 / $0, 1]
             }
             ring.opacity = 0
             CATransaction.setCompletionBlock { ring.removeFromSuperlayer() }
@@ -96,6 +107,7 @@ final class RippleView: NSView {
         let group = CAAnimationGroup()
         group.animations = [grow, disc.value(forKey: "settle") as? CAAnimation].compactMap { $0 } + others
         group.duration = duration
+        group.timingFunction = CAMediaTimingFunction(controlPoints: Float(curve.x1), Float(curve.y1), Float(curve.x2), Float(curve.y2))
         group.beginTime = disc.convertTime(CACurrentMediaTime(), from: nil) + delay
         group.fillMode = .backwards
         disc.add(group, forKey: "spread")
