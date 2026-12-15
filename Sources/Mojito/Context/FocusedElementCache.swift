@@ -65,7 +65,9 @@ final class FocusedElementCache {
     // Classifies off-thread; publishes iff focus hasn't moved. AX-opaque apps that miss within-app moves rely on the exclusion list as backstop.
     private nonisolated func reclassify(_ element: AXUIElement) {
         let generation = fieldGeneration.withLock { $0 }
-        Self.seedQueue.async {
+        var pid: pid_t = 0
+        AXUIElementGetPid(element, &pid)
+        Self.queue(for: pid).async {
             // Focus already moved on again → skip the round-trips entirely.
             guard self.fieldGeneration.withLock({ $0 }) == generation else { return }
             AXUIElementSetMessagingTimeout(element, Self.seedTimeout)
@@ -118,6 +120,13 @@ final class FocusedElementCache {
     /// Serial so a hung app's seed can't overlap the next one; each call is
     /// bounded by `seedTimeout` below.
     private static let seedQueue = DispatchQueue(label: "mojito.ax.focusSeed", qos: .userInitiated)
+
+    /// AX calls into our own process skip IPC and run AppKit's accessibility
+    /// code on the calling thread. That code isn't thread-safe, so off-main
+    /// they race the main thread answering other AX clients, and crash.
+    nonisolated static func queue(for pid: pid_t) -> DispatchQueue {
+        pid == getpid() ? .main : seedQueue
+    }
 
     /// Per-element AX timeout for the seed round-trips. Tighter than the
     /// process-wide 0.5s: a stale seed is discarded by the generation check
@@ -186,7 +195,7 @@ final class FocusedElementCache {
 
         seedInFlight = true
         let work = DispatchWorkItem { [weak self] in
-            Self.seedQueue.async {
+            Self.queue(for: pid).async {
                 self?.seed(pid: pid, generation: generation, fieldGen: nil, attempt: 0, registerObserver: true)
             }
         }
@@ -213,7 +222,7 @@ final class FocusedElementCache {
         let fieldGen = fieldGeneration.withLock { $0 }
         let registerObserver = observer == nil
         seedInFlight = true
-        Self.seedQueue.asyncAfter(deadline: .now() + delay) {
+        Self.queue(for: pid).asyncAfter(deadline: .now() + delay) {
             self.seed(
                 pid: pid, generation: generation, fieldGen: fieldGen,
                 attempt: attempt, registerObserver: registerObserver
@@ -221,7 +230,7 @@ final class FocusedElementCache {
         }
     }
 
-    /// Runs on `seedQueue`. Both AX calls here block on the target app's
+    /// Runs on `queue(for: pid)`. Both AX calls here block on the target app's
     /// reply, which is the whole reason they're off the main thread. A seed
     /// superseded by a newer activation bails before each round-trip — its
     /// result would be discarded anyway, and dead seeds draining serially

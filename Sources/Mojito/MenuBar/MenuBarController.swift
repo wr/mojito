@@ -74,6 +74,15 @@ final class MenuBarController {
         statusItem = nil
     }
 
+    /// Where the icon is on screen. Nil while it's turned off, or hidden by a
+    /// full menu bar or another app.
+    var iconFrame: CGRect? {
+        guard let button = statusItem?.button, let window = button.window, window.occlusionState.contains(.visible)
+        else { return nil }
+        let frame = window.convertToScreen(button.convert(button.bounds, to: nil))
+        return NSScreen.screens.contains { $0.frame.intersects(frame) } ? frame : nil
+    }
+
     private static var shouldShowMenuBarIcon: Bool {
         (UserDefaults.standard.object(forKey: PrefsKey.showMenuBarIcon) as? Bool) ?? true
     }

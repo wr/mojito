@@ -29,6 +29,8 @@ struct TriggerPicker: View {
     /// When the mode's default *is* "follow emoji" (symbols / quick access),
     /// the pill's ✗ returns to that rather than to a preset open.
     var defaultFollowsEmoji: Bool = false
+    /// Off where the row already names the feature; VoiceOver still reads it.
+    var showsLabel: Bool = true
 
     /// Whether the custom pill is showing. Explicit state (not derived from
     /// `open`) so typing a value that happens to match a preset (`:`, `;`, …)
@@ -79,8 +81,10 @@ struct TriggerPicker: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Text(rowLabel)
-            Spacer(minLength: 0)
+            if showsLabel {
+                Text(rowLabel)
+                Spacer(minLength: 0)
+            }
             if showPill {
                 CustomTriggerPill(text: $open) {
                     // ✗ → the mode's default (menu returns): "follow emoji" for
@@ -148,6 +152,7 @@ struct TriggerPicker: View {
         .menuStyle(.button)
         .buttonStyle(.bordered)
         .fixedSize()
+        .accessibilityLabel(Text(verbatim: "\(rowLabel), \(menuLabel)"))
     }
 }
 

@@ -10,11 +10,12 @@ struct GifPickerView: View {
     let onPick: (GifAsset) -> Void
     /// Called when the user dismisses (Esc / click-away).
     let onDismiss: () -> Void
+    var contentHeight = GifPickerLayout.contentHeight
 
     var body: some View {
         VStack(spacing: 0) {
             content
-                .frame(height: GifPickerLayout.contentHeight)
+                .frame(height: contentHeight)
             Divider().opacity(0.4)
             footer
         }

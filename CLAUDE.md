@@ -200,6 +200,21 @@ Mojito sends one anonymous ping per install per UTC day. Every install sends the
 
 Both windows route through `DockIconManager.windowDidOpen()` / `.windowDidClose()`, which ref-counts visible non-menubar windows and toggles `NSApp.setActivationPolicy(.regular / .accessory)` accordingly. When any settings/onboarding window is open, Mojito has a dock icon and shows in ⌘Tab; when the last closes, it drops back to a pure menu-bar app.
 
+`OnboardingRoot` keeps one `OnboardingStage` (a drawn backdrop, never the user's own desktop picture) behind every step and only changes its height. The later steps put an SF Symbol `StepIcon` on it. Only the welcome step has stand-in apps (`DemoApps`), whose sample text is deliberately English in every language; their window chrome follows macOS 27 (edge-to-edge sidebars). `DemoPicker` hosts the real `PickerView` / `GifPickerView` with the real `PanelPositioner` placement, on bundled GIFs, all drawn at `DemoPicker.scale` because the apps are smaller than life. It can't use the pickers' `PopoverGlass`: clear glass turns see-through in an active window, which the real panels never are, so it has a frosted material matched to them. Check it with the app in front. The real pickers open, move and close in a single frame and the text swap is instant, so don't add animation to either in the demo.
+
+Each kind of shortcut has its own practice screen, and `OnboardingStep.all(for:)` leaves out the ones that are turned off. Don't count steps from `allCases`.
+
+On the last screen the backdrop fills the window, and the app icon sends out a pulse that leaves the window in a warm glow (`WarmPulse`). `ScreenGlow` carries the same pulse on across the whole display, over the menu bar and Dock, then fades away. It's a click-through panel under the onboarding window, which is raised above everything while it's there. `RippleView` draws the rings in both, so they line up at the window's edge. Each pulse on the display needs `stayAwake`: macOS redraws an animation only about once a second while it's wholly behind a solid window, as these rings are at first. Clicking the icon sends another. With Reduce Motion the glow only fades in and out. Elsewhere the backdrop is green, so `StepIcon` tints stick to its own hues (green, yellow, teal).
+
+The permissions step opens System Settings and docks `SettingsGuide` beside it. `SettingsWindows` works out which step the user is on from the sizes of System Settings' windows, which need no permission to read; it never touches their contents. If a macOS update changes those sheets, the guide still shows every step but may highlight the wrong one.
+
+To look at a step without redoing setup, pass its number (and, in Debug builds, pretend permissions with `none`, `limited`, `control` or `full`):
+
+```bash
+MOJITO_ONBOARDING_ACCESS=none "/Applications/Mojito Dev.app/Contents/MacOS/Mojito Dev" \
+  -mojito.onboarding.complete NO -mojito.onboarding.step 1
+```
+
 `SettingsRoot` uses a `NavigationSplitView` with a manually-managed `NSWindow` (not SwiftUI's `Settings` scene, which is flaky for `.accessory` apps). A small `WindowAccessor` `NSViewRepresentable` reaches up to the hosting `NSWindow` to set `.title` dynamically based on the selected sidebar tab.
 
 ## File layout (where to look)
