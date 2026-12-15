@@ -5,6 +5,15 @@ single source of truth for that release: `scripts/release.sh` extracts it for
 both the GitHub Release body and the Sparkle update notes shown in the in-app
 updater.
 
+## v1.12.0
+
+## New
+- Onboarding has been redesigned for macOS 27.3. ([#279](https://github.com/wr/mojito/pull/279))
+
+## Fixed
+- Shortcodes no longer get stuck off in a text field after the app is slow to respond, as reported in Outlook. Before, Mojito could take the field for a password field and stay out until you clicked somewhere else. ([#278](https://github.com/wr/mojito/pull/278))
+- Fixed a crash that could happen while one of Mojito's own windows was in front. ([#279](https://github.com/wr/mojito/pull/279))
+
 ## v1.11.0
 
 ## New
