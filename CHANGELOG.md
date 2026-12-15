@@ -5,6 +5,11 @@ single source of truth for that release: `scripts/release.sh` extracts it for
 both the GitHub Release body and the Sparkle update notes shown in the in-app
 updater.
 
+## v1.12.1
+
+## Changed
+- The last setup screen glows green to match the app icon, instead of orange, and sends out one quick pulse instead of three. ([#282](https://github.com/wr/mojito/pull/282))
+
 ## v1.12.0
 
 ## New
