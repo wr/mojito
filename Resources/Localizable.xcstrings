@@ -786,6 +786,118 @@
         }
       }
     },
+    "%@ is ready": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is ready"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist bereit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ está listo"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ está listo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ est prêt"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ è pronto"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O %@ está pronto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ の準備ができました"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 已准备就绪"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 已準備就緒"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 준비 완료"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ तैयार है"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ готов к работе"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ jest gotowe"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is klaar"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ جاهز"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏%@ آماده است"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏%@ מוכן"
+          }
+        }
+      }
+    },
     "%@ is running 🏃‍♂️": {
       "localizations": {
         "ar": {
@@ -894,118 +1006,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 正在執行 🏃‍♂️"
-          }
-        }
-      }
-    },
-    "%@ lives in your menu bar — give it a try:": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يوجد %@ في شريط القوائم — جرّبه:"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ lebt in deiner Menüleiste – probier es aus:"
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ lives in your menu bar — give it a try:"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ vive en tu barra de menús. Pruébalo:"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ vive en tu barra de menús. Pruébalo:"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏%@ در نوار منوی شما قرار دارد — امتحانش کنید:"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ se trouve dans votre barre des menus. Essayez-le :"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏%@ נמצא בשורת התפריטים שלך — נסה אותו:"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ आपके मेन्यू बार में रहता है — इसे आज़माएँ:"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ vive nella barra dei menu. Provalo:"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ はメニューバーにあります。試してみましょう："
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@은(는) 메뉴 막대에 있어요. 한번 사용해 보세요:"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ zit in je menubalk — probeer het uit:"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ działa na pasku menu — wypróbuj:"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O %@ fica na barra de menus. Experimente:"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ живёт в строке меню — попробуйте:"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 就在菜单栏里，试试看："
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 就在選單列裡，試試看："
           }
         }
       }
@@ -1123,6 +1123,118 @@
         }
       }
     },
+    "%@ lives up here": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ lives up here"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wohnt hier oben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vive aquí arriba"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vive aquí arriba"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ se trouve ici"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ si trova quassù"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O %@ fica aqui em cima"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ はここにあります"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 就在这里"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 就在這裡"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@은(는) 여기에 있어요"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ यहाँ ऊपर रहता है"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ живёт здесь"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ jest tutaj"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ zit hierboven"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستجد %@ هنا"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏%@ این بالاست"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏%@ נמצא כאן למעלה"
+          }
+        }
+      }
+    },
     "%@ needs permission": {
       "localizations": {
         "ar": {
@@ -1231,118 +1343,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 需要權限"
-          }
-        }
-      }
-    },
-    "%@ needs permission to work with your keyboard.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يحتاج %@ إلى إذن للعمل مع لوحة المفاتيح."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ benötigt eine Berechtigung, um mit deiner Tastatur zu arbeiten."
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ needs permission to work with your keyboard."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ necesita permisos para funcionar con tu teclado."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ necesita permisos para funcionar con tu teclado."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏%@ برای کار با صفحه‌کلید شما به اجازه نیاز دارد."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ a besoin d'une autorisation pour fonctionner avec votre clavier."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏%@ זקוק להרשאה כדי לפעול עם המקלדת שלך."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आपके कीबोर्ड के साथ काम करने के लिए %@ को अनुमति चाहिए।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ necessita di permessi per funzionare con la tua tastiera."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ がキーボードと連携するには権限が必要です。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@이(가) 키보드와 함께 작동하려면 권한이 필요합니다."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ heeft toestemming nodig om met je toetsenbord te werken."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ wymaga uprawnień do pracy z twoją klawiaturą."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ precisa de permissão para funcionar com seu teclado."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ требуются разрешения для работы с клавиатурой."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 需要权限才能与键盘配合工作。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 需要權限才能與鍵盤搭配運作。"
           }
         }
       }
@@ -1570,121 +1570,6 @@
           }
         }
       }
-    },
-    "%@ was added with Choose Apps, so it can't see your keyboard": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تمت إضافة %@ عبر «اختيار التطبيقات»، لذا لا يستطيع رؤية لوحة المفاتيح"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ wurde über „Apps“ hinzugefügt und kann deine Tastatur deshalb nicht erkennen"
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ was added with Choose Apps, so it can't see your keyboard"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ se añadió con «Seleccionar apps», así que no puede ver tu teclado"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ se agregó con «Elegir apps», así que no puede ver tu teclado"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏%@ با «Choose Apps» اضافه شده است، بنابراین نمی‌تواند صفحه‌کلید شما را ببیند"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ a été ajouté avec « Choisir des apps » et ne peut donc pas voir votre clavier"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏%@ נוסף דרך ״בחירת יישומים״, ולכן הוא לא יכול לראות את המקלדת שלך"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ को ‘ऐप्स चुनें’ से जोड़ा गया था, इसलिए वह आपका कीबोर्ड नहीं देख सकता"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ è stato aggiunto con «Scegli app», quindi non può vedere la tua tastiera"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ は「アプリを選択」で追加されたため、キーボード入力を読み取れません"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@이(가) ‘앱 선택’으로 추가되어 키보드를 볼 수 없습니다"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ is toegevoegd met ‘Kies apps’ en kan je toetsenbord daarom niet zien"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ został dodany przez „Wybierz aplikacje”, więc nie widzi Twojej klawiatury"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O %@ foi adicionado com “Escolher Apps” e, por isso, não consegue ver o seu teclado"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ добавлен через «Выбор приложений», поэтому не видит вашу клавиатуру"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 是通过“选取App”添加的，因此无法读取你的键盘输入"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 是透過「選擇App」加入的，因此無法讀取你的鍵盤輸入"
-          }
-        }
-      }
-    },
-    "%lld": {
-      "shouldTranslate": false
     },
     "%lld of %lld": {
       "localizations": {
@@ -3936,342 +3821,6 @@
         }
       }
     },
-    "Autocomplete `:::gifs` everywhere.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الإكمال التلقائي لـ `:::gifs` في كل مكان."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "`:::gifs` überall ergänzen."
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autocomplete `:::gifs` everywhere."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autocompleta `:::gifs` donde sea."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autocompleta `:::gifs` donde sea."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تکمیل خودکار `:::gifs` همه‌جا."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autocomplétez `:::gifs` partout."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "השלמת `:::gifs` בכל מקום."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "हर जगह `:::gifs` ऑटोकम्प्लीट करें।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autocompleta `:::gifs` ovunque."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "どこでも `:::gifs` を自動補完。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "어디서나 `:::gifs` 자동 완성."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overal `:::gifs` aanvullen."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autouzupełniaj `:::gifs` wszędzie."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Complete `:::gifs` em todo lugar."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Автодополнение `:::gifs` везде."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "随处自动补全 `:::gifs`。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "到處都能自動完成 `:::gifs`。"
-          }
-        }
-      }
-    },
-    "Autocomplete `::symbols` everywhere.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الإكمال التلقائي لـ `::symbols` في كل مكان."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "`::symbols` überall ergänzen."
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autocomplete `::symbols` everywhere."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autocompleta `::symbols` donde sea."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autocompleta `::symbols` donde sea."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تکمیل خودکار `::symbols` همه‌جا."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autocomplétez `::symbols` partout."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "השלמת `::symbols` בכל מקום."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "हर जगह `::symbols` ऑटोकम्प्लीट करें।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autocompleta `::symbols` ovunque."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "どこでも `::symbols` を自動補完。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "어디서나 `::symbols` 자동 완성."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overal `::symbols` aanvullen."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autouzupełniaj `::symbols` wszędzie."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Complete `::symbols` em todo lugar."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Автодополнение `::symbols` везде."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "随处自动补全 `::symbols`。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "到處都能自動完成 `::symbols`。"
-          }
-        }
-      }
-    },
-    "Autocomplete `:emoji:` everywhere.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الإكمال التلقائي لـ `:emoji:` في كل مكان."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "`:emoji:` überall ergänzen."
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autocomplete `:emoji:` everywhere."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autocompleta `:emoji:` donde sea."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autocompleta `:emoji:` donde sea."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تکمیل خودکار `:emoji:` همه‌جا."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autocomplétez `:emoji:` partout."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "השלמת `:emoji:` בכל מקום."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "हर जगह `:emoji:` ऑटोकम्प्लीट करें।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autocompleta `:emoji:` ovunque."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "どこでも `:emoji:` を自動補完。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "어디서나 `:emoji:` 자동 완성."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overal `:emoji:` aanvullen."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autouzupełniaj `:emoji:` wszędzie."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Complete `:emoji:` em todo lugar."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Автодополнение `:emoji:` везде."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "随处自动补全 `:emoji:`。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "到處都能自動完成 `:emoji:`。"
-          }
-        }
-      }
-    },
     "Automatic updates": {
       "localizations": {
         "ar": {
@@ -4492,6 +4041,118 @@
           "stringUnit": {
             "state": "translated",
             "value": "返回"
+          }
+        }
+      }
+    },
+    "Back to %@": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück zu %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a %@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revenir à %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torna a %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voltar ao %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ に戻る"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回 %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@(으)로 돌아가기"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ पर वापस जाएँ"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вернуться в %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wróć do %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terug naar %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العودة إلى %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بازگشت به %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חזרה אל %@"
           }
         }
       }
@@ -5845,6 +5506,18 @@
     },
     "Click %@ and choose %@ under Recently Requested": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقر على %@، ثم اختر %@ ضمن «مطلوبة مؤخرًا»"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke auf %@ und wähle %@ unter „Zuletzt angefordert“"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "new",
@@ -5855,12 +5528,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Click %@ and choose %@ under Recently Requested"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klicke auf %@ und wähle %@ unter „Zuletzt angefordert“"
           }
         },
         "es": {
@@ -5875,10 +5542,28 @@
             "value": "Haz clic en %@ y elige %@ en «Solicitudes recientes»"
           }
         },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "روی %@ کلیک کنید و %@ را از بخش «Recently Requested» انتخاب کنید"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Cliquez sur %@ et choisissez %@ sous « Demande récente »"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לחץ על %@ ובחר את %@ תחת ״בקשות אחרונות״"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ पर क्लिक करें और ‘हालिया अनुरोधित’ में %@ चुनें"
           }
         },
         "it": {
@@ -5887,16 +5572,40 @@
             "value": "Fai clic su %@ e scegli %@ in «Richieste recenti»"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ をクリックし、「最近の要求」で %@ を選択します"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 버튼을 클릭하고 ‘Recently Requested’에서 %@을(를) 선택하세요"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klik op %@ en kies %@ onder ‘Recent aangevraagd’"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kliknij %@ i wybierz %@ w sekcji „Ostatnie prośby”"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Clique em %@ e escolha %@ em “Solicitações recentes”"
           }
         },
-        "ja": {
+        "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ をクリックし、「最近の要求」で %@ を選択します"
+            "value": "Нажмите %@ и выберите %@ в разделе «Недавно запрошено»"
           }
         },
         "zh-Hans": {
@@ -5910,69 +5619,139 @@
             "state": "translated",
             "value": "點按 %@，然後在「最近要求」下選擇 %@"
           }
+        }
+      }
+    },
+    "Click %@ below the list": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click %@ below the list"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke unter der Liste auf %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en %@ debajo de la lista"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en %@ debajo de la lista"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur %@ sous la liste"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fai clic su %@ sotto l’elenco"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clique em %@ abaixo da lista"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リストの下の %@ をクリックします"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按列表下方的 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點按列表下方的 %@"
+          }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 버튼을 클릭하고 ‘Recently Requested’에서 %@을(를) 선택하세요"
+            "value": "목록 아래의 %@ 버튼을 클릭하세요"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ पर क्लिक करें और ‘हालिया अनुरोधित’ में %@ चुनें"
+            "value": "सूची के नीचे %@ पर क्लिक करें"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нажмите %@ и выберите %@ в разделе «Недавно запрошено»"
+            "value": "Нажмите %@ под списком"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kliknij %@ i wybierz %@ w sekcji „Ostatnie prośby”"
+            "value": "Kliknij %@ pod listą"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klik op %@ en kies %@ onder ‘Recent aangevraagd’"
+            "value": "Klik op %@ onder de lijst"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "انقر على %@، ثم اختر %@ ضمن «مطلوبة مؤخرًا»"
+            "value": "انقر على %@ أسفل القائمة"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "روی %@ کلیک کنید و %@ را از بخش «Recently Requested» انتخاب کنید"
+            "value": "روی %@ در زیر فهرست کلیک کنید"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לחץ על %@ ובחר את %@ תחת ״בקשות אחרונות״"
+            "value": "לחץ על %@ מתחת לרשימה"
           }
         }
       }
     },
     "Click **Override System Protections**": {
       "localizations": {
-        "en-GB": {
+        "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Click **Override System Protections**"
+            "value": "انقر على **تجاوز حمايات النظام**"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Klicke auf **Schutzfunktionen des Systems umgehen**"
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click **Override System Protections**"
           }
         },
         "es": {
@@ -5987,10 +5766,28 @@
             "value": "Haz clic en **Anular protecciones del sistema**"
           }
         },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "روی **Override System Protections** کلیک کنید"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Cliquez sur **Ignorer les protections système**"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לחץ על **עקיפת הגנות המערכת**"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**सिस्टम सुरक्षाएँ ओवरराइड करें** पर क्लिक करें"
           }
         },
         "it": {
@@ -5999,16 +5796,40 @@
             "value": "Fai clic su **Ignora protezioni di sistema**"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**システム保護を上書き** をクリックします"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**시스템 보호 기능 오버라이드**를 클릭하세요"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klik op **Opheffing systeembeveiligingen**"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kliknij **Obejście ochrony systemowej**"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Clique em **Ignorar Proteções do Sistema**"
           }
         },
-        "ja": {
+        "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "**システム保護を上書き** をクリックします"
+            "value": "Нажмите **Обойти защиту системы**"
           }
         },
         "zh-Hans": {
@@ -6021,54 +5842,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "點按 **覆蓋系統防護**"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**시스템 보호 기능 오버라이드**를 클릭하세요"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**सिस्टम सुरक्षाएँ ओवरराइड करें** पर क्लिक करें"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нажмите **Обойти защиту системы**"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kliknij **Obejście ochrony systemowej**"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klik op **Opheffing systeembeveiligingen**"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "انقر على **تجاوز حمايات النظام**"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "روی **Override System Protections** کلیک کنید"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "לחץ על **עקיפת הגנות המערכת**"
           }
         }
       }
@@ -8545,6 +8318,118 @@
         }
       }
     },
+    "Drag this into the file window, then click Open:": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag this into the file window, then click Open:"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziehe dies in das Dateifenster und klicke dann auf „Öffnen“:"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrastra esto a la ventana de archivos y haz clic en «Abrir»:"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrastra esto a la ventana de archivos y haz clic en «Abrir»:"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faites glisser ceci dans la fenêtre des fichiers, puis cliquez sur « Ouvrir » :"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trascina questo nella finestra dei file, poi fai clic su «Apri»:"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arraste isto para a janela de arquivos e clique em “Abrir”:"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これをファイルウインドウにドラッグして「開く」をクリックします："
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将此项拖入文件窗口，然后点按“打开”："
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將此項拖入檔案視窗，然後點按「打開」："
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이것을 파일 윈도우로 드래그한 다음 ‘열기’를 클릭하세요:"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसे फ़ाइल विंडो में खींचें, फिर ‘खोलें’ पर क्लिक करें:"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перетащите это в окно выбора файлов и нажмите «Открыть»:"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przeciągnij to do okna plików i kliknij „Otwórz”:"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep dit naar het bestandsvenster en klik op ‘Open’:"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسحب هذا إلى نافذة الملفات، ثم انقر على «فتح»:"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این را به پنجره فایل بکشید و روی «Open» کلیک کنید:"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרור את זה אל חלון הקבצים ולחץ על ״פתח״:"
+          }
+        }
+      }
+    },
     "Easter egg discovered": {
       "localizations": {
         "ar": {
@@ -10118,6 +10003,118 @@
         }
       }
     },
+    "Find it in the menu bar whenever you need it.": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find it in the menu bar whenever you need it."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du findest es jederzeit in der Menüleiste."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo encontrarás en la barra de menús siempre que lo necesites."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo encontrarás en la barra de menús siempre que lo necesites."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retrouvez-le dans la barre des menus dès que vous en avez besoin."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo trovi nella barra dei menu ogni volta che ti serve."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você o encontra na barra de menus sempre que precisar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "必要なときはいつでもメニューバーから使えます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要时，随时可在菜单栏中找到它。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要時，隨時可在選單列中找到它。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "필요할 때 언제든지 메뉴 막대에서 찾을 수 있습니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज़रूरत पड़ने पर यह आपको मेन्यू बार में मिलेगा।"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Он всегда под рукой в строке меню."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Znajdziesz je na pasku menu, gdy tylko będzie potrzebne."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je vindt het in de menubalk wanneer je het nodig hebt."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستجده في شريط القوائم متى احتجت إليه."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هر وقت لازمش داشتید، در نوار منو پیدایش می‌کنید."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תמצא אותו בשורת התפריטים בכל פעם שתצטרך."
+          }
+        }
+      }
+    },
     "Flags": {
       "localizations": {
         "ar": {
@@ -10226,6 +10223,118 @@
           "stringUnit": {
             "state": "translated",
             "value": "旗幟"
+          }
+        }
+      }
+    },
+    "Follow the steps beside System Settings.": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow the steps beside System Settings."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folge den Schritten neben den Systemeinstellungen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigue los pasos que aparecen junto a Ajustes del Sistema."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigue los pasos que aparecen junto a Configuración del Sistema."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivez les étapes affichées à côté de Réglages Système."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segui i passaggi accanto a Impostazioni di Sistema."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siga as etapas ao lado dos Ajustes do Sistema."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システム設定の横に表示される手順に従ってください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请按照“系统设置”旁边显示的步骤操作。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請依照「系統設定」旁邊顯示的步驟操作。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템 설정 옆에 표시되는 단계를 따르세요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिस्टम सेटिंग्स के बगल में दिए चरणों का पालन करें।"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Следуйте указаниям рядом с окном «Системные настройки»."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wykonaj kroki widoczne obok Ustawień systemowych."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volg de stappen naast Systeeminstellingen."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتبع الخطوات الظاهرة بجانب «إعدادات النظام»."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مراحل کنار «تنظیمات سیستم» را دنبال کنید."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעל לפי השלבים שלצד ״הגדרות המערכת״."
           }
         }
       }
@@ -11244,13 +11353,19 @@
     },
     "GIFs": {
       "localizations": {
-        "en-GB": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIF"
+          }
+        },
+        "de": {
           "stringUnit": {
             "state": "translated",
             "value": "GIFs"
           }
         },
-        "de": {
+        "en-GB": {
           "stringUnit": {
             "state": "translated",
             "value": "GIFs"
@@ -11268,13 +11383,55 @@
             "value": "GIFs"
           }
         },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIF"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "GIFs"
           }
         },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIF"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIF"
+          }
+        },
         "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIFs"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIF"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIF"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIFs"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "GIFs"
@@ -11286,7 +11443,7 @@
             "value": "GIFs"
           }
         },
-        "ja": {
+        "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "GIF"
@@ -11299,54 +11456,6 @@
           }
         },
         "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GIF"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GIF"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GIF"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GIF"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GIFs"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GIFs"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GIF"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GIF"
-          }
-        },
-        "he": {
           "stringUnit": {
             "state": "translated",
             "value": "GIF"
@@ -11799,118 +11908,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "開始使用"
-          }
-        }
-      }
-    },
-    "Grant accessibility permissions": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "منح أذونات إمكانية الوصول"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bedienungshilfen-Berechtigungen erteilen"
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grant accessibility permissions"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conceder permisos de accesibilidad"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otorgar permisos de accesibilidad"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اعطای دسترسی به دسترس‌پذیری"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accorder les autorisations d'accessibilité"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "אשר הרשאות נגישות"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ऐक्सेसिबिलिटी अनुमतियाँ दें"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Concedi i permessi di accessibilità"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アクセシビリティの権限を許可"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "손쉬운 사용 권한 허용"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geef toegankelijkheidstoestemmingen"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Udziel uprawnień dostępności"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conceder permissões de acessibilidade"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Предоставьте разрешения универсального доступа"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "授予辅助功能权限"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "授予輔助使用權限"
           }
         }
       }
@@ -12927,6 +12924,118 @@
         }
       }
     },
+    "It works the same way in your other apps.": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It works the same way in your other apps."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In deinen anderen Apps funktioniert es genauso."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funciona igual en tus demás apps."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funciona igual en tus demás apps."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cela fonctionne de la même façon dans vos autres apps."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funziona allo stesso modo nelle altre app."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funciona do mesmo jeito nos seus outros apps."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ほかのアプリでも同じように使えます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在其他 App 中的用法也一样。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在其他 App 中的用法也一樣。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 앱에서도 똑같이 작동합니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके दूसरे ऐप्स में भी यह इसी तरह काम करता है।"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В других приложениях всё работает так же."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W innych aplikacjach działa to tak samo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In je andere apps werkt het net zo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعمل بالطريقة نفسها في تطبيقاتك الأخرى."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "در برنامه‌های دیگرتان هم به همین شکل کار می‌کند."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זה עובד באותו אופן גם ביישומים האחרים שלך."
+          }
+        }
+      }
+    },
     "KLIPY rejected the API key.": {
       "localizations": {
         "ar": {
@@ -13601,118 +13710,6 @@
         }
       }
     },
-    "Lets %@ anchor the picker next to your text cursor.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يتيح لـ %@ تثبيت أداة الاختيار بجوار مؤشر النص."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erlaubt %@, den Picker neben deinem Textcursor zu verankern."
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lets %@ anchor the picker next to your text cursor."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permite que %@ ancle el selector junto al cursor de texto."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permite que %@ ancle el selector junto al cursor de texto."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "به %@ اجازه می‌دهد انتخابگر را کنار مکان‌نمای متن قرار دهد."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permet à %@ d'ancrer le sélecteur à côté de votre curseur de texte."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מאפשר ל-%@ לעגן את הבורר ליד סמן הטקסט."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ को आपके टेक्स्ट कर्सर के बगल में पिकर लगाने देता है।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permette a %@ di ancorare il selettore accanto al cursore di testo."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ がピッカーをテキストカーソルの隣に固定できるようになります。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@이(가) 선택기를 텍스트 커서 옆에 고정할 수 있게 합니다."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Laat %@ de kiezer naast je tekstcursor verankeren."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pozwala aplikacji %@ umieszczać okno wyboru obok kursora."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permite que o %@ ancore o seletor ao lado do cursor de texto."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Позволяет %@ закреплять окно подбора рядом с курсором."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "让 %@ 把选取器锚定在文本光标旁。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "讓 %@ 將選取器固定在文字游標旁邊。"
-          }
-        }
-      }
-    },
     "Lets %@ watch keystrokes for `:` triggers. Nothing is logged.": {
       "localizations": {
         "ar": {
@@ -14270,6 +14267,118 @@
           "stringUnit": {
             "state": "translated",
             "value": "請登出後重新登入，以完成將 %@ 鍵移交給 Mojito。"
+          }
+        }
+      }
+    },
+    "Make it yours": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make it yours"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mach es zu deinem"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazlo tuyo"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazlo tuyo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personnalisez-le"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personalizzalo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixe com a sua cara"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自分好みに設定"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按你的喜好设置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依你的喜好設定"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 취향대로 설정"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसे अपना बनाएँ"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройте под себя"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dostosuj do siebie"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak het van jou"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خصّصه كما تحب"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "به سلیقه خودتان تنظیمش کنید"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התאם אותו לעצמך"
           }
         }
       }
@@ -14947,6 +15056,230 @@
         }
       }
     },
+    "Not in the list? Click %@ and drag this into the file window:": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not in the list? Click %@ and drag this into the file window:"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht in der Liste? Klicke auf %@ und ziehe dies in das Dateifenster:"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿No está en la lista? Haz clic en %@ y arrastra esto a la ventana de archivos:"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿No está en la lista? Haz clic en %@ y arrastra esto a la ventana de archivos:"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas dans la liste ? Cliquez sur %@ et faites glisser ceci dans la fenêtre des fichiers :"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è nell’elenco? Fai clic su %@ e trascina questo nella finestra dei file:"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não está na lista? Clique em %@ e arraste isto para a janela de arquivos:"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リストにない場合は、%@ をクリックしてこれをファイルウインドウにドラッグします："
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不在列表中？点按 %@，然后将此项拖入文件窗口："
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不在列表中？點按 %@，然後將此項拖入檔案視窗："
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목록에 없나요? %@ 버튼을 클릭하고 이것을 파일 윈도우로 드래그하세요:"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सूची में नहीं है? %@ पर क्लिक करें और इसे फ़ाइल विंडो में खींचें:"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет в списке? Нажмите %@ и перетащите это в окно выбора файлов:"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie ma na liście? Kliknij %@ i przeciągnij to do okna plików:"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet in de lijst? Klik op %@ en sleep dit naar het bestandsvenster:"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير موجود في القائمة؟ انقر على %@ واسحب هذا إلى نافذة الملفات:"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "در فهرست نیست؟ روی %@ کلیک کنید و این را به پنجره فایل بکشید:"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ברשימה? לחץ על %@ וגרור את זה אל חלון הקבצים:"
+          }
+        }
+      }
+    },
+    "Now type %@": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now type %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib jetzt %@ ein"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora escribe %@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora escribe %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tapez maintenant %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ora digita %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agora digite %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次は %@ と入力"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "现在输入 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在輸入 %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이제 %@ 입력"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अब %@ टाइप करें"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Теперь введите %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teraz wpisz %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typ nu %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب الآن %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حالا %@ را تایپ کنید"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עכשיו הקלד %@"
+          }
+        }
+      }
+    },
     "Objects": {
       "localizations": {
         "ar": {
@@ -15055,236 +15388,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "物品"
-          }
-        }
-      }
-    },
-    "Open %@ Privacy & Security → %@ Input Monitoring, click the %@ button and choose %@": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "افتح %@ الخصوصية والأمن ← %@ مراقبة الإدخال، وانقر على الزر %@ ثم اختر %@"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öffne %@ Datenschutz & Sicherheit → %@ Eingabeüberwachung, klicke auf die Taste %@ und wähle %@ aus"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "Open %1$@ Privacy & Security → %2$@ Input Monitoring, click the %3$@ button and choose %4$@"
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open %@ Privacy & Security → %@ Input Monitoring, click the %@ button and choose %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abre %@ Privacidad y seguridad → %@ Monitorización de los dispositivos de entrada, haz clic en el botón %@ y elige %@"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abre %@ Privacidad y seguridad → %@ Monitorización de entrada, haz clic en el botón %@ y elige %@"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏%@ Privacy & Security ← %@ Input Monitoring را باز کنید، روی دکمه %@ کلیک کنید و %@ را انتخاب کنید"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrez %@ Confidentialité et sécurité → %@ Surveillance de l’entrée, cliquez sur le bouton %@ et choisissez %@"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פתח %@ פרטיות ואבטחה ← %@ ניטור קלט, לחץ על הכפתור %@ ובחר %@"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ गोपनीयता और सुरक्षा → %@ इनपुट मॉनिटरिंग खोलें, %@ बटन पर क्लिक करें और %@ चुनें"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apri %@ Privacy e sicurezza → %@ Monitoraggio input, fai clic sul pulsante %@ e scegli %@"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ プライバシーとセキュリティ → %@ 入力監視 を開き、%@ ボタンをクリックして %@ を選択します"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 개인정보 보호 및 보안 → %@ 입력 모니터링을 열고 %@ 버튼을 클릭한 다음 %@을(를) 선택하세요"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open %@ Privacy en beveiliging → %@ Invoer vastleggen, klik op de knop %@ en kies %@"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otwórz %@ Prywatność i ochrona → %@ Monitorowanie wprowadzania, kliknij przycisk %@ i wybierz %@"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abra %@ Privacidade e Segurança → %@ Monitoração de Entrada, clique no botão %@ e escolha %@"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Откройте %@ Конфиденциальность и безопасность → %@ Мониторинг ввода, нажмите кнопку %@ и выберите %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开 %@ 隐私与安全 → %@ 输入监控，点按 %@ 按钮并选择 %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打開 %@ 隱私權與安全性 → %@ 輸入監控，點按 %@ 按鈕並選擇 %@"
-          }
-        }
-      }
-    },
-    "Open %@ System & App Protection Override": {
-      "localizations": {
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open %@ System & App Protection Override"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öffne %@ Umgehen von Schutzfunktionen für System und Apps"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abre %@ Anulación de las protecciones del sistema y las apps"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abre %@ Anular protección del sistema y de las apps"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrez %@ Ignorer les protections du système et des apps"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apri %@ Ignora protezioni di sistema e app"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abra %@ Ignorar Proteção do Sistema e dos Apps"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ システムとアプリの保護の上書き を開きます"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开 %@ 系统与App保护覆盖"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打開 %@ 覆蓋系統與App防護"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 시스템 및 앱 보호 기능 오버라이드를 여세요"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ सिस्टम और ऐप सुरक्षा ओवरराइड खोलें"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Откройте %@ Обход защиты системы и приложений"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otwórz %@ Obejście ochrony systemowej i aplikacji"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open %@ Opheffing systeem- en appbeveiliging"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "افتح %@ تجاوز حماية النظام والتطبيقات"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏%@ System & App Protection Override را باز کنید"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פתח %@ עקיפת הגנות המערכת והיישומים"
           }
         }
       }
@@ -17989,118 +18092,6 @@
         }
       }
     },
-    "Privacy details…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تفاصيل الخصوصية…"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Datenschutz-Details…"
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Privacy details…"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Detalles de privacidad…"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Detalles de privacidad…"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جزئیات حریم خصوصی…"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Détails de confidentialité…"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פרטי פרטיות…"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "निजता विवरण…"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dettagli sulla privacy…"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "プライバシーの詳細…"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "개인정보 자세히…"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Privacydetails…"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Szczegóły prywatności…"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Detalhes de privacidade…"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Подробнее о конфиденциальности…"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "隐私详情…"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "私隱詳情…"
-          }
-        }
-      }
-    },
     "Quick Access": {
       "localizations": {
         "ar": {
@@ -19107,118 +19098,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "錄製快速鍵"
-          }
-        }
-      }
-    },
-    "Remove %@ from the list, add it again, and click Override System Protections.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "احذف %@ من القائمة، وأضفه مرة أخرى، ثم انقر على «تجاوز حمايات النظام»."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entferne %@ aus der Liste, füge es erneut hinzu und klicke auf „Schutzfunktionen des Systems umgehen“."
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove %@ from the list, add it again, and click Override System Protections."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elimina %@ de la lista, vuelve a añadirlo y haz clic en «Anular protecciones del sistema»."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quita %@ de la lista, vuelve a agregarlo y haz clic en «Anular protecciones del sistema»."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏%@ را از فهرست حذف کنید، دوباره اضافه کنید و روی «Override System Protections» کلیک کنید."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Retirez %@ de la liste, ajoutez-le à nouveau et cliquez sur « Ignorer les protections système »."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הסר את %@ מהרשימה, הוסף אותו שוב ולחץ על ״עקיפת הגנות המערכת״."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सूची से %@ हटाएँ, उसे फिर से जोड़ें और ‘सिस्टम सुरक्षाएँ ओवरराइड करें’ पर क्लिक करें।"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rimuovi %@ dall’elenco, aggiungilo di nuovo e fai clic su «Ignora protezioni di sistema»."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "リストから %@ を削除して追加し直し、「システム保護を上書き」をクリックしてください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "목록에서 %@을(를) 제거하고 다시 추가한 다음 ‘시스템 보호 기능 오버라이드’를 클릭하세요."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verwijder %@ uit de lijst, voeg het opnieuw toe en klik op ‘Opheffing systeembeveiligingen’."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usuń %@ z listy, dodaj go ponownie i kliknij „Obejście ochrony systemowej”."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remova o %@ da lista, adicione-o novamente e clique em “Ignorar Proteções do Sistema”."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Удалите %@ из списка, добавьте снова и нажмите «Обойти защиту системы»."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请从列表中移除 %@，重新添加，然后点按“覆盖系统保护”。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "請從列表中移除 %@，重新加入，然後點按「覆蓋系統防護」。"
           }
         }
       }
@@ -22703,6 +22582,118 @@
         }
       }
     },
+    "Skip": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überspringen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salta"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pular"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキップ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳过"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "略過"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "건너뛰기"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छोड़ें"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пропустить"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomiń"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sla over"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تخطٍّ"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رد کردن"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דלג"
+          }
+        }
+      }
+    },
     "Slash": {
       "extractionState": "stale",
       "localizations": {
@@ -23489,6 +23480,124 @@
         }
       }
     },
+    "Step %lld of %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Step %1$lld of %2$lld"
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step %lld of %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schritt %lld von %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paso %lld de %lld"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paso %lld de %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étape %lld sur %lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passaggio %lld di %lld"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etapa %lld de %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステップ %lld / %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 步，共 %lld 步"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 步，共 %lld 步"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld단계"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चरण %lld / %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шаг %lld из %lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krok %lld z %lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stap %lld van %lld"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخطوة %lld من %lld"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرحله %lld از %lld"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שלב %lld מתוך %lld"
+          }
+        }
+      }
+    },
     "Stop": {
       "localizations": {
         "ar": {
@@ -23597,6 +23706,118 @@
           "stringUnit": {
             "state": "translated",
             "value": "停止"
+          }
+        }
+      }
+    },
+    "Suggestions appear as you type. Press Return to insert one.": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestions appear as you type. Press Return to insert one."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschläge erscheinen beim Tippen. Drücke den Zeilenschalter, um einen einzufügen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las sugerencias aparecen mientras escribes. Pulsa Intro para insertar una."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las sugerencias aparecen mientras escribes. Presiona Retorno para insertar una."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des suggestions apparaissent pendant la saisie. Appuyez sur Retour pour en insérer une."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I suggerimenti appaiono mentre scrivi. Premi Invio per inserirne uno."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As sugestões aparecem enquanto você digita. Pressione Retorno para inserir uma."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "入力中に候補が表示されます。Return キーで挿入できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入时会显示建议。按下 Return 键即可插入。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "輸入時會顯示建議。按下 Return 鍵即可插入。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "입력하는 동안 제안이 표시됩니다. Return 키를 눌러 삽입하세요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टाइप करते ही सुझाव दिखते हैं। डालने के लिए रिटर्न दबाएँ।"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подсказки появляются по мере ввода. Нажмите «Return», чтобы вставить."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podpowiedzi pojawiają się podczas pisania. Naciśnij Return, aby wstawić."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggesties verschijnen terwijl je typt. Druk op Return om er een in te voegen."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تظهر الاقتراحات أثناء الكتابة. اضغط على Return لإدراج أحدها."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هنگام تایپ، پیشنهادها ظاهر می‌شوند. برای درج، Return را بزنید."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצעות מופיעות בזמן ההקלדה. הקש Return כדי להוסיף."
           }
         }
       }
@@ -24499,114 +24720,114 @@
         }
       }
     },
-    "The steps below are required to use %@.": {
+    "That's all there is to it": {
       "localizations": {
-        "ar": {
+        "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "الخطوات التالية مطلوبة لاستخدام %@."
+            "value": "That's all there is to it"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die folgenden Schritte sind nötig, um %@ zu verwenden."
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The steps below are required to use %@."
+            "value": "Das war’s schon"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los pasos siguientes son necesarios para usar %@."
+            "value": "Así de fácil"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los pasos siguientes son necesarios para usar %@."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "برای استفاده از %@ این مراحل لازم است."
+            "value": "Así de fácil"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les étapes ci-dessous sont nécessaires pour utiliser %@."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "השלבים הבאים נדרשים כדי להשתמש ב-%@."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ का उपयोग करने के लिए नीचे दिए गए चरण ज़रूरी हैं।"
+            "value": "C’est aussi simple que ça"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "I passaggi qui sotto sono necessari per usare %@."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ を使うには、以下の手順が必要です。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@을(를) 사용하려면 아래 단계가 필요합니다."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De onderstaande stappen zijn nodig om %@ te gebruiken."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aby korzystać z %@, wykonaj poniższe kroki."
+            "value": "Tutto qui"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "As etapas abaixo são necessárias para usar o %@."
+            "value": "É só isso"
           }
         },
-        "ru": {
+        "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Чтобы пользоваться %@, нужно выполнить шаги ниже."
+            "value": "これだけです"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "要使用 %@，需要完成以下步骤。"
+            "value": "就这么简单"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "要使用 %@，需要完成以下步驟。"
+            "value": "就這麼簡單"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이게 전부예요"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बस इतना ही"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вот и всё"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To wszystko"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meer is het niet"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا كل ما في الأمر"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "به همین سادگی"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זה הכול"
           }
         }
       }
@@ -26072,114 +26293,226 @@
         }
       }
     },
-    "Try typing :smile": {
+    "Turn on %@ in the list": {
       "localizations": {
-        "ar": {
+        "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "جرّب كتابة ‎:smile"
+            "value": "Turn on %@ in the list"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tippe mal :smile"
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try typing :smile"
+            "value": "Aktiviere %@ in der Liste"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prueba a escribir :smile"
+            "value": "Activa %@ en la lista"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prueba escribir :smile"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏تایپ ‎:smile را امتحان کنید"
+            "value": "Activa %@ en la lista"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Essayez de saisir :smile"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "נסה להקליד ‎:smile"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": ":smile टाइप करके देखें"
+            "value": "Activez %@ dans la liste"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prova a scrivere :smile"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「:smile」と入力してみましょう"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": ":smile을 입력해 보세요"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Probeer :smile te typen"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spróbuj wpisać :smile"
+            "value": "Attiva %@ nell’elenco"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Experimente digitar :smile"
+            "value": "Ative o %@ na lista"
           }
         },
-        "ru": {
+        "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Попробуйте ввести :smile"
+            "value": "リストで %@ をオンにします"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "试试输入 :smile"
+            "value": "在列表中打开 %@"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "試試輸入 :smile"
+            "value": "在列表中開啟 %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목록에서 %@을(를) 켜세요"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सूची में %@ चालू करें"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включите %@ в списке"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włącz %@ na liście"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schakel %@ in de lijst in"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فعّل %@ في القائمة"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ را در فهرست روشن کنید"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעל את %@ ברשימה"
+          }
+        }
+      }
+    },
+    "Type %@": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib %@ ein"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe %@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tapez %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digita %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digite %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ と入力"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "輸入 %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 입력"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ टाइप करें"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введите %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisz %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typ %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ را تایپ کنید"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקלד %@"
           }
         }
       }
@@ -28437,6 +28770,118 @@
         }
       }
     },
+    "Welcome to %@": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome to %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Willkommen bei %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te damos la bienvenida a %@"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te damos la bienvenida a %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenue dans %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ti diamo il benvenuto in %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boas-vindas ao %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ へようこそ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "欢迎使用 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歡迎使用 %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@에 오신 것을 환영합니다"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ में आपका स्वागत है"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добро пожаловать в %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Witamy w %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welkom bij %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرحبًا بك في %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "به %@ خوش آمدید"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ברוך הבא אל %@"
+          }
+        }
+      }
+    },
     "What should %@ autofill?": {
       "localizations": {
         "ar": {
@@ -29109,114 +29554,114 @@
         }
       }
     },
-    "You're all set": {
+    "You can change all of this later in Settings.": {
       "localizations": {
-        "ar": {
+        "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "كلّ شيء جاهز"
+            "value": "You can change all of this later in Settings."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alles bereit"
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You're all set"
+            "value": "Du kannst alles später in den Einstellungen ändern."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todo listo"
+            "value": "Puedes cambiar todo esto más adelante en Ajustes."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todo listo"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "همه‌چیز آماده است"
+            "value": "Puedes cambiar todo esto más adelante en Configuración."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tout est prêt"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הכל מוכן"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सब तैयार है"
+            "value": "Vous pourrez modifier tout cela plus tard dans les réglages."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tutto pronto"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "準備完了です"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "모든 준비가 끝났어요"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alles staat klaar"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wszystko gotowe"
+            "value": "Puoi cambiare tutto in seguito nelle Impostazioni."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tudo pronto"
+            "value": "Você pode mudar tudo isso depois nos Ajustes."
           }
         },
-        "ru": {
+        "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Готово к работе"
+            "value": "すべてあとから設定で変更できます。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "一切就绪"
+            "value": "以后可以随时在设置中更改。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "一切就緒"
+            "value": "之後可以隨時在設定中更改。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나중에 설정에서 모두 변경할 수 있습니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह सब आप बाद में सेटिंग्स में बदल सकते हैं।"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Всё это можно изменить позже в настройках."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystko to możesz później zmienić w ustawieniach."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je kunt dit later allemaal wijzigen in de instellingen."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكنك تغيير كل ذلك لاحقًا في الإعدادات."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "همه این‌ها را بعداً می‌توانید در تنظیمات تغییر دهید."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר לשנות את הכול מאוחר יותר בהגדרות."
           }
         }
       }
@@ -31016,6 +31461,118 @@
           "stringUnit": {
             "state": "translated",
             "value": "插入"
+          }
+        }
+      }
+    },
+    "macOS checks with you before an app can type for you.": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS checks with you before an app can type for you."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS fragt dich, bevor eine App für dich tippen darf."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS te pregunta antes de que una app pueda escribir por ti."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS te pregunta antes de que una app pueda escribir por ti."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS vous demande votre accord avant qu’une app puisse écrire à votre place."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS chiede conferma prima che un’app possa scrivere per te."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS pergunta antes que um app possa digitar por você."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリがあなたの代わりに入力する前に、macOS が確認を求めます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 代你输入之前，macOS 会先征得你的同意。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 代你輸入之前，macOS 會先徵得你的同意。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱이 대신 입력하려면 먼저 macOS가 확인을 요청합니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई ऐप आपके लिए टाइप करे, उससे पहले macOS आपसे पूछता है।"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS спрашивает вас, прежде чем приложение сможет печатать за вас."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS pyta o zgodę, zanim aplikacja zacznie pisać za Ciebie."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS vraagt je toestemming voordat een app voor je kan typen."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستأذنك macOS قبل أن يتمكن أي تطبيق من الكتابة نيابةً عنك."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏macOS پیش از آنکه برنامه‌ای بتواند به‌جای شما تایپ کند، از شما اجازه می‌گیرد."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏macOS מבקש את אישורך לפני שיישום יכול להקליד עבורך."
           }
         }
       }

@@ -1,200 +1,213 @@
 import SwiftUI
 
 struct OnboardingRoot: View {
-    /// Adding a screen is a one-line change — dots, nav guards, and
-    /// content switch all derive from this enum.
-    private enum Step: Int, CaseIterable {
-        case welcome
-        case features
-        case permissions
-        case done
-
-        var isFirst: Bool { self == .welcome }
-        var isLast: Bool { self == .done }
-    }
-
     static let windowSize = NSSize(width: 600, height: 620)
 
+    /// Only the permissions need fixing; the rest was done before.
+    let repairing: Bool
+    let guide: SettingsGuide
+    let greeting: MenuBarGreeting
+
     @EnvironmentObject private var permissions: PermissionsCoordinator
-    @State private var step: Step
-    /// `.trailing` = forward, `.leading` = back.
-    @State private var transitionEdge: Edge = .trailing
-    @FocusState private var focused: Bool
+    @StateObject private var scene = SodaScene()
+    @State private var step: OnboardingStep
+    @State private var practiced = false
 
-    init() {
-        _step = State(initialValue: Self.resumeStep())
-    }
-
-    /// Where to open onboarding. A fresh Accessibility grant sometimes only
-    /// registers after a quit+reopen, so we persist the current step and
-    /// resume there rather than bouncing the user back to the welcome screen.
-    /// The step is cleared on completion; the celebratory final step is never
-    /// resumed into.
-    private static func resumeStep() -> Step {
-        if let raw = UserDefaults.standard.object(forKey: PrefsKey.onboardingStep) as? Int,
-           let saved = Step(rawValue: raw), saved != .done {
-            return saved
-        }
-        return .welcome
+    init(repairing: Bool, permissionsGranted: Bool, guide: SettingsGuide, greeting: MenuBarGreeting) {
+        self.repairing = repairing
+        self.guide = guide
+        self.greeting = greeting
+        // Not `object(forKey:) as? Int`: a launch argument arrives as a string.
+        let defaults = UserDefaults.standard
+        let saved = defaults.object(forKey: PrefsKey.onboardingStep) == nil
+            ? nil : defaults.integer(forKey: PrefsKey.onboardingStep)
+        _step = State(initialValue: repairing
+            ? .permissions : .resume(saved: saved, permissionsGranted: permissionsGranted))
     }
 
     var body: some View {
-        ZStack {
-            VisualEffect(material: .windowBackground, blending: .behindWindow)
-                .ignoresSafeArea()
+        ZStack(alignment: .top) {
+            Color(nsColor: .windowBackgroundColor)
 
-            VStack(spacing: 0) {
-                // `.id(step)` is required so SwiftUI treats each step as
-                // a distinct view for transition matching.
-                content
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .padding(.horizontal, 36)
-                    .padding(.top, 40)
-                    .padding(.bottom, 12)
-                    .id(step.rawValue)
-                    .transition(.asymmetric(
-                        insertion: .move(edge: transitionEdge).combined(with: .opacity),
-                        removal: .move(edge: oppositeEdge(of: transitionEdge)).combined(with: .opacity)
-                    ))
-                    .clipped()
+            SodaStage(scene: scene, palette: step.palette, height: step.stageHeight)
 
-                footer
-                    .padding(.horizontal, 28)
-                    .padding(.vertical, 20)
-            }
+            // `.id(step)` makes each step a distinct view for the transition.
+            content
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .padding(.bottom, Self.footerHeight)
+                .id(step)
+                .transition(.focus(reduceMotion: scene.reduceMotion))
+
+            footer
+                .frame(height: Self.footerHeight)
+                .frame(maxHeight: .infinity, alignment: .bottom)
         }
         .frame(width: Self.windowSize.width, height: Self.windowSize.height)
-        .focusable()
-        .focused($focused)
         .onAppear {
             permissions.startMonitoring(interval: 0.5)
-            focused = true
+            clearFocus()
         }
         .onChange(of: step) { _, new in
-            UserDefaults.standard.set(new.rawValue, forKey: PrefsKey.onboardingStep)
-        }
-        .onKeyPress(.return) {
-            if primaryEnabled { primaryAction() }
-            return .handled
+            clearFocus()
+            if !repairing { UserDefaults.standard.set(new.rawValue, forKey: PrefsKey.onboardingStep) }
         }
     }
 
     @ViewBuilder
     private var content: some View {
         switch step {
-        case .welcome:           WelcomeStep()
-        case .features:          FeaturesStep()
+        case .welcome:
+            WelcomeStep(scene: scene)
         case .permissions:
-            if ControlAccess.systemHasScopedGrants {
-                ScopedPermissionsStep(
-                    control: permissions.control,
-                    inputMonitoringGranted: permissions.inputMonitoring,
-                    openControlSettings: permissions.openControlSettings,
-                    openInputMonitoringSettings: {
-                        // Asking first can add the row to the list.
-                        _ = permissions.promptInputMonitoring()
-                        permissions.openInputMonitoringSettings()
-                    }
-                )
-            } else {
             PermissionsStep(
-                accessibilityGranted: permissions.accessibility,
-                inputMonitoringGranted: permissions.inputMonitoring,
-                promptAccessibility: { _ = permissions.promptAccessibility() },
-                promptInputMonitoring: { _ = permissions.promptInputMonitoring() },
-                openAccessibilitySettings: permissions.openAccessibilitySettings,
-                openInputMonitoringSettings: permissions.openInputMonitoringSettings
+                scene: scene,
+                control: access.control,
+                inputMonitoringGranted: access.inputMonitoring,
+                guide: guide,
+                open: openSettings
             )
-            }
-        case .done:              DoneStep()
+        case .practice:
+            PracticeStep(scene: scene, finished: $practiced)
+        case .features:
+            FeaturesStep(scene: scene)
+        case .preferences:
+            PreferencesStep(scene: scene)
+        case .ready:
+            ReadyStep(scene: scene, greet: greeting.play)
         }
     }
+
+    // MARK: - Footer
+
+    private static let footerHeight: CGFloat = 76
 
     private var footer: some View {
-        HStack(spacing: 10) {
-            HStack(spacing: 6) {
-                ForEach(Step.allCases, id: \.self) { stepCase in
-                    Circle()
-                        .fill(stepCase == step ? Color.accentColor : Color.secondary.opacity(0.35))
-                        .frame(width: 6, height: 6)
+        ZStack {
+            if !repairing { dots }
+            HStack(spacing: 10) {
+                if !repairing, step != .welcome, step != .ready {
+                    Button { go(-1) } label: {
+                        Image(systemName: "chevron.backward")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(.secondary)
+                            .frame(width: 34, height: 34)
+                            .background(Circle().fill(Color.primary.opacity(0.07)))
+                            .contentShape(Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text("Back"))
+                    .transition(.opacity)
                 }
+                Spacer()
+                // Saves a trip to the menu bar for people who want to tweak
+                // things right after setup.
+                if step == .ready {
+                    Button("Open settings") { finish(openingSettings: true) }
+                        .buttonStyle(.bordered)
+                        .buttonBorderShape(.capsule)
+                        .controlSize(.extraLarge)
+                }
+                primary
             }
-
-            Spacer()
-
-            if !step.isFirst && !step.isLast {
-                Button("Back") { goBack() }
-                    .buttonStyle(.bordered)
-                    .controlSize(.large)
-            }
-
-            // Saves a trip to the menu bar for users tweaking prefs
-            // right after setup.
-            if step.isLast {
-                Button("Open settings") { finishAndOpenSettings() }
-                    .buttonStyle(.bordered)
-                    .controlSize(.large)
-            }
-
-            Button(primaryLabel) { primaryAction() }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .disabled(!primaryEnabled)
+            .padding(.horizontal, 24)
         }
     }
 
-    private func finishAndOpenSettings() {
-        completeOnboarding()
-        NotificationCenter.default.post(name: .mojitoShouldOpenSettings, object: nil)
+    private var dots: some View {
+        HStack(spacing: 6) {
+            ForEach(OnboardingStep.allCases, id: \.self) { item in
+                Capsule()
+                    .fill(item == step ? OnboardingStyle.greenText : Color.primary.opacity(0.16))
+                    .frame(width: item == step ? 18 : 6, height: 6)
+            }
+        }
+        .animation(.spring(duration: 0.4, bounce: 0.2), value: step)
+        .accessibilityElement()
+        .accessibilityLabel(Text("Step \(step.rawValue + 1) of \(OnboardingStep.allCases.count)"))
     }
 
-    private func completeOnboarding() {
+    @ViewBuilder
+    private var primary: some View {
+        if step == .practice, !practiced {
+            // Not the default button: Return belongs to the picker here.
+            Button("Skip") { advance() }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .controlSize(.extraLarge)
+        } else {
+            Button { advance() } label: {
+                // The button resizes; its old and new words shouldn't overlap.
+                Text(primaryLabel).contentTransition(.identity)
+            }
+                .buttonStyle(.borderedProminent)
+                .buttonBorderShape(.capsule)
+                .controlSize(.extraLarge)
+                .tint(OnboardingStyle.green)
+                .keyboardShortcut(.defaultAction)
+                .disabled(step == .permissions && !(access.control == .full && access.inputMonitoring))
+        }
+    }
+
+    private var primaryLabel: LocalizedStringKey {
+        if repairing || step == .ready { return "Done" }
+        return step == .welcome ? "Get started" : "Continue"
+    }
+
+    // MARK: - Moving between steps
+
+    private func advance() {
+        if repairing || step == .ready { finish() } else { go(1) }
+    }
+
+    private func go(_ offset: Int) {
+        guard let next = OnboardingStep(rawValue: step.rawValue + offset) else { return }
+        withAnimation(scene.reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.55, bounce: 0.12)) {
+            step = next
+        }
+    }
+
+    /// With keyboard navigation on, a new screen otherwise opens with a focus
+    /// ring on its first control, which reads as a suggestion to press it. Tab
+    /// still reaches every control.
+    private func clearFocus() {
+        DispatchQueue.main.async { NSApp.keyWindow?.makeFirstResponder(nil) }
+    }
+
+    private func finish(openingSettings: Bool = false) {
         UserDefaults.standard.set(true, forKey: PrefsKey.onboardingComplete)
         UserDefaults.standard.removeObject(forKey: PrefsKey.onboardingStep)
         NotificationCenter.default.post(name: .mojitoOnboardingFinished, object: nil)
+        if openingSettings { NotificationCenter.default.post(name: .mojitoShouldOpenSettings, object: nil) }
     }
 
-    private var primaryLabel: String {
-        switch step {
-        case .welcome: return String(localized: "Get started")
-        case .done:    return String(localized: "Done")
-        default:       return String(localized: "Continue")
+    // MARK: - Permissions
+
+    private var access: (control: ControlAccess, inputMonitoring: Bool) {
+        #if DEBUG
+        switch ProcessInfo.processInfo.environment["MOJITO_ONBOARDING_ACCESS"] {
+        case "none": return (.none, false)
+        case "limited": return (.limited, false)
+        case "control": return (.full, false)
+        case "full": return (.full, true)
+        default: break
         }
+        #endif
+        return (permissions.control, permissions.inputMonitoring)
     }
 
-    private var primaryEnabled: Bool {
-        switch step {
-        case .permissions: return permissions.control == .full && permissions.inputMonitoring
-        default:           return true
-        }
-    }
+    /// Asking first gets the app listed in System Settings where it can be.
+    /// Before scoped grants it also brings up a dialog that leads there, but
+    /// only the first time, so after that the pane is opened directly.
+    @State private var asked: Set<PermissionTopic> = []
 
-    private func primaryAction() {
-        if step.isLast {
-            completeOnboarding()
-        } else {
-            goForward()
-        }
-    }
-
-    private func goForward() {
-        guard let next = Step(rawValue: step.rawValue + 1) else { return }
-        transitionEdge = .trailing
-        withAnimation(.easeInOut(duration: 0.32)) { step = next }
-    }
-
-    private func goBack() {
-        guard let prev = Step(rawValue: step.rawValue - 1) else { return }
-        transitionEdge = .leading
-        withAnimation(.easeInOut(duration: 0.32)) { step = prev }
-    }
-
-    private func oppositeEdge(of edge: Edge) -> Edge {
-        switch edge {
-        case .leading: return .trailing
-        case .trailing: return .leading
-        case .top: return .bottom
-        case .bottom: return .top
+    private func openSettings(_ topic: PermissionTopic) {
+        let asksInDialog = !ControlAccess.systemHasScopedGrants && asked.insert(topic).inserted
+        switch topic {
+        case .control:
+            if asksInDialog { permissions.promptAccessibility() } else { permissions.openControlSettings() }
+        case .inputMonitoring:
+            permissions.promptInputMonitoring()
+            if !asksInDialog { permissions.openInputMonitoringSettings() }
         }
     }
 }
@@ -206,6 +219,6 @@ extension Notification.Name {
     static let mojitoShouldShowOnboarding = Notification.Name("mojitoShouldShowOnboarding")
     /// Opens the full-library emoji browser window.
     static let mojitoShouldOpenBrowser = Notification.Name("mojitoShouldOpenBrowser")
-    /// Starts the engine early (the onboarding Done step's "try it out" field).
+    /// Starts the engine early (onboarding's practice field).
     static let mojitoShouldStartEngine = Notification.Name("mojitoShouldStartEngine")
 }

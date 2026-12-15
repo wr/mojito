@@ -200,6 +200,17 @@ Mojito sends one anonymous ping per install per UTC day. Every install sends the
 
 Both windows route through `DockIconManager.windowDidOpen()` / `.windowDidClose()`, which ref-counts visible non-menubar windows and toggles `NSApp.setActivationPolicy(.regular / .accessory)` accordingly. When any settings/onboarding window is open, Mojito has a dock icon and shows in ⌘Tab; when the last closes, it drops back to a pure menu-bar app.
 
+`OnboardingRoot` keeps one `SodaStage` (the animated drink) running behind every step and only changes its height and palette, so steps draw their content over it rather than owning a header image. The stage is a fragment shader in `SodaShader.swift`, compiled from source at run time so building doesn't need Xcode's separate Metal toolchain; a gradient stands in until it's ready or where Metal isn't available. Bubble physics live in `SodaTank` (pure, unit-tested).
+
+The permissions step opens System Settings and docks `SettingsGuide` beside it. `SettingsWindows` works out which step the user is on from the sizes of System Settings' windows, which need no permission to read; it never touches their contents. If a macOS update changes those sheets, the guide still shows every step but may highlight the wrong one.
+
+To look at a step without redoing setup, pass its number (and, in Debug builds, pretend permissions with `none`, `limited`, `control` or `full`):
+
+```bash
+MOJITO_ONBOARDING_ACCESS=none "/Applications/Mojito Dev.app/Contents/MacOS/Mojito Dev" \
+  -mojito.onboarding.complete NO -mojito.onboarding.step 1
+```
+
 `SettingsRoot` uses a `NavigationSplitView` with a manually-managed `NSWindow` (not SwiftUI's `Settings` scene, which is flaky for `.accessory` apps). A small `WindowAccessor` `NSViewRepresentable` reaches up to the hosting `NSWindow` to set `.title` dynamically based on the selected sidebar tab.
 
 ## File layout (where to look)

@@ -133,8 +133,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
             .sink { [weak self] _ in self?.engine.showBrowser() }
             .store(in: &observers)
 
-        // Onboarding's Done step asks the engine to go live early so its
-        // "try it out" field expands shortcuts. Idempotent — start() reconciles.
+        // Onboarding's practice step asks the engine to go live early so its
+        // field expands shortcuts. Idempotent — start() reconciles.
         NotificationCenter.default.publisher(for: .mojitoShouldStartEngine)
             .receive(on: RunLoop.main)
             .sink { [weak self] _ in self?.engine.start() }
@@ -217,7 +217,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     }
 
     func openOnboarding() {
-        onboardingController.show(permissions: permissions)
+        onboardingController.show(permissions: permissions) { [weak self] in self?.menuBar.iconFrame }
     }
 
     func openSettings() {
