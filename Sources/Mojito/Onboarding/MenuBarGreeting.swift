@@ -160,17 +160,31 @@ private struct MenuBarNote: View {
         Button(action: close) {
             Text("\(AppInfo.displayName) lives up here")
                 .font(.system(size: 14, weight: .semibold, design: .rounded))
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
                 .padding(.horizontal, 16)
                 .padding(.top, 9 + Shape.arrowHeight)
                 .padding(.bottom, 9)
-                .background(Shape(arrow: arrow - Self.margin).fill(OnboardingStyle.green.gradient))
+                .background { bubble }
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .fixedSize()
         .padding([.horizontal, .bottom], Self.margin)
-        .shadow(color: .black.opacity(0.22), radius: 8, y: 4)
+    }
+
+    @ViewBuilder
+    private var bubble: some View {
+        let shape = Shape(arrow: arrow - Self.margin)
+        if #available(macOS 26.0, *) {
+            // macOS ignores a glass tint in a panel that's never key, so the
+            // colour goes on top.
+            Color.clear.glassEffect(.regular, in: shape)
+                .overlay { shape.fill(Color(nsColor: .windowBackgroundColor).opacity(0.5)) }
+        } else {
+            shape.fill(.regularMaterial)
+                .overlay { shape.stroke(Color.primary.opacity(0.12), lineWidth: 0.5) }
+                .shadow(color: .black.opacity(0.22), radius: 8, y: 4)
+        }
     }
 
     /// Room for the shadow.
@@ -182,13 +196,14 @@ private struct MenuBarNote: View {
 
         func path(in rect: CGRect) -> Path {
             let body = CGRect(x: rect.minX, y: rect.minY + Self.arrowHeight, width: rect.width, height: rect.height - Self.arrowHeight)
-            var path = Path(roundedRect: body, cornerRadius: body.height / 2, style: .continuous)
             let tip = min(max(arrow, body.height / 2 + 7), rect.width - body.height / 2 - 7)
-            path.move(to: CGPoint(x: tip - 7, y: body.minY + 0.5))
-            path.addQuadCurve(to: CGPoint(x: tip, y: rect.minY), control: CGPoint(x: tip - 2, y: body.minY))
-            path.addQuadCurve(to: CGPoint(x: tip + 7, y: body.minY + 0.5), control: CGPoint(x: tip + 2, y: body.minY))
-            path.closeSubpath()
-            return path
+            var point = Path()
+            point.move(to: CGPoint(x: tip - 7, y: body.minY + 0.5))
+            point.addQuadCurve(to: CGPoint(x: tip, y: rect.minY), control: CGPoint(x: tip - 2, y: body.minY))
+            point.addQuadCurve(to: CGPoint(x: tip + 7, y: body.minY + 0.5), control: CGPoint(x: tip + 2, y: body.minY))
+            point.closeSubpath()
+            // One outline, so the glass has no edge between the two.
+            return Path(roundedRect: body, cornerRadius: body.height / 2, style: .continuous).union(point)
         }
     }
 }
