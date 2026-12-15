@@ -6,6 +6,16 @@
     <description>Mojito updates</description>
     <language>en</language>
     <item>
+      <title>Mojito 1.12.0</title>
+      <pubDate>Tue, 15 Dec 2026 19:17:59 +0000</pubDate>
+      <sparkle:shortVersionString>1.12.0</sparkle:shortVersionString>
+      <sparkle:version>39</sparkle:version>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://mojito.wells.ee/release-notes/1.12.0.html</sparkle:releaseNotesLink>
+      <sparkle:fullReleaseNotesLink>https://mojito.wells.ee/release-notes/history.html</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/wr/mojito/releases/download/v1.12.0/Mojito.dmg" type="application/octet-stream" length="11432328" sparkle:edSignature="Sxtj0agZlVIL5K8zxTZuftW3h6FcMrRXFy6ELwwI/+P/P1fSBEkLsOG3Zm1Qayq5hEeVKSdvpS69R2WvIoFCDw==" />
+    </item>
+    <item>
       <title>Mojito 1.11.0</title>
       <pubDate>Sat, 12 Dec 2026 13:13:25 +0000</pubDate>
       <sparkle:shortVersionString>1.11.0</sparkle:shortVersionString>
