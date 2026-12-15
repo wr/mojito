@@ -29,7 +29,7 @@ struct OnboardingRoot: View {
         ZStack(alignment: .top) {
             Color(nsColor: .windowBackgroundColor)
 
-            DesktopStage(height: step.stageHeight, progress: step.progress)
+            OnboardingStage(height: step.stageHeight)
 
             // `.id(step)` makes each step a distinct view for the transition.
             content
@@ -37,13 +37,6 @@ struct OnboardingRoot: View {
                 .padding(.bottom, Self.footerHeight)
                 .id(step)
                 .transition(.focus(reduceMotion: reduceMotion))
-
-            // Separates a window cut off by the stage from the text under it.
-            LinearGradient(colors: [.clear, .black.opacity(0.10)], startPoint: .top, endPoint: .bottom)
-                .frame(height: 12)
-                .overlay(alignment: .bottom) { Color.black.opacity(0.14).frame(height: 0.5) }
-                .offset(y: step.stageHeight - 12)
-                .allowsHitTesting(false)
 
             footer
                 .frame(height: Self.footerHeight)

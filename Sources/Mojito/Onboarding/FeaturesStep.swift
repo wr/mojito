@@ -7,20 +7,12 @@ struct FeaturesStep: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 14) {
-                window(on: triggers.emoji.enabled) {
-                    Text(verbatim: "😀").font(.system(size: 52))
-                }
-                window(on: triggers.symbols.enabled) {
-                    Text(verbatim: "⌘K").font(.system(size: 40, weight: .semibold))
-                }
-                window(on: triggers.gif.enabled) {
-                    AnimatedGifView(url: WelcomeScene.gifURL("spongebob-grin"), cornerRadius: 10)
-                        .frame(width: 84, height: 84)
-                }
+            HStack(spacing: 18) {
+                icon("face.smiling.fill", .orange, on: triggers.emoji.enabled)
+                icon("command", .indigo, on: triggers.symbols.enabled)
+                icon("photo.fill", .pink, on: triggers.gif.enabled)
             }
-            .onStage(.features)
-            .accessibilityHidden(true)
+            .frame(height: OnboardingStep.features.stageHeight)
             .entrance(0)
 
             OnboardingCopy(
@@ -45,14 +37,11 @@ struct FeaturesStep: View {
         .onChange(of: triggers) { _, new in TriggerConfigStore.save(new) }
     }
 
-    /// Off the desktop while its feature is off.
-    private func window(on: Bool, @ViewBuilder content: () -> some View) -> some View {
-        AppWindow(width: 158) {
-            content().frame(maxWidth: .infinity).frame(height: OnboardingStep.features.stageHeight
-                - AppWindowLayout.top - AppWindowLayout.barHeight)
-        }
-        .offset(y: on ? 0 : 150)
-        .animation(.spring(duration: 0.5, bounce: 0.22), value: on)
+    private func icon(_ symbol: String, _ tint: Color, on: Bool) -> some View {
+        StepIcon(symbol: symbol, tint: on ? tint : Color(white: 0.6), side: 72)
+            .scaleEffect(on ? 1 : 0.84)
+            .opacity(on ? 1 : 0.6)
+            .animation(.spring(duration: 0.35, bounce: 0.25), value: on)
     }
 
     private func row(

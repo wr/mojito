@@ -285,12 +285,7 @@ final class PickerWindow {
             let width = cells + gaps + PickerLayout.compactPadding * 2 + 4
             return CGSize(width: width, height: PickerLayout.compactHeight)
         }
-        let rowHeight: CGFloat = PickerLayout.rowHeight
-        let footerHeight: CGFloat = PickerLayout.footerHeight
-        let verticalPadding: CGFloat = PickerLayout.listTopGap - 2
-        let count = max(min(viewModel.results.count, PickerLayout.maxVisibleRows), 1)
-        let height = (CGFloat(count) * rowHeight) + footerHeight + verticalPadding
-        return CGSize(width: PickerLayout.width, height: height)
+        return PickerLayout.listSize(resultCount: viewModel.results.count)
     }
 
     private func positionedFrame(anchor: CGRect, size: CGSize) -> CGRect {
@@ -338,6 +333,11 @@ enum PickerLayout {
     static let listTopGap: CGFloat = 5
     static let selectionInset: CGFloat = 5
     static var selectionRadius: CGFloat { cornerRadius - selectionInset }
+
+    static func listSize(resultCount: Int) -> CGSize {
+        let rows = CGFloat(max(min(resultCount, maxVisibleRows), 1))
+        return CGSize(width: width, height: rows * rowHeight + footerHeight + listTopGap - 2)
+    }
 
     // Compact horizontal bar (bare-`:` favorites), styled like the macOS
     // predictive emoji strip: a capsule of cells, selected one filled.

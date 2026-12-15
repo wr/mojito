@@ -13,23 +13,17 @@ struct WelcomeSceneTests {
                 in: EmojiDatabase.shared,
                 usage: [:],
                 corpus: scene.act == .symbols ? .symbolsOnly : .emojiOnly,
-                useFrequencyBoost: false,
-                limit: 5
+                useFrequencyBoost: false
             ).first
             #expect(top?.emoji.character == scene.result, "\(scene.act) \(scene.query) → \(top?.emoji.character ?? "nothing")")
         }
     }
 
-    @Test func gifScenesInsertNoTextAndEveryTileIsBundled() {
+    @Test func gifScenesInsertNoTextAndEveryGifIsBundled() {
         let scenes = WelcomeScene.script.filter { $0.act == .gifs }
         #expect(!scenes.isEmpty)
-        for scene in scenes {
-            #expect(scene.result.isEmpty)
-            #expect(scene.tiles.count == 6)
-            for tile in scene.tiles {
-                #expect(WelcomeScene.gifURL(tile) != nil, "missing \(tile).gif")
-            }
-        }
+        for scene in scenes { #expect(scene.result.isEmpty) }
+        for name in BundledGifs.names { #expect(BundledGifs.url(name) != nil, "missing \(name).gif") }
     }
 
     @Test func everyPartAppearsInTheScript() {

@@ -23,19 +23,10 @@ struct PermissionsStep: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // Until Mojito is allowed to, the shortcode just sits there.
-            AppWindow(title: "Maya") {
-                ChatThread(messages: [.theirs(0, "how far away are you?")]) {
-                    TypedLine(content: .init(
-                        before: "two minutes ",
-                        shortcode: allGranted ? "" : ":taxi",
-                        glyph: allGranted ? "🚕" : ""
-                    ))
-                }
-            }
-            .onStage(.permissions)
-            .accessibilityHidden(true)
-            .entrance(0)
+            StepIcon(symbol: allGranted ? "lock.open.fill" : "lock.fill",
+                     tint: allGranted ? OnboardingStyle.green : .blue)
+                .frame(height: OnboardingStep.permissions.stageHeight)
+                .entrance(0)
 
             OnboardingCopy(
                 title: Text("\(name) needs your permission"),

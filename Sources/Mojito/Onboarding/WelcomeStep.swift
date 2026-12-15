@@ -22,49 +22,25 @@ enum WelcomeAct: Int, CaseIterable {
     }
 }
 
-/// One app in the welcome demo, and what gets typed in it. The sentences are
-/// in English whatever the language around them.
+/// One app in the welcome demo, and what gets typed in it.
 struct WelcomeScene: Equatable {
-    enum App: Equatable {
-        case chat(with: String, says: String)
-        case note(heading: String, above: [String] = [])
-        case mail(to: String, subject: String)
-    }
-
     let act: WelcomeAct
-    let app: App
+    let app: DemoApp
     var prefix: String = ""
     /// Typed after the trigger.
     let query: String
-    /// Inserted on commit. Empty for GIFs, which send one instead.
+    /// Inserted on commit. Empty for GIFs, which are pasted instead.
     let result: String
     /// Typed after the result, so the line reads as a finished sentence.
     var suffix: String = ""
-    /// Bundled GIFs shown as results (resource names, no extension), so the
-    /// demo never touches the network. The first one is the one chosen.
-    var tiles: [String] = []
 
     /// Loops for as long as the welcome screen is open.
     static let script: [WelcomeScene] = [
-        WelcomeScene(act: .emoji, app: .chat(with: "Maya", says: "how far away are you?"),
-                     prefix: "two minutes ", query: "taxi", result: "🚕"),
-        WelcomeScene(act: .symbols, app: .note(heading: "Shortcuts worth learning"),
-                     prefix: "Press ", query: "command", result: "⌘", suffix: "K to search"),
-        WelcomeScene(act: .gifs, app: .chat(with: "Friday", says: "who's in for tonight?"),
-                     query: "sponge", result: "",
-                     tiles: ["spongebob-woot", "spongebob-grin", "spongebob-smug",
-                             "spongebob-omfg", "spongebob-band", "spongebob-crowd"]),
-        WelcomeScene(act: .emoji, app: .mail(to: "Sam", subject: "Thursday"),
-                     prefix: "See you soon ", query: "wave", result: "👋", suffix: " same time, same place"),
-        WelcomeScene(act: .symbols, app: .note(heading: "Ramen place"),
-                     query: "star", result: "★", suffix: "★★★★ get the spicy one"),
-        WelcomeScene(act: .emoji, app: .note(heading: "Today", above: ["water the plants"]),
-                     prefix: "fix the ", query: "bug", result: "🐛", suffix: " before lunch"),
+        WelcomeScene(act: .emoji, app: .messages, prefix: "two minutes ", query: "taxi", result: "🚕"),
+        WelcomeScene(act: .symbols, app: .notes, prefix: "Press ", query: "command", result: "⌘", suffix: "K to search"),
+        WelcomeScene(act: .gifs, app: .team, query: "sponge", result: ""),
+        WelcomeScene(act: .emoji, app: .mail, prefix: "See you soon ", query: "wave", result: "👋"),
     ]
-
-    static func gifURL(_ name: String) -> URL? {
-        Bundle.main.url(forResource: name, withExtension: "gif")
-    }
 }
 
 struct WelcomeStep: View {
@@ -82,10 +58,10 @@ struct WelcomeStep: View {
                 subtitle: Text("Emoji, symbols and GIFs in any text field on your Mac."),
                 size: 30
             )
-            .padding(.top, 26)
+            .padding(.top, 24)
 
             acts
-                .padding(.top, 18)
+                .padding(.top, 16)
                 .entrance(2)
         }
     }
@@ -125,8 +101,9 @@ struct WelcomeJump: Equatable {
     let id = UUID()
 }
 
-/// A row of apps sliding past, with something typed in each. Results come from
-/// the real ranker and are shown in the production `PickerView`.
+/// A row of apps sliding past, with something typed in each. Mojito's part runs
+/// on its own ranker and pickers, opens them after as many letters, and swaps
+/// the text at once, as in real use.
 private struct WelcomeDemo: View {
     @Binding var act: WelcomeAct
     let jump: WelcomeJump?
@@ -136,8 +113,7 @@ private struct WelcomeDemo: View {
         /// Its place in the row.
         let id: Int
         let scene: WelcomeScene
-        var line = TypedLine.Content()
-        var sent: ChatMessage.Body?
+        var content = DemoContent()
     }
 
     /// The windows on either side of the current one, plus one more ahead that
@@ -146,37 +122,40 @@ private struct WelcomeDemo: View {
     @State private var position = 0
     /// Where the last window's scene is in the script.
     @State private var lastLine = 2
-    /// Shared across lines — building a new `@Published`-backed VM and
-    /// SwiftUI subscriptions per line would be expensive.
-    @StateObject private var pickerViewModel = PickerViewModel()
-    @State private var pickerVisible = false
+    @State private var picker: DemoPicker.Kind?
+    @StateObject private var list = PickerViewModel()
+    @StateObject private var gifs = GifPickerViewModel(searcher: BundledGifs())
     /// The symbol sweep is slow and blocks whoever touches it first, so it is
     /// built off the main thread and symbol lines wait for it.
     @State private var symbolsReady = false
     @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.colorScheme) private var colorScheme
 
-    private static let spacing = AppWindowLayout.width + 40
+    private static let spacing = DemoLayout.window.width + 26
 
     var body: some View {
         ZStack(alignment: .top) {
             ForEach(slots) { slot in
-                let current = slot.id == position
-                window(slot, current: current)
-                    .scaleEffect(current ? 1 : 0.93)
-                    .brightness(current ? 0 : colorScheme == .dark ? -0.06 : -0.22)
+                DemoAppWindow(app: slot.scene.app, content: slot.content, active: slot.id == position)
+                    // Its text doesn't animate, so it has to be carried along.
+                    .geometryGroup()
                     .offset(x: CGFloat(slot.id - position) * Self.spacing)
             }
         }
-        .overlayPreferenceValue(ShortcodeAnchor.self) { anchor in
+        .padding(.top, DemoLayout.top)
+        .frame(width: OnboardingStage.size.width, height: OnboardingStage.size.height, alignment: .top)
+        .overlayPreferenceValue(CaretAnchor.self) { anchor in
             GeometryReader { proxy in
-                if pickerVisible, let anchor { picker(under: proxy[anchor]) }
+                if let picker, let anchor {
+                    DemoPicker(caret: proxy[anchor], kind: picker, list: list, gifs: gifs)
+                        .environment(\.layoutDirection, layoutDirection)
+                }
             }
+            .transaction { $0.animation = nil }
         }
-        .animation(.spring(duration: 0.24, bounce: 0.2), value: pickerVisible)
-        .onStage(.welcome)
+        .clipped()
         .environment(\.layoutDirection, .leftToRight)
+        .allowsHitTesting(false)
         .accessibilityHidden(true)
         .task {
             await Task.detached(priority: .utility) { _ = SymbolsDatabase.byHexcode }.value
@@ -189,82 +168,16 @@ private struct WelcomeDemo: View {
         }
     }
 
-    // MARK: - Windows
-
-    @ViewBuilder
-    private func window(_ slot: Slot, current: Bool) -> some View {
-        switch slot.scene.app {
-        case .chat(let name, let question):
-            AppWindow(title: name) {
-                ChatThread(messages: [.theirs(0, question)] + (slot.sent.map { [ChatMessage(id: 1, mine: true, body: $0)] } ?? [])) {
-                    TypedLine(content: slot.line, active: current)
-                }
-            }
-        case .note(let heading, let above):
-            AppWindow(title: "Notes") {
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(verbatim: heading)
-                        .font(.system(size: 20, weight: .bold))
-                        .padding(.bottom, 3)
-                    ForEach(above, id: \.self) { Text(verbatim: $0).frame(height: 22) }
-                    TypedLine(content: slot.line, active: current)
-                }
-                .font(.system(size: AppWindowLayout.fontSize))
-                .padding(.horizontal, 22)
-                .padding(.top, 18)
-            }
-        case .mail(let name, let subject):
-            AppWindow(title: subject) {
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack(spacing: 6) {
-                        Text(verbatim: "To:").foregroundStyle(.secondary)
-                        Text(verbatim: name)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 2)
-                            .background(Capsule().fill(Color.primary.opacity(0.08)))
-                    }
-                    .frame(height: 38)
-                    Color.primary.opacity(0.09).frame(height: 1)
-                    TypedLine(content: slot.line, active: current).padding(.top, 14)
-                }
-                .font(.system(size: AppWindowLayout.fontSize))
-                .padding(.horizontal, 22)
-            }
-        }
-    }
-
-    /// Stays where the shortcode starts, as the real one does.
-    private func picker(under shortcode: CGRect) -> some View {
-        Group {
-            if act == .gifs {
-                WelcomeGifResults(query: String(current.line.shortcode.dropFirst(act.trigger.count)), tiles: current.scene.tiles)
-            } else if !pickerViewModel.results.isEmpty {
-                PickerView(viewModel: pickerViewModel)
-            }
-        }
-        .environment(\.layoutDirection, layoutDirection)
-        .modifier(OnboardingPickerChrome())
-        // Narrower for GIFs, so two rows of them fit on the stage.
-        .frame(width: act == .gifs ? 236 : PickerLayout.width)
-        .offset(x: shortcode.minX - 14, y: shortcode.maxY + 12)
-        .transition(.asymmetric(
-            insertion: .scale(scale: 0.94, anchor: .topLeading).combined(with: .opacity),
-            removal: .opacity
-        ))
-        .allowsHitTesting(false)
-    }
-
     // MARK: - Moving along the row
 
-    private var current: Slot { slots.first { $0.id == position } ?? slots[0] }
-
-    private func update(_ change: (inout Slot) -> Void) {
+    private func update(_ change: (inout DemoContent) -> Void) {
         guard let index = slots.firstIndex(where: { $0.id == position }) else { return }
-        change(&slots[index])
+        change(&slots[index].content)
     }
 
     private func advance() {
-        withAnimation(reduceMotion ? nil : .spring(duration: 0.9, bounce: 0.08)) { position += 1 }
+        picker = nil
+        withAnimation(reduceMotion ? nil : .smooth(duration: 0.75)) { position += 1 }
         slots.removeAll { $0.id < position - 1 }
         lastLine = (lastLine + 1) % WelcomeScene.script.count
         slots.append(Slot(id: position + 2, scene: WelcomeScene.script[lastLine]))
@@ -291,108 +204,89 @@ private struct WelcomeDemo: View {
         return !Task.isCancelled
     }
 
-    private func typingDelay(after character: Character) -> Int {
-        Int.random(in: 26...58) + (character == " " ? Int.random(in: 12...32) : 0)
+    private func type(_ text: String, then typed: (Int) -> Void = { _ in }) async -> Bool {
+        for (index, character) in text.enumerated() {
+            update { $0.text.append(character) }
+            typed(index + 1)
+            guard await pause(Int.random(in: 55...115) + (character == " " ? 35 : 0)) else { return false }
+        }
+        return true
     }
 
     @MainActor
     private func play() async {
-        let scene = current.scene
+        guard let scene = slots.first(where: { $0.id == position })?.scene else { return }
         act = scene.act
-        pickerVisible = false
-        pickerViewModel.update(query: "", results: [])
+        picker = nil
+        list.reset()
+        gifs.reset()
 
         // The window is still sliding in.
-        guard await pause(position == 0 ? 900 : 750) else { return }
+        guard await pause(position == 0 ? 900 : 1000) else { return }
         // Never stall the main thread on the symbol sweep.
         while scene.act == .symbols, !symbolsReady {
             guard await pause(100) else { return }
         }
 
-        for character in scene.prefix {
-            update { $0.line.before.append(character) }
-            guard await pause(typingDelay(after: character)) else { return }
+        guard await type(scene.prefix), await pause(120) else { return }
+        if scene.act == .gifs {
+            guard await pickGif(scene) else { return }
+        } else {
+            guard await pickGlyph(scene) else { return }
         }
-        guard await pause(90) else { return }
-
-        for character in scene.act.trigger {
-            update { $0.line.shortcode.append(character) }
-            guard await pause(100) else { return }
-        }
-        pickerVisible = true
-        var query = ""
-        for character in scene.query {
-            query.append(character)
-            update { $0.line.shortcode.append(character) }
-            if scene.act != .gifs {
-                pickerViewModel.update(query: query, results: WelcomeFuzzyCache.shared.results(for: query, act: scene.act))
-            }
-            guard await pause(Int.random(in: 60...105)) else { return }
-        }
-        guard await pause(scene.act == .gifs ? 950 : 620) else { return }
-
-        pickerVisible = false
-        update {
-            $0.line.shortcode = ""
-            $0.line.glyph = scene.result
-            if let gif = scene.tiles.first { $0.sent = .gif(gif) }
-        }
-        guard await pause(380) else { return }
-        for character in scene.suffix {
-            update { $0.line.after.append(character) }
-            guard await pause(typingDelay(after: character)) else { return }
-        }
-
-        if case .chat = scene.app, !scene.result.isEmpty {
-            guard await pause(260) else { return }
-            update {
-                $0.sent = .text(scene.prefix + scene.result + scene.suffix)
-                $0.line = TypedLine.Content()
-            }
-        }
-        guard await pause(scene.act == .gifs ? 2200 : 1700) else { return }
+        guard await pause(1900) else { return }
         advance()
     }
-}
 
-/// The GIF picker's results, drawn from bundled files so the first screen
-/// makes no network request.
-private struct WelcomeGifResults: View {
-    let query: String
-    let tiles: [String]
+    private func pickGlyph(_ scene: WelcomeScene) async -> Bool {
+        guard await type(scene.act.trigger) else { return false }
+        let opensAfter = scene.act == .symbols ? 1 : 2
+        guard await type(scene.query, then: { count in
+            guard count >= opensAfter else { return }
+            let query = String(scene.query.prefix(count))
+            list.update(query: query, results: WelcomeFuzzyCache.shared.results(for: query, act: scene.act))
+            picker = .list
+        }) else { return false }
+        guard await pause(650) else { return false }
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 6) {
-                Image(systemName: "magnifyingglass")
-                    .foregroundStyle(.secondary)
-                Text(query)
-                Spacer(minLength: 0)
-            }
-            .font(.system(size: 12))
-            .padding(.horizontal, 4)
+        // Return: the picker goes and the shortcode is replaced.
+        let glyph = list.topResult?.emoji.tonedGlyph ?? scene.result
+        picker = nil
+        update { $0.text = scene.prefix + glyph }
+        guard await pause(420), await type(scene.suffix) else { return false }
 
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 5), count: 3), spacing: 5) {
-                ForEach(tiles, id: \.self) { tile in
-                    WelcomeGifTile(name: tile, selected: tile == tiles.first)
-                        .aspectRatio(1, contentMode: .fit)
-                }
+        if scene.app == .messages {
+            guard await pause(480) else { return false }
+            update {
+                $0.sent = .text($0.text)
+                $0.text = ""
             }
         }
-        .padding(8)
+        return true
     }
-}
 
-private struct WelcomeGifTile: View {
-    let name: String
-    let selected: Bool
+    private func pickGif(_ scene: WelcomeScene) async -> Bool {
+        guard await type(scene.act.trigger) else { return false }
+        picker = .gifs
+        guard await pause(350) else { return false }
+        guard await type(scene.query, then: { gifs.query = String(scene.query.prefix($0)) }) else { return false }
+        // Searches once typing stops, then the thumbnails load.
+        guard await pause(1500) else { return false }
 
-    var body: some View {
-        AnimatedGifView(url: WelcomeScene.gifURL(name), cornerRadius: 6)
-            .overlay(
-                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .strokeBorder(Color.accentColor, lineWidth: selected ? 2 : 0)
-            )
+        // Return: the picker goes, then the GIF is pasted once it's downloaded.
+        let chosen = gifs.selectedAsset()?.id ?? BundledGifs.names[0]
+        picker = nil
+        guard await pause(260) else { return false }
+        update {
+            $0.text = ""
+            $0.attachment = chosen
+        }
+        guard await pause(800) else { return false }
+        update {
+            $0.attachment = nil
+            $0.sent = .gif(chosen)
+        }
+        return true
     }
 }
 
@@ -409,28 +303,9 @@ private final class WelcomeFuzzyCache {
             in: EmojiDatabase.shared,
             usage: [:],
             corpus: act == .symbols ? .symbolsOnly : .emojiOnly,
-            useFrequencyBoost: false,
-            limit: 5
+            useFrequencyBoost: false
         )
         cache[key] = r
         return r
-    }
-}
-
-/// Solid chrome — the production Liquid Glass picker samples through the
-/// onboarding window and reads as wrong with nothing meaningful behind it.
-private struct OnboardingPickerChrome: ViewModifier {
-    func body(content: Content) -> some View {
-        content
-            .background(
-                RoundedRectangle(cornerRadius: PickerLayout.cornerRadius, style: .continuous)
-                    .fill(Color(nsColor: .controlBackgroundColor))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: PickerLayout.cornerRadius, style: .continuous)
-                    .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5)
-            )
-            .clipShape(RoundedRectangle(cornerRadius: PickerLayout.cornerRadius, style: .continuous))
-            .shadow(color: .black.opacity(0.32), radius: 18, y: 8)
     }
 }

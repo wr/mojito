@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A chat to answer with a shortcode, in a real field with the real picker.
+/// A real field, with the real picker, to try a shortcode in.
 struct PracticeStep: View {
     @Binding var finished: Bool
 
@@ -23,24 +23,34 @@ struct PracticeStep: View {
     @State private var index = 0
     @State private var text = ""
     @State private var inserted = 0
-    @State private var reply: String?
     @FocusState private var focused: Bool
+    /// Just got one right.
+    @State private var landed = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var round: Round? { rounds.indices.contains(index) ? rounds[index] : nil }
 
     var body: some View {
         VStack(spacing: 0) {
-            AppWindow(title: "Maya") {
-                ChatThread(messages: messages) {
-                    TextField(text: $text, prompt: reply == nil ? round.map { Text(verbatim: $0.shortcode) } : nil) { EmptyView() }
-                        .textFieldStyle(.plain)
-                        .tint(OnboardingStyle.greenText)
-                        .focused($focused)
-                        .accessibilityLabel(title)
-                }
+            VStack(spacing: 26) {
+                StepIcon(symbol: landed || round == nil ? "checkmark" : "keyboard.fill",
+                         tint: landed || round == nil ? OnboardingStyle.green : .gray, side: 64)
+                TextField(text: $text, prompt: round.map { Text(verbatim: $0.shortcode) }) { EmptyView() }
+                    .textFieldStyle(.plain)
+                    .font(.system(size: 20))
+                    .tint(OnboardingStyle.greenText)
+                    .focused($focused)
+                    .accessibilityLabel(title)
+                    .padding(.horizontal, 18)
+                    .frame(width: 420, height: 52)
+                    .background(Color(nsColor: .textBackgroundColor), in: field)
+                    .overlay(field.strokeBorder(Color.primary.opacity(0.10), lineWidth: 1))
+                    .shadow(color: .black.opacity(0.18), radius: 16, y: 8)
+                Spacer(minLength: 0)
             }
-            .onStage(.practice)
+            // High enough for the picker to open without covering the title.
+            .padding(.top, 34)
+            .frame(height: OnboardingStep.practice.stageHeight)
             .entrance(0)
 
             OnboardingCopy(title: title, subtitle: subtitle, size: 28)
@@ -59,6 +69,8 @@ struct PracticeStep: View {
         .onChange(of: text) { _, new in check(new) }
     }
 
+    private var field: RoundedRectangle { RoundedRectangle(cornerRadius: 14, style: .continuous) }
+
     private var title: Text {
         guard let round else { return Text("That's all there is to it") }
         let shortcode = Text(verbatim: round.shortcode).foregroundStyle(OnboardingStyle.greenText)
@@ -72,28 +84,21 @@ struct PracticeStep: View {
             : Text("Suggestions appear as you type. Press Return to insert one.")
     }
 
-    /// Only the latest question stays, so the field is always high enough for
-    /// the picker to open without covering the instructions.
-    private var messages: [ChatMessage] {
-        let asked = min(index, max(rounds.count - 1, 0))
-        let question = rounds.indices.contains(asked) && rounds[asked].isSymbol
-            ? "how was the ramen place?" : "we got the apartment!!"
-        return [.theirs(asked * 2, question)] + (reply.map { [.mine(asked * 2 + 1, $0)] } ?? [])
-    }
-
     /// Anything Mojito put in the field counts, whichever one was picked.
     private func check(_ text: String) {
-        let count = Self.insertedGlyphs(in: text).count
-        defer { inserted = count }
-        guard count > inserted, reply == nil, index < rounds.count else { return }
-        // Long enough to see it land before it's sent.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
-            reply = self.text.trimmingCharacters(in: .whitespaces)
-            self.text = ""
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.9) {
+        let glyphs = Self.insertedGlyphs(in: text)
+        defer { inserted = glyphs.count }
+        guard glyphs.count > inserted, !landed, index < rounds.count else { return }
+        landed = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.1) {
+            landed = false
             withAnimation { index += 1 }
-            if index >= rounds.count { finished = true } else { reply = nil }
+            if index >= rounds.count {
+                finished = true
+            } else {
+                // Keep what they made, with room to type the next one.
+                self.text += " "
+            }
         }
     }
 

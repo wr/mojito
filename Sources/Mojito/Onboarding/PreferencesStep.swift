@@ -11,22 +11,9 @@ struct PreferencesStep: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            AppWindow(title: "Maya") {
-                HStack(alignment: .top) {
-                    ChatBubble(message: .theirs(0, "live long and prosper"))
-                    Spacer()
-                    Text(tone.swatchEmoji)
-                        .font(.system(size: 58))
-                        .id(tone)
-                        .transition(.scale(scale: 0.5).combined(with: .opacity))
-                }
-                .padding(.horizontal, 14)
-                .padding(.top, 12)
-            }
-            .animation(.spring(duration: 0.4, bounce: 0.45), value: tone)
-            .onStage(.preferences)
-            .accessibilityHidden(true)
-            .entrance(0)
+            StepIcon(symbol: "slider.horizontal.3", tint: .purple)
+                .frame(height: OnboardingStep.preferences.stageHeight)
+                .entrance(0)
 
             OnboardingCopy(
                 title: Text("Make it yours"),

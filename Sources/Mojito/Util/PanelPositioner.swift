@@ -44,7 +44,11 @@ enum PanelPositioner {
         probe: ScreenProbe,
         clampMinY: Bool
     ) -> CGRect {
-        let visible = screen(for: anchor, probe: probe).visibleFrame
+        frame(anchor: anchor, size: size, in: screen(for: anchor, probe: probe).visibleFrame, clampMinY: clampMinY)
+    }
+
+    /// The same, within `visible`.
+    nonisolated static func frame(anchor: CGRect, size: CGSize, in visible: CGRect, clampMinY: Bool) -> CGRect {
         let gap: CGFloat = 6
 
         let belowOriginY = anchor.minY - size.height - gap

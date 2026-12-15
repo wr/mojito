@@ -9,17 +9,15 @@ enum OnboardingStep: Int, CaseIterable {
     case preferences
     case ready
 
-    /// How much of the desktop shows above the screen's text.
+    /// How much of the backdrop shows above the screen's text.
     var stageHeight: CGFloat {
         switch self {
-        case .welcome, .practice: return DesktopStage.size.height
+        case .welcome: return OnboardingStage.size.height
+        case .practice: return 372
         case .permissions, .features, .preferences: return 180
         case .ready: return 318
         }
     }
-
-    /// From 0 on the first screen to 1 on the last.
-    var progress: CGFloat { CGFloat(rawValue) / CGFloat(Self.allCases.count - 1) }
 
     /// Where to open onboarding. A fresh grant sometimes only registers after
     /// a quit and reopen, so the last screen is remembered. Screens past the
