@@ -8,7 +8,7 @@ updater.
 ## v1.12.1
 
 ## Changed
-- The last setup screen glows green to match the app icon, instead of orange, and sends out one quick pulse instead of three. ([#282](https://github.com/wr/mojito/pull/282))
+- The last setup screen glows green to match the app icon, with one quick pulse, and the note under the menu bar icon is now Liquid Glass. ([#282](https://github.com/wr/mojito/pull/282), [#284](https://github.com/wr/mojito/pull/284))
 
 ## v1.12.0
 
