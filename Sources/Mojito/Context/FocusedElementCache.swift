@@ -46,6 +46,12 @@ final class FocusedElementCache {
     /// apart from "classified as a real secure/opaque role".
     private(set) var focusedRole: String?
 
+    /// AX handed back a focused element but wouldn't say what it is — often a
+    /// busy app (Outlook) missing the seed timeout. `isSecure` fails closed on
+    /// that, and nothing else re-asks until focus moves, so it's re-seeded like
+    /// an empty read rather than treated as settled.
+    private var roleUnreadable: Bool { haveFieldInfo && focusedRole == nil }
+
     /// Publishes an off-thread classification for the *current* `element`. Guard
     /// with a `CFEqual` element check at the call site so a classify that lands
     /// after focus moved on can't attach stale info to the new focus.
@@ -70,6 +76,7 @@ final class FocusedElementCache {
                     guard let current = cache.element, CFEqual(current, element) else { return }
                     cache.publishFieldInfo(secure: info.secure, editable: info.editable, role: info.role)
                     cache.onFieldInfoPublished?()
+                    cache.reseedIfUnresolved()
                 }
             }
         }
@@ -117,9 +124,10 @@ final class FocusedElementCache {
     /// anyway, so waiting long for a slow app buys nothing.
     private static let seedTimeout: Float = 0.25
 
-    /// Backoff for re-seeding while the seed comes back empty (~25s total). A
-    /// cold-launching app (Slack right after `open`) answers every AX call with
-    /// kAXErrorCannotComplete for its first seconds, so the first seed gets
+    /// Backoff for re-seeding while the seed comes back empty or with an
+    /// unreadable role (~25s total). A cold-launching app (Slack right after
+    /// `open`) answers every AX call with kAXErrorCannotComplete for its first
+    /// seconds, so the first seed gets
     /// neither a focused element nor an observer — and with no observer no
     /// focus notification will ever correct it. Chromium also builds its tree
     /// asynchronously once enabled (see `seed`) and doesn't announce the
@@ -179,26 +187,37 @@ final class FocusedElementCache {
         seedInFlight = true
         let work = DispatchWorkItem { [weak self] in
             Self.seedQueue.async {
-                self?.seed(pid: pid, generation: generation, attempt: 0, registerObserver: true)
+                self?.seed(pid: pid, generation: generation, fieldGen: nil, attempt: 0, registerObserver: true)
             }
         }
         pendingSeed = work
         DispatchQueue.main.asyncAfter(deadline: .now() + Self.seedDebounce, execute: work)
     }
 
-    /// Backstop for a trigger that failed closed because the cache is empty:
-    /// restarts the re-seed chain once the retries above have run out (an app
-    /// whose AX came up late). Too late for the keystroke that called it, but
-    /// the next trigger in the same field works. No IPC here — safe on the tap.
-    /// Runs as a retry (attempt 1), so an empty read can't clobber an element
-    /// the observer delivers meanwhile.
-    func reseedIfEmpty() {
-        guard element == nil, !seedInFlight, let pid = focusedPID else { return }
+    /// Restarts the re-seed chain when the cache is empty or its role is
+    /// unreadable and no chain is running: after an in-app focus move whose
+    /// classify got no role, and as the backstop for a trigger that failed
+    /// closed once the retries above ran out (an app whose AX came up late).
+    /// Too late for the keystroke that called it, but the next trigger in the
+    /// same field works. No IPC here — safe on the tap.
+    func reseedIfUnresolved() {
+        guard element == nil || roleUnreadable, !seedInFlight, let pid = focusedPID else { return }
+        scheduleRetrySeed(pid: pid, attempt: 1, after: 0)
+    }
+
+    /// A retry only adopts its read if the observer hasn't delivered a newer
+    /// element since it was scheduled (`fieldGen`): an empty read, or one taken
+    /// just before that focus move, must not clobber it.
+    private func scheduleRetrySeed(pid: pid_t, attempt: Int, after delay: TimeInterval) {
         let generation = refreshGeneration.withLock { $0 }
+        let fieldGen = fieldGeneration.withLock { $0 }
         let registerObserver = observer == nil
         seedInFlight = true
-        Self.seedQueue.async {
-            self.seed(pid: pid, generation: generation, attempt: 1, registerObserver: registerObserver)
+        Self.seedQueue.asyncAfter(deadline: .now() + delay) {
+            self.seed(
+                pid: pid, generation: generation, fieldGen: fieldGen,
+                attempt: attempt, registerObserver: registerObserver
+            )
         }
     }
 
@@ -207,7 +226,9 @@ final class FocusedElementCache {
     /// superseded by a newer activation bails before each round-trip — its
     /// result would be discarded anyway, and dead seeds draining serially
     /// would delay the live one.
-    private nonisolated func seed(pid: pid_t, generation: Int, attempt: Int, registerObserver: Bool) {
+    private nonisolated func seed(
+        pid: pid_t, generation: Int, fieldGen: Int?, attempt: Int, registerObserver: Bool
+    ) {
         guard refreshGeneration.withLock({ $0 }) == generation else { return }
         let axApp = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(axApp, Self.seedTimeout)
@@ -289,18 +310,19 @@ final class FocusedElementCache {
             "copy": "\(status.rawValue)",
             "add": addStatus.map { "\($0.rawValue)" } ?? "-",
             "elem": "\(seeded != nil)",
+            "role": seeded == nil ? "-" : fieldInfo?.role ?? "nil",
         ]
         DispatchQueue.main.async {
             MainActor.assumeIsolated {
                 guard generation == self.refreshGeneration.withLock({ $0 }) else { return }
-                // Empty retries would flood the small focus ring; log the
-                // first attempt and the one that lands.
-                if attempt == 0 || seeded != nil {
+                // Unresolved retries would flood the small focus ring; log the
+                // first attempt and the one that lands with a readable role.
+                if attempt == 0 || fieldInfo?.role != nil {
                     DebugRecorder.record(.focus, "seed", diag)
                 }
                 self.install(
                     seeded: seeded, fieldInfo: fieldInfo,
-                    observer: observer, pid: pid, attempt: attempt
+                    observer: observer, pid: pid, fieldGen: fieldGen, attempt: attempt
                 )
             }
         }
@@ -316,12 +338,14 @@ final class FocusedElementCache {
         fieldInfo: (secure: Bool, editable: Bool, role: String?)?,
         observer: AXObserver?,
         pid: pid_t,
+        fieldGen: Int?,
         attempt: Int
     ) {
         seedInFlight = false
-        // An empty retry must not clobber an element the observer delivered
-        // in the meantime.
-        if seeded != nil || attempt == 0 {
+        // The activation seed (`fieldGen` nil) always lands; a retry only if
+        // it read something and focus hasn't moved since it was scheduled.
+        let adopt = fieldGen.map { seeded != nil && fieldGeneration.withLock { $0 } == $0 } ?? true
+        if adopt {
             element = seeded                              // didSet clears field info
             if let fieldInfo {                            // then publish this seed's classification
                 publishFieldInfo(secure: fieldInfo.secure, editable: fieldInfo.editable, role: fieldInfo.role)
@@ -336,17 +360,12 @@ final class FocusedElementCache {
             self.observer = observer
             self.observedPID = pid
         }
-        if seeded != nil || attempt == 0 {
+        if adopt {
             onSeedInstalled?()
         }
 
-        if element == nil, attempt < Self.seedRetryDelays.count {
-            let generation = refreshGeneration.withLock { $0 }
-            let registerObserver = self.observer == nil
-            seedInFlight = true
-            Self.seedQueue.asyncAfter(deadline: .now() + Self.seedRetryDelays[attempt]) {
-                self.seed(pid: pid, generation: generation, attempt: attempt + 1, registerObserver: registerObserver)
-            }
+        if element == nil || roleUnreadable, attempt < Self.seedRetryDelays.count {
+            scheduleRetrySeed(pid: pid, attempt: attempt + 1, after: Self.seedRetryDelays[attempt])
         }
     }
 
