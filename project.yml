@@ -177,6 +177,13 @@ targets:
         NSAppleEventsUsageDescription: "Mojito reads the current tab's URL in Arc to apply your per-site exclusions."
         SUFeedURL: "https://mojito.wells.ee/appcast.xml"
         SUEnableInstallerLauncherService: true
+        # On unless the user turns it off. With the key set, Sparkle also skips
+        # its own "check automatically?" window on the second launch.
+        SUEnableAutomaticChecks: true
+        # How long a downloaded update waits for a quit before Sparkle shows its
+        # window, in seconds. Sparkle's default is a week, but menu-bar apps
+        # rarely quit.
+        SUScheduledImpatientCheckInterval: 172800
         SUPublicEDKey: "NUW/cpxaKEqfwn2Uca4Zz9n01EmxhN0RRwhdma8GIuM="
     settings:
       base:

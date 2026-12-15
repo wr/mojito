@@ -34,11 +34,15 @@
 	<string>Mojito reads the current tab's URL in Arc to apply your per-site exclusions.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Wells Workshop LLC</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
 	<key>SUEnableInstallerLauncherService</key>
 	<true/>
 	<key>SUFeedURL</key>
 	<string>https://mojito.wells.ee/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>NUW/cpxaKEqfwn2Uca4Zz9n01EmxhN0RRwhdma8GIuM=</string>
+	<key>SUScheduledImpatientCheckInterval</key>
+	<integer>172800</integer>
 </dict>
 </plist>

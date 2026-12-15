@@ -67,9 +67,9 @@ final class UpdaterCoordinator: NSObject, ObservableObject, SPUUpdaterDelegate, 
         updater.checkForUpdates()
     }
 
-    /// Bound to General settings. Writes both flags together — otherwise
-    /// Sparkle's own consent prompt can overwrite one but not the other,
-    /// and the UI lies about what's actually happening.
+    /// Bound to General settings and onboarding. On by default, from
+    /// `SUEnableAutomaticChecks` in Info.plist. Writes both flags together so
+    /// the one switch always covers checking and downloading.
     var automaticUpdates: Bool {
         get { updater.automaticallyChecksForUpdates }
         set {
