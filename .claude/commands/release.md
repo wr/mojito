@@ -71,7 +71,7 @@ if [[ -n "$LAST_TAG" ]]; then
 fi
 ```
 
-Show the user your drafted section and get approval before proceeding. (Easter-egg rule still applies — a bare "added easter eggs" and nothing more.) The entry gets committed to `main` in Step 5 alongside the version bump.
+Show the user your drafted section and get approval before proceeding. (Easter-egg rule still applies — a bare "added easter eggs" and nothing more.) Then land it on `main` through a PR before Step 3: `release.sh` refuses to run with a dirty tree.
 
 ## Step 3 — Run release.sh
 
@@ -88,11 +88,13 @@ This script:
 5. Wraps `Mojito.app` in a DMG via `create-dmg`.
 6. Submits to `notarytool` (waits ~2–10 min), then staples.
 7. Calls `./bin/sign_update` to produce an EdDSA signature for the DMG.
-8. `gh release create v<version>` with the DMG attached, using the `## v<version>` section of `CHANGELOG.md` as the release body (the notes are already correct — there is no placeholder to replace).
-9. Clones the `gh-pages` branch to a tempdir, renders the changelog fragment to HTML release notes, runs `scripts/update_appcast.py` to prepend the new entry (build number, length, EdDSA signature), commits, and pushes.
-10. Runs `scripts/update_homebrew_cask.sh`, which rewrites `version` / `sha256` in `Casks/mojito.rb` on `wr/homebrew-tap` (sha256 from the release asset's GitHub digest) and pushes. This step only warns on failure — the release is already public — so watch for `warning: Homebrew cask not updated` and re-run the script by hand if it appears.
+8. Creates a **draft** GitHub release, using the `## v<version>` section of `CHANGELOG.md` as the body, and uploads the DMG to it with `scripts/upload_release_asset.sh` (retries, then checks GitHub's checksum). Drafts aren't public.
+9. Commits the version bump as `Release v<version>` and pushes it to `main`.
+10. Publishes the draft, tagged at that commit.
+11. Clones the `gh-pages` branch to a tempdir, renders the changelog fragment to HTML release notes, runs `scripts/update_appcast.py` to prepend the new entry (build number, length, EdDSA signature), commits, and pushes.
+12. Runs `scripts/update_homebrew_cask.sh`, which rewrites `version` / `sha256` in `Casks/mojito.rb` on `wr/homebrew-tap` (sha256 from the release asset's GitHub digest) and pushes. This step only warns on failure — the release is already public — so watch for `warning: Homebrew cask not updated` and re-run the script by hand if it appears.
 
-Do **not** suppress output — surface the script's progress so the user can see notarization timing. If the script exits non-zero at any step, stop the skill and report the failure with the last 30 lines of output.
+Do **not** suppress output — surface the script's progress so the user can see notarization timing. If the script exits non-zero at any step, stop the skill and report the failure with the last 30 lines of output. Nothing is on `main` or public until step 9, and a failed upload or push deletes its own draft and prints how to start over.
 
 Because notarization can take minutes, run the script in the background and let the task-completion notification tell you when it's done, rather than polling.
 
@@ -104,19 +106,7 @@ The GitHub release body already carries the real notes (from `CHANGELOG.md`), so
 gh release view "v<version>" --repo "$GITHUB_REPO"
 ```
 
-## Step 5 — Commit and push the version bump
-
-The release script mutated `project.yml` and `Mojito.xcodeproj/project.pbxproj` but didn't commit them. Do that now so `main` reflects what was shipped:
-
-```bash
-git add project.yml Mojito.xcodeproj/project.pbxproj
-git commit -m "Release v<version>"
-git push origin main
-```
-
-Note: the git tag `v<version>` created by `gh release create` points at the commit *before* this bump. That's harmless — Sparkle pulls the DMG from the release asset URL, not from the tag. If you want the tag to match the bump commit, you'd have to delete and recreate it (`git push --delete origin "v<version>" && git tag -f "v<version>" && git push origin "v<version>"`). Skip this unless the user asks.
-
-## Step 6 — Post-release verification
+## Step 5 — Post-release verification
 
 Run in parallel and report results:
 

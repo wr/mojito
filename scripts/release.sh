@@ -22,14 +22,16 @@
 #   2. Wraps Mojito.app in a DMG with create-dmg.
 #   3. Submits the DMG to Apple notarytool, waits, staples.
 #   4. Signs the DMG with Sparkle's EdDSA key, captures the signature.
-#   5. Commits the version bump to main and pushes it.
-#   6. Creates a GitHub Release with the DMG attached (via gh CLI), tagged at
-#      that commit — so the tag describes the source the DMG was built from.
-#   7. Updates appcast.xml on the gh-pages branch with the new entry.
-#   8. Bumps the Homebrew cask in the tap (scripts/update_homebrew_cask.sh).
+#   5. Creates a draft GitHub Release and uploads the DMG to it
+#      (scripts/upload_release_asset.sh). Drafts aren't public.
+#   6. Commits the version bump to main and pushes it.
+#   7. Publishes the release, tagged at that commit — so the tag describes the
+#      source the DMG was built from.
+#   8. Updates appcast.xml on the gh-pages branch with the new entry.
+#   9. Bumps the Homebrew cask in the tap (scripts/update_homebrew_cask.sh).
 #
 # Must be run from a clean `main` that's in sync with origin; it refuses
-# otherwise, since step 5 would otherwise commit unrelated work.
+# otherwise, since step 6 would otherwise commit unrelated work.
 #
 # Things you must do before this works:
 #   - Apple Developer Program membership ($99/yr).
@@ -147,14 +149,14 @@ fi
 
 # Stop a re-run of an already-released version *before* it pushes anything.
 # The bump is unconditional, so without this a retry burns a build number and
-# lands a public "Release vX.Y.Z" commit, only to die at `gh release create`.
+# lands a public "Release vX.Y.Z" commit for a release that can't be published.
 if git -C "$REPO_ROOT" ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null 2>&1; then
     echo "error: tag v$VERSION already exists on origin." >&2
     echo "       Releasing the same version twice isn't supported — bump it." >&2
     exit 1
 fi
-# Separate check: a partly-failed `gh release create` can leave a draft behind
-# without ever creating the tag, which the check above wouldn't catch.
+# Separate check: a run that stopped partway can leave a draft behind without
+# ever creating the tag, which the check above wouldn't catch.
 if gh release view "v$VERSION" --repo "$GITHUB_REPO" >/dev/null 2>&1; then
     echo "error: release v$VERSION already exists on $GITHUB_REPO." >&2
     echo "       Delete it (gh release delete v$VERSION) or bump the version." >&2
@@ -317,16 +319,7 @@ if [[ ! -s "$CHANGELOG_FRAGMENT" ]]; then
     exit 1
 fi
 
-# Land the version bump before tagging, so `v$VERSION` points at source that
-# actually carries $VERSION. Deliberately after the build/notarize/sign steps:
-# those are the ones that fail, and a failed run should leave no commit behind.
-echo "→ Committing version bump"
-git -C "$REPO_ROOT" add project.yml "$APP_NAME.xcodeproj/project.pbxproj"
-git -C "$REPO_ROOT" commit -q -m "Release v$VERSION"
-git -C "$REPO_ROOT" push --quiet origin "$RELEASE_BRANCH"
-RELEASE_SHA=$(git -C "$REPO_ROOT" rev-parse HEAD)
-
-echo "→ Creating GitHub Release"
+echo "→ Creating draft GitHub Release"
 RELEASE_NOTES_FILE=$(mktemp)
 {
     echo "## $APP_NAME $VERSION"
@@ -334,11 +327,59 @@ RELEASE_NOTES_FILE=$(mktemp)
     cat "$CHANGELOG_FRAGMENT"
 } > "$RELEASE_NOTES_FILE"
 
-gh release create "v$VERSION" "$DMG_PATH" \
+start_over() {
+    echo "       Nothing is public. To start over:" >&2
+    echo "         git reset --hard origin/$RELEASE_BRANCH" >&2
+    echo "         scripts/release.sh $VERSION" >&2
+}
+
+# The target is a placeholder: the commit to tag doesn't exist until the bump
+# is pushed, so it's set when the draft is published.
+gh release create "v$VERSION" \
     --repo "$GITHUB_REPO" \
-    --target "$RELEASE_SHA" \
+    --draft \
+    --target "$RELEASE_BRANCH" \
     --title "v$VERSION" \
     --notes-file "$RELEASE_NOTES_FILE"
+
+discard_draft() {
+    gh release delete "v$VERSION" --repo "$GITHUB_REPO" --yes ||
+        echo "warning: draft v$VERSION is still on $GITHUB_REPO; delete it before retrying." >&2
+}
+
+echo "→ Uploading DMG"
+if ! GITHUB_REPO="$GITHUB_REPO" "$REPO_ROOT/scripts/upload_release_asset.sh" "$VERSION" "$DMG_PATH"; then
+    discard_draft
+    start_over
+    exit 1
+fi
+
+# Land the version bump before tagging, so `v$VERSION` points at source that
+# actually carries $VERSION. Deliberately after the build, notarize and upload
+# steps: those are the ones that fail, and a failed run should leave no commit
+# on $RELEASE_BRANCH.
+echo "→ Committing version bump"
+git -C "$REPO_ROOT" add project.yml "$APP_NAME.xcodeproj/project.pbxproj"
+git -C "$REPO_ROOT" commit -q -m "Release v$VERSION"
+if ! git -C "$REPO_ROOT" push --quiet origin "$RELEASE_BRANCH"; then
+    echo "error: couldn't push the version bump." >&2
+    discard_draft
+    start_over
+    exit 1
+fi
+RELEASE_SHA=$(git -C "$REPO_ROOT" rev-parse HEAD)
+
+echo "→ Publishing GitHub Release"
+if ! gh release edit "v$VERSION" \
+    --repo "$GITHUB_REPO" \
+    --target "$RELEASE_SHA" \
+    --draft=false \
+    --latest; then
+    echo "error: v$VERSION is uploaded but still a draft. Publish it with:" >&2
+    echo "         gh release edit v$VERSION --repo $GITHUB_REPO --target $RELEASE_SHA --draft=false --latest" >&2
+    echo "       then run the appcast and Homebrew steps at the end of this script." >&2
+    exit 1
+fi
 
 DOWNLOAD_URL="https://github.com/$GITHUB_REPO/releases/download/v$VERSION/$APP_NAME.dmg"
 
