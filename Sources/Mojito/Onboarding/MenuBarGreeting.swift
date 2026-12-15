@@ -1,8 +1,8 @@
 import AppKit
 import SwiftUI
 
-/// Shows where the app lives: a bubble floats from the window up to the real
-/// menu-bar icon, and a note appears under it.
+/// Shows where the app lives: the app icon flies from the window up to the
+/// real menu-bar icon, and a note appears under it.
 @MainActor
 final class MenuBarGreeting {
     /// The icon's frame on screen, or nil when it isn't on show.
@@ -15,7 +15,7 @@ final class MenuBarGreeting {
         self.icon = icon
     }
 
-    /// - Parameter origin: the bubble it leaves from, in screen coordinates.
+    /// - Parameter origin: the icon it leaves from, in screen coordinates.
     func play(from origin: CGRect?) {
         dismiss()
         guard let target = icon() else { return }
@@ -53,7 +53,7 @@ final class MenuBarGreeting {
     private func fly(from origin: CGRect, to target: CGRect) -> TimeInterval {
         guard let screen = NSScreen.screens.first(where: { $0.frame.contains(CGPoint(x: target.midX, y: target.midY - 1)) }),
               screen.frame.contains(CGPoint(x: origin.midX, y: origin.midY)),
-              let picture = Self.bubble(scale: screen.backingScaleFactor)
+              let picture = Self.icon(scale: screen.backingScaleFactor)
         else { return 0 }
 
         let panel = Self.overlay(screen.frame)
@@ -100,12 +100,13 @@ final class MenuBarGreeting {
 
     private static let side: CGFloat = 76
 
-    private static func bubble(scale: CGFloat) -> CGImage? {
-        let renderer = ImageRenderer(content: GlassBubble(diameter: side - 20) {
-            if let icon = AppInfo.appIcon {
-                Image(nsImage: icon).resizable().frame(width: 36, height: 36)
-            }
-        }.padding(10))
+    private static func icon(scale: CGFloat) -> CGImage? {
+        guard let icon = AppInfo.appIcon else { return nil }
+        let renderer = ImageRenderer(content: Image(nsImage: icon)
+            .resizable()
+            .frame(width: side - 20, height: side - 20)
+            .shadow(color: .black.opacity(0.3), radius: 5, y: 3)
+            .padding(10))
         renderer.scale = scale
         return renderer.cgImage
     }

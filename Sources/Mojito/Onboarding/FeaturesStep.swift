@@ -3,18 +3,24 @@ import SwiftUI
 /// Turn emoji, symbols and GIFs on or off and pick what each one is typed
 /// with. Edits persist immediately.
 struct FeaturesStep: View {
-    let scene: SodaScene
-
     @State private var triggers: TriggerConfig = TriggerConfigStore.load()
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 16) {
-                bubble("😀", on: triggers.emoji.enabled)
-                bubble("★", on: triggers.symbols.enabled)
-                bubble("GIF", on: triggers.gif.enabled)
+            HStack(spacing: 14) {
+                window(on: triggers.emoji.enabled) {
+                    Text(verbatim: "😀").font(.system(size: 52))
+                }
+                window(on: triggers.symbols.enabled) {
+                    Text(verbatim: "⌘K").font(.system(size: 40, weight: .semibold))
+                }
+                window(on: triggers.gif.enabled) {
+                    AnimatedGifView(url: WelcomeScene.gifURL("spongebob-grin"), cornerRadius: 10)
+                        .frame(width: 84, height: 84)
+                }
             }
-            .frame(height: OnboardingStep.features.stageHeight)
+            .onStage(.features)
+            .accessibilityHidden(true)
             .entrance(0)
 
             OnboardingCopy(
@@ -36,24 +42,17 @@ struct FeaturesStep: View {
             .padding(.top, 24)
             .entrance(2)
         }
-        .onChange(of: triggers) { old, new in
-            TriggerConfigStore.save(new)
-            if new.emoji.enabled, !old.emoji.enabled { scene.celebrate("😀", count: 5) }
-            if new.symbols.enabled, !old.symbols.enabled { scene.celebrate("★", count: 5) }
-            if new.gif.enabled, !old.gif.enabled { scene.celebrate("🎬", count: 5) }
-        }
+        .onChange(of: triggers) { _, new in TriggerConfigStore.save(new) }
     }
 
-    private func bubble(_ label: String, on: Bool) -> some View {
-        GlassBubble(diameter: 72) {
-            Text(verbatim: label)
-                .font(.system(size: label.count > 1 ? 19 : 32, weight: .heavy, design: .rounded))
-                .onGlass()
+    /// Off the desktop while its feature is off.
+    private func window(on: Bool, @ViewBuilder content: () -> some View) -> some View {
+        AppWindow(width: 158) {
+            content().frame(maxWidth: .infinity).frame(height: OnboardingStep.features.stageHeight
+                - AppWindowLayout.top - AppWindowLayout.barHeight)
         }
-        .scaleEffect(on ? 1 : 0.78)
-        .opacity(on ? 1 : 0.45)
-        .animation(.spring(duration: 0.45, bounce: 0.4), value: on)
-        .accessibilityHidden(true)
+        .offset(y: on ? 0 : 150)
+        .animation(.spring(duration: 0.5, bounce: 0.22), value: on)
     }
 
     private func row(

@@ -1,23 +1,22 @@
 import SwiftUI
 
 struct ReadyStep: View {
-    let scene: SodaScene
-    /// Shows where the app lives, starting from the bubble's frame on screen.
+    /// Shows where the app lives, starting from the icon's frame on screen.
     let greet: (CGRect?) -> Void
 
-    @State private var bubble: CGRect?
-    @State private var floating = false
+    @State private var icon: CGRect?
 
     var body: some View {
         VStack(spacing: 0) {
-            GlassBubble(diameter: 168) {
-                if let icon = AppInfo.appIcon {
-                    Image(nsImage: icon).resizable().frame(width: 112, height: 112)
+            Group {
+                if let image = AppInfo.appIcon {
+                    Image(nsImage: image)
+                        .resizable()
+                        .frame(width: 148, height: 148)
+                        .shadow(color: .black.opacity(0.35), radius: 22, y: 12)
                 }
             }
-            .background(ScreenFrameReader { bubble = $0 })
-            .offset(y: floating ? -5 : 5)
-            .animation(scene.reduceMotion ? nil : .easeInOut(duration: 2.6).repeatForever(autoreverses: true), value: floating)
+            .background(ScreenFrameReader { icon = $0 })
             .frame(height: OnboardingStep.ready.stageHeight)
             .accessibilityHidden(true)
             .entrance(0)
@@ -34,15 +33,10 @@ struct ReadyStep: View {
                 .padding(.top, 20)
                 .entrance(2)
         }
-        .onAppear { floating = true }
         .task {
-            for (index, glyph) in ["🎉", "🍋‍🟩", "✨", "💚"].enumerated() {
-                scene.celebrate(glyph, count: 4)
-                try? await Task.sleep(for: .milliseconds(260))
-                guard !Task.isCancelled else { return }
-                // Once the bubble has settled and the first few are rising.
-                if index == 3 { greet(bubble) }
-            }
+            // Once the icon has settled.
+            try? await Task.sleep(for: .milliseconds(900))
+            if !Task.isCancelled { greet(icon) }
         }
     }
 }

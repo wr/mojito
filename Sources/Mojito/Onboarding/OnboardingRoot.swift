@@ -9,7 +9,7 @@ struct OnboardingRoot: View {
     let greeting: MenuBarGreeting
 
     @EnvironmentObject private var permissions: PermissionsCoordinator
-    @StateObject private var scene = SodaScene()
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var step: OnboardingStep
     @State private var practiced = false
 
@@ -29,14 +29,21 @@ struct OnboardingRoot: View {
         ZStack(alignment: .top) {
             Color(nsColor: .windowBackgroundColor)
 
-            SodaStage(scene: scene, palette: step.palette, height: step.stageHeight)
+            DesktopStage(height: step.stageHeight, progress: step.progress)
 
             // `.id(step)` makes each step a distinct view for the transition.
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 .padding(.bottom, Self.footerHeight)
                 .id(step)
-                .transition(.focus(reduceMotion: scene.reduceMotion))
+                .transition(.focus(reduceMotion: reduceMotion))
+
+            // Separates a window cut off by the stage from the text under it.
+            LinearGradient(colors: [.clear, .black.opacity(0.10)], startPoint: .top, endPoint: .bottom)
+                .frame(height: 12)
+                .overlay(alignment: .bottom) { Color.black.opacity(0.14).frame(height: 0.5) }
+                .offset(y: step.stageHeight - 12)
+                .allowsHitTesting(false)
 
             footer
                 .frame(height: Self.footerHeight)
@@ -57,23 +64,22 @@ struct OnboardingRoot: View {
     private var content: some View {
         switch step {
         case .welcome:
-            WelcomeStep(scene: scene)
+            WelcomeStep()
         case .permissions:
             PermissionsStep(
-                scene: scene,
                 control: access.control,
                 inputMonitoringGranted: access.inputMonitoring,
                 guide: guide,
                 open: openSettings
             )
         case .practice:
-            PracticeStep(scene: scene, finished: $practiced)
+            PracticeStep(finished: $practiced)
         case .features:
-            FeaturesStep(scene: scene)
+            FeaturesStep()
         case .preferences:
-            PreferencesStep(scene: scene)
+            PreferencesStep()
         case .ready:
-            ReadyStep(scene: scene, greet: greeting.play)
+            ReadyStep(greet: greeting.play)
         }
     }
 
@@ -161,7 +167,7 @@ struct OnboardingRoot: View {
 
     private func go(_ offset: Int) {
         guard let next = OnboardingStep(rawValue: step.rawValue + offset) else { return }
-        withAnimation(scene.reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.55, bounce: 0.12)) {
+        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.55, bounce: 0.12)) {
             step = next
         }
     }

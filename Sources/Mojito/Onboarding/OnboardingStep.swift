@@ -9,22 +9,17 @@ enum OnboardingStep: Int, CaseIterable {
     case preferences
     case ready
 
-    /// How much of the drink shows above the screen's text.
+    /// How much of the desktop shows above the screen's text.
     var stageHeight: CGFloat {
         switch self {
-        case .welcome, .practice: return SodaScene.size.height
+        case .welcome, .practice: return DesktopStage.size.height
         case .permissions, .features, .preferences: return 180
         case .ready: return 318
         }
     }
 
-    var palette: SodaPalette {
-        switch self {
-        case .welcome, .features: return .lime
-        case .permissions, .preferences, .practice: return .mint
-        case .ready: return .sunlit
-        }
-    }
+    /// From 0 on the first screen to 1 on the last.
+    var progress: CGFloat { CGFloat(rawValue) / CGFloat(Self.allCases.count - 1) }
 
     /// Where to open onboarding. A fresh grant sometimes only registers after
     /// a quit and reopen, so the last screen is remembered. Screens past the

@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct PermissionsStep: View {
-    let scene: SodaScene
     let control: ControlAccess
     let inputMonitoringGranted: Bool
     @ObservedObject var guide: SettingsGuide
@@ -24,13 +23,18 @@ struct PermissionsStep: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            GlassBubble(diameter: 84) {
-                Image(systemName: allGranted ? "checkmark" : "lock.open.fill")
-                    .font(.system(size: 32, weight: .semibold))
-                    .onGlass()
-                    .contentTransition(.symbolEffect(.replace))
+            // Until Mojito is allowed to, the shortcode just sits there.
+            AppWindow(title: "Maya") {
+                ChatThread(messages: [.theirs(0, "how far away are you?")]) {
+                    TypedLine(content: .init(
+                        before: "two minutes ",
+                        shortcode: allGranted ? "" : ":taxi",
+                        glyph: allGranted ? "🚕" : ""
+                    ))
+                }
             }
-            .frame(height: OnboardingStep.permissions.stageHeight)
+            .onStage(.permissions)
+            .accessibilityHidden(true)
             .entrance(0)
 
             OnboardingCopy(
@@ -57,13 +61,10 @@ struct PermissionsStep: View {
         .onDisappear { guide.dismiss() }
         .onChange(of: control) { _, new in
             if new.isUsable { guide.finish(.control) }
-            if new == .full { scene.celebrate("👍", count: 5) }
             relaunchIfUnverified()
         }
         .onChange(of: inputMonitoringGranted) { _, granted in
-            guard granted else { return }
-            guide.finish(.inputMonitoring)
-            scene.celebrate("👍", count: 5)
+            if granted { guide.finish(.inputMonitoring) }
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             if guide.finished { guide.dismiss() }

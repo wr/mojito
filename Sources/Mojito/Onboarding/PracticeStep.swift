@@ -1,8 +1,7 @@
 import SwiftUI
 
-/// A real field, with the real picker, to try a shortcode in.
+/// A chat to answer with a shortcode, in a real field with the real picker.
 struct PracticeStep: View {
-    let scene: SodaScene
     @Binding var finished: Bool
 
     /// One thing to type, using the triggers the user has now.
@@ -24,33 +23,29 @@ struct PracticeStep: View {
     @State private var index = 0
     @State private var text = ""
     @State private var inserted = 0
+    @State private var reply: String?
     @FocusState private var focused: Bool
-    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var round: Round? { rounds.indices.contains(index) ? rounds[index] : nil }
 
     var body: some View {
         VStack(spacing: 0) {
-            VStack {
-                StageField {
-                    TextField(text: $text, prompt: round.map { Text(verbatim: $0.shortcode) }) { EmptyView() }
+            AppWindow(title: "Maya") {
+                ChatThread(messages: messages) {
+                    TextField(text: $text, prompt: reply == nil ? round.map { Text(verbatim: $0.shortcode) } : nil) { EmptyView() }
                         .textFieldStyle(.plain)
-                        .font(.system(size: 21))
                         .tint(OnboardingStyle.greenText)
                         .focused($focused)
                         .accessibilityLabel(title)
-                        .padding(.horizontal, 21)
-                        .frame(width: StageField<EmptyView>.width, height: StageField<EmptyView>.height)
                 }
-                .padding(.top, StageField<EmptyView>.top)
-                Spacer(minLength: 0)
             }
-            .frame(height: OnboardingStep.practice.stageHeight)
+            .onStage(.practice)
             .entrance(0)
 
             OnboardingCopy(title: title, subtitle: subtitle, size: 28)
                 .id(index)
-                .transition(.focus(reduceMotion: scene.reduceMotion))
+                .transition(.focus(reduceMotion: reduceMotion))
                 .padding(.top, 34)
         }
         .onAppear {
@@ -77,34 +72,29 @@ struct PracticeStep: View {
             : Text("Suggestions appear as you type. Press Return to insert one.")
     }
 
-    /// Anything Mojito put in the field counts, whichever one was picked.
-    private func check(_ text: String) {
-        let glyphs = Self.insertedGlyphs(in: text)
-        defer { inserted = glyphs.count }
-        guard glyphs.count > inserted, let glyph = glyphs.last else { return }
-        scene.celebrate(String(glyph), from: caret(after: text), count: 9)
-        guard index < rounds.count else { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.1) {
-            withAnimation { index += 1 }
-            if index >= rounds.count {
-                finished = true
-            } else {
-                // Keep what they made, with room to type the next one.
-                self.text += " "
-            }
-        }
+    /// Only the latest question stays, so the field is always high enough for
+    /// the picker to open without covering the instructions.
+    private var messages: [ChatMessage] {
+        let asked = min(index, max(rounds.count - 1, 0))
+        let question = rounds.indices.contains(asked) && rounds[asked].isSymbol
+            ? "how was the ramen place?" : "we got the apartment!!"
+        return [.theirs(asked * 2, question)] + (reply.map { [.mine(asked * 2 + 1, $0)] } ?? [])
     }
 
-    /// Roughly where the last character sits on the stage.
-    private func caret(after text: String) -> CGPoint {
-        let field = StageField<EmptyView>.self
-        let typed = (text as NSString).size(withAttributes: [.font: NSFont.systemFont(ofSize: 21)]).width
-        let inset = min(21 + typed - 12, field.width - 21)
-        let leading = (SodaScene.size.width - field.width) / 2
-        return CGPoint(
-            x: layoutDirection == .leftToRight ? leading + inset : SodaScene.size.width - leading - inset,
-            y: field.top + field.height / 2
-        )
+    /// Anything Mojito put in the field counts, whichever one was picked.
+    private func check(_ text: String) {
+        let count = Self.insertedGlyphs(in: text).count
+        defer { inserted = count }
+        guard count > inserted, reply == nil, index < rounds.count else { return }
+        // Long enough to see it land before it's sent.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
+            reply = self.text.trimmingCharacters(in: .whitespaces)
+            self.text = ""
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.9) {
+            withAnimation { index += 1 }
+            if index >= rounds.count { finished = true } else { reply = nil }
+        }
     }
 
     /// Emoji and symbols, as opposed to what people type themselves.

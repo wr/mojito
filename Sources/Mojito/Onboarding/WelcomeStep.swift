@@ -22,13 +22,21 @@ enum WelcomeAct: Int, CaseIterable {
     }
 }
 
-/// One line of the welcome demo.
+/// One app in the welcome demo, and what gets typed in it. The sentences are
+/// in English whatever the language around them.
 struct WelcomeScene: Equatable {
+    enum App: Equatable {
+        case chat(with: String, says: String)
+        case note(heading: String, above: [String] = [])
+        case mail(to: String, subject: String)
+    }
+
     let act: WelcomeAct
-    let prefix: String
+    let app: App
+    var prefix: String = ""
     /// Typed after the trigger.
     let query: String
-    /// Inserted on commit. Empty for GIFs, which show a tile instead.
+    /// Inserted on commit. Empty for GIFs, which send one instead.
     let result: String
     /// Typed after the result, so the line reads as a finished sentence.
     var suffix: String = ""
@@ -38,14 +46,20 @@ struct WelcomeScene: Equatable {
 
     /// Loops for as long as the welcome screen is open.
     static let script: [WelcomeScene] = [
-        WelcomeScene(act: .emoji,   prefix: "Just shipped a new app ", query: "rocket",  result: "🚀", suffix: " and it works"),
-        WelcomeScene(act: .symbols, prefix: "Press ",                  query: "command", result: "⌘", suffix: "K to search"),
-        WelcomeScene(act: .gifs,    prefix: "so ready for tonight ",   query: "sponge",  result: "",
+        WelcomeScene(act: .emoji, app: .chat(with: "Maya", says: "how far away are you?"),
+                     prefix: "two minutes ", query: "taxi", result: "🚕"),
+        WelcomeScene(act: .symbols, app: .note(heading: "Shortcuts worth learning"),
+                     prefix: "Press ", query: "command", result: "⌘", suffix: "K to search"),
+        WelcomeScene(act: .gifs, app: .chat(with: "Friday", says: "who's in for tonight?"),
+                     query: "sponge", result: "",
                      tiles: ["spongebob-woot", "spongebob-grin", "spongebob-smug",
                              "spongebob-omfg", "spongebob-band", "spongebob-crowd"]),
-        WelcomeScene(act: .emoji,   prefix: "see you soon ",           query: "wave",    result: "👋", suffix: " same time tomorrow"),
-        WelcomeScene(act: .symbols, prefix: "Rated ",                  query: "star",    result: "★", suffix: "★★★★ would type again"),
-        WelcomeScene(act: .emoji,   prefix: "fix the ",                query: "bug",     result: "🐛", suffix: " before lunch"),
+        WelcomeScene(act: .emoji, app: .mail(to: "Sam", subject: "Thursday"),
+                     prefix: "See you soon ", query: "wave", result: "👋", suffix: " same time, same place"),
+        WelcomeScene(act: .symbols, app: .note(heading: "Ramen place"),
+                     query: "star", result: "★", suffix: "★★★★ get the spicy one"),
+        WelcomeScene(act: .emoji, app: .note(heading: "Today", above: ["water the plants"]),
+                     prefix: "fix the ", query: "bug", result: "🐛", suffix: " before lunch"),
     ]
 
     static func gifURL(_ name: String) -> URL? {
@@ -54,16 +68,13 @@ struct WelcomeScene: Equatable {
 }
 
 struct WelcomeStep: View {
-    let scene: SodaScene
-
     @State private var act: WelcomeAct = .emoji
-    /// Set by a click on a label; the demo jumps to that part.
+    /// Set by a click on a label; the demo moves on to that part.
     @State private var jump: WelcomeJump?
 
     var body: some View {
         VStack(spacing: 0) {
-            WelcomeDemo(scene: scene, act: $act, jump: jump)
-                .frame(height: OnboardingStep.welcome.stageHeight, alignment: .top)
+            WelcomeDemo(act: $act, jump: jump)
                 .entrance(0)
 
             OnboardingCopy(
@@ -107,119 +118,170 @@ struct WelcomeStep: View {
 }
 
 /// A request to play one part of the demo. A fresh value each click, so
-/// clicking the part that is already playing restarts it.
+/// clicking the part that is already playing moves to another app and plays it
+/// again.
 struct WelcomeJump: Equatable {
     let act: WelcomeAct
     let id = UUID()
 }
 
-/// Real `NSTextView` + the production `PickerView` so the demo renders
-/// through the same pipeline as the real app. State changes poke the
-/// NSTextView programmatically.
+/// A row of apps sliding past, with something typed in each. Results come from
+/// the real ranker and are shown in the production `PickerView`.
 private struct WelcomeDemo: View {
-    let scene: SodaScene
     @Binding var act: WelcomeAct
     let jump: WelcomeJump?
 
-    private let script = WelcomeScene.script
+    /// A window and what has happened in it so far.
+    private struct Slot: Identifiable {
+        /// Its place in the row.
+        let id: Int
+        let scene: WelcomeScene
+        var line = TypedLine.Content()
+        var sent: ChatMessage.Body?
+    }
 
-    @State private var sceneIndex: Int = 0
-    /// Bumped to (re)start the line at `sceneIndex`, including the same one.
-    @State private var run: Int = 0
-    /// Visible text excluding the typed trigger and query.
-    @State private var committedText: String = ""
-    @State private var queryText: String = ""
-    /// Non-nil triggers the replace-and-hold step.
-    @State private var pendingCommit: String? = nil
+    /// The windows on either side of the current one, plus one more ahead that
+    /// is still out of sight, so nothing appears in view.
+    @State private var slots: [Slot] = (0...2).map { Slot(id: $0, scene: WelcomeScene.script[$0]) }
+    @State private var position = 0
+    /// Where the last window's scene is in the script.
+    @State private var lastLine = 2
     /// Shared across lines — building a new `@Published`-backed VM and
     /// SwiftUI subscriptions per line would be expensive.
     @StateObject private var pickerViewModel = PickerViewModel()
-    @State private var pickerVisible: Bool = false
-    @State private var gifTileVisible: Bool = false
-    /// In the field's coordinates.
-    @State private var caretRect: CGRect = .zero
+    @State private var pickerVisible = false
     /// The symbol sweep is slow and blocks whoever touches it first, so it is
     /// built off the main thread and symbol lines wait for it.
-    @State private var symbolsReady: Bool = false
+    @State private var symbolsReady = false
     @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var colorScheme
 
-    private var line: WelcomeScene { script[sceneIndex] }
-    private static let gifSide: CGFloat = 112
-    private static let pickerWidth = PickerLayout.width
-
-    private var fieldHeight: CGFloat {
-        gifTileVisible ? StageField<EmptyView>.height + Self.gifSide + 14 : StageField<EmptyView>.height
-    }
+    private static let spacing = AppWindowLayout.width + 40
 
     var body: some View {
-        ZStack(alignment: .topLeading) {
-            StageField {
-                ZStack(alignment: .topLeading) {
-                    DemoTextView(
-                        committedText: committedText,
-                        queryText: queryText,
-                        commitEmoji: pendingCommit,
-                        caretRect: $caretRect
-                    )
-                    .frame(height: StageField<EmptyView>.height)
-
-                    if gifTileVisible, let tile = line.tiles.first {
-                        WelcomeGifTile(name: tile, selected: false)
-                            .frame(width: Self.gifSide, height: Self.gifSide)
-                            .offset(x: 20, y: StageField<EmptyView>.height - 4)
-                            .transition(.scale(scale: 0.6, anchor: .topLeading).combined(with: .opacity))
-                    }
-                }
-                .frame(width: StageField<EmptyView>.width, height: fieldHeight, alignment: .topLeading)
-            }
-
-            if pickerVisible {
-                Group {
-                    if line.act == .gifs {
-                        WelcomeGifResults(query: String(queryText.dropFirst(line.act.trigger.count)), tiles: line.tiles)
-                    } else if !pickerViewModel.results.isEmpty {
-                        PickerView(viewModel: pickerViewModel)
-                    }
-                }
-                .environment(\.layoutDirection, layoutDirection)
-                .modifier(OnboardingPickerChrome())
-                .frame(width: Self.pickerWidth)
-                .offset(
-                    x: max(8, min(caretRect.minX - 26, StageField<EmptyView>.width - Self.pickerWidth - 8)),
-                    y: StageField<EmptyView>.height + 6
-                )
-                .transition(.asymmetric(
-                    insertion: .scale(scale: 0.94, anchor: .topLeading).combined(with: .opacity),
-                    removal: .opacity
-                ))
-                .allowsHitTesting(false)
+        ZStack(alignment: .top) {
+            ForEach(slots) { slot in
+                let current = slot.id == position
+                window(slot, current: current)
+                    .scaleEffect(current ? 1 : 0.93)
+                    .brightness(current ? 0 : colorScheme == .dark ? -0.06 : -0.22)
+                    .offset(x: CGFloat(slot.id - position) * Self.spacing)
             }
         }
-        .padding(.top, StageField<EmptyView>.top)
+        .overlayPreferenceValue(ShortcodeAnchor.self) { anchor in
+            GeometryReader { proxy in
+                if pickerVisible, let anchor { picker(under: proxy[anchor]) }
+            }
+        }
         .animation(.spring(duration: 0.24, bounce: 0.2), value: pickerVisible)
-        .animation(.spring(duration: 0.38, bounce: 0.24), value: gifTileVisible)
-        // The sentences are in English whatever the language around them.
+        .onStage(.welcome)
         .environment(\.layoutDirection, .leftToRight)
         .accessibilityHidden(true)
         .task {
             await Task.detached(priority: .utility) { _ = SymbolsDatabase.byHexcode }.value
             symbolsReady = true
         }
-        .task(id: run) { await runLine() }
+        .task(id: position) { await play() }
         .onChange(of: jump) { _, new in
-            guard let new, let index = script.firstIndex(where: { $0.act == new.act }) else { return }
-            sceneIndex = index
-            run += 1
+            guard let new else { return }
+            skip(to: new.act)
         }
     }
 
-    /// The caret, in the stage's coordinates.
-    private var caretOnStage: CGPoint {
-        CGPoint(x: (SodaScene.size.width - StageField<EmptyView>.width) / 2 + caretRect.midX,
-                y: StageField<EmptyView>.top + caretRect.midY)
+    // MARK: - Windows
+
+    @ViewBuilder
+    private func window(_ slot: Slot, current: Bool) -> some View {
+        switch slot.scene.app {
+        case .chat(let name, let question):
+            AppWindow(title: name) {
+                ChatThread(messages: [.theirs(0, question)] + (slot.sent.map { [ChatMessage(id: 1, mine: true, body: $0)] } ?? [])) {
+                    TypedLine(content: slot.line, active: current)
+                }
+            }
+        case .note(let heading, let above):
+            AppWindow(title: "Notes") {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(verbatim: heading)
+                        .font(.system(size: 20, weight: .bold))
+                        .padding(.bottom, 3)
+                    ForEach(above, id: \.self) { Text(verbatim: $0).frame(height: 22) }
+                    TypedLine(content: slot.line, active: current)
+                }
+                .font(.system(size: AppWindowLayout.fontSize))
+                .padding(.horizontal, 22)
+                .padding(.top, 18)
+            }
+        case .mail(let name, let subject):
+            AppWindow(title: subject) {
+                VStack(alignment: .leading, spacing: 0) {
+                    HStack(spacing: 6) {
+                        Text(verbatim: "To:").foregroundStyle(.secondary)
+                        Text(verbatim: name)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 2)
+                            .background(Capsule().fill(Color.primary.opacity(0.08)))
+                    }
+                    .frame(height: 38)
+                    Color.primary.opacity(0.09).frame(height: 1)
+                    TypedLine(content: slot.line, active: current).padding(.top, 14)
+                }
+                .font(.system(size: AppWindowLayout.fontSize))
+                .padding(.horizontal, 22)
+            }
+        }
     }
 
-    // MARK: - Animation loop
+    /// Stays where the shortcode starts, as the real one does.
+    private func picker(under shortcode: CGRect) -> some View {
+        Group {
+            if act == .gifs {
+                WelcomeGifResults(query: String(current.line.shortcode.dropFirst(act.trigger.count)), tiles: current.scene.tiles)
+            } else if !pickerViewModel.results.isEmpty {
+                PickerView(viewModel: pickerViewModel)
+            }
+        }
+        .environment(\.layoutDirection, layoutDirection)
+        .modifier(OnboardingPickerChrome())
+        // Narrower for GIFs, so two rows of them fit on the stage.
+        .frame(width: act == .gifs ? 236 : PickerLayout.width)
+        .offset(x: shortcode.minX - 14, y: shortcode.maxY + 12)
+        .transition(.asymmetric(
+            insertion: .scale(scale: 0.94, anchor: .topLeading).combined(with: .opacity),
+            removal: .opacity
+        ))
+        .allowsHitTesting(false)
+    }
+
+    // MARK: - Moving along the row
+
+    private var current: Slot { slots.first { $0.id == position } ?? slots[0] }
+
+    private func update(_ change: (inout Slot) -> Void) {
+        guard let index = slots.firstIndex(where: { $0.id == position }) else { return }
+        change(&slots[index])
+    }
+
+    private func advance() {
+        withAnimation(reduceMotion ? nil : .spring(duration: 0.9, bounce: 0.08)) { position += 1 }
+        slots.removeAll { $0.id < position - 1 }
+        lastLine = (lastLine + 1) % WelcomeScene.script.count
+        slots.append(Slot(id: position + 2, scene: WelcomeScene.script[lastLine]))
+    }
+
+    /// Puts that part in the next window, and the script's next line after it.
+    private func skip(to act: WelcomeAct) {
+        let script = WelcomeScene.script
+        guard let line = script.firstIndex(where: { $0.act == act }) else { return }
+        slots.removeAll { $0.id > position }
+        slots.append(Slot(id: position + 1, scene: script[line]))
+        lastLine = (line + 1) % script.count
+        slots.append(Slot(id: position + 2, scene: script[lastLine]))
+        advance()
+    }
+
+    // MARK: - Typing
 
     /// Sleeps, and reports whether the line should keep going. A click on a
     /// label cancels the running line, and a cancelled sleep returns at once,
@@ -230,84 +292,66 @@ private struct WelcomeDemo: View {
     }
 
     private func typingDelay(after character: Character) -> Int {
-        Int.random(in: 22...55) + (character == " " ? Int.random(in: 12...32) : 0)
+        Int.random(in: 26...58) + (character == " " ? Int.random(in: 12...32) : 0)
     }
 
     @MainActor
-    private func runLine() async {
-        // Never stall the main thread on the symbol sweep: wait if this part
-        // was asked for, otherwise skip it.
-        if line.act == .symbols && !symbolsReady {
-            guard jump?.act == .symbols else {
-                advance()
-                return
-            }
-            while !symbolsReady {
-                guard await pause(100) else { return }
-            }
-        }
-
-        let line = line
-        act = line.act
-        committedText = ""
-        queryText = ""
-        pendingCommit = nil
+    private func play() async {
+        let scene = current.scene
+        act = scene.act
         pickerVisible = false
-        gifTileVisible = false
         pickerViewModel.update(query: "", results: [])
 
-        guard await pause(260) else { return }
-
-        let prefixChars = Array(line.prefix)
-        for i in 1...prefixChars.count {
-            committedText = String(prefixChars.prefix(i))
-            guard await pause(typingDelay(after: prefixChars[i - 1])) else { return }
+        // The window is still sliding in.
+        guard await pause(position == 0 ? 900 : 750) else { return }
+        // Never stall the main thread on the symbol sweep.
+        while scene.act == .symbols, !symbolsReady {
+            guard await pause(100) else { return }
         }
 
-        guard await pause(80) else { return }
-
-        let trigger = line.act.trigger
-        for i in 1...trigger.count {
-            queryText = String(trigger.prefix(i))
-            guard await pause(90) else { return }
+        for character in scene.prefix {
+            update { $0.line.before.append(character) }
+            guard await pause(typingDelay(after: character)) else { return }
         }
+        guard await pause(90) else { return }
 
+        for character in scene.act.trigger {
+            update { $0.line.shortcode.append(character) }
+            guard await pause(100) else { return }
+        }
         pickerVisible = true
-        let queryChars = Array(line.query)
-        for i in 1...queryChars.count {
-            let q = String(queryChars.prefix(i))
-            queryText = trigger + q
-            if line.act != .gifs {
-                pickerViewModel.update(query: q, results: WelcomeFuzzyCache.shared.results(for: q, act: line.act))
+        var query = ""
+        for character in scene.query {
+            query.append(character)
+            update { $0.line.shortcode.append(character) }
+            if scene.act != .gifs {
+                pickerViewModel.update(query: query, results: WelcomeFuzzyCache.shared.results(for: query, act: scene.act))
             }
-            guard await pause(Int.random(in: 50...95)) else { return }
+            guard await pause(Int.random(in: 60...105)) else { return }
         }
+        guard await pause(scene.act == .gifs ? 950 : 620) else { return }
 
-        guard await pause(line.act == .gifs ? 800 : 520) else { return }
-
-        pendingCommit = line.result
-        queryText = ""
-        committedText = line.prefix + line.result
         pickerVisible = false
-        gifTileVisible = line.act == .gifs
-        if !line.result.isEmpty { scene.celebrate(line.result, from: caretOnStage) }
-
-        if !line.suffix.isEmpty {
-            guard await pause(320) else { return }
-            let suffixChars = Array(line.suffix)
-            for i in 1...suffixChars.count {
-                committedText = line.prefix + line.result + String(suffixChars.prefix(i))
-                guard await pause(typingDelay(after: suffixChars[i - 1])) else { return }
-            }
+        update {
+            $0.line.shortcode = ""
+            $0.line.glyph = scene.result
+            if let gif = scene.tiles.first { $0.sent = .gif(gif) }
+        }
+        guard await pause(380) else { return }
+        for character in scene.suffix {
+            update { $0.line.after.append(character) }
+            guard await pause(typingDelay(after: character)) else { return }
         }
 
-        guard await pause(line.act == .gifs ? 2200 : 1500) else { return }
+        if case .chat = scene.app, !scene.result.isEmpty {
+            guard await pause(260) else { return }
+            update {
+                $0.sent = .text(scene.prefix + scene.result + scene.suffix)
+                $0.line = TypedLine.Content()
+            }
+        }
+        guard await pause(scene.act == .gifs ? 2200 : 1700) else { return }
         advance()
-    }
-
-    private func advance() {
-        sceneIndex = (sceneIndex + 1) % script.count
-        run += 1
     }
 }
 
@@ -373,134 +417,6 @@ private final class WelcomeFuzzyCache {
     }
 }
 
-/// `NSTextView` so caret blink, font metrics, and emoji presentation are
-/// the OS's job. Caret rect is read back on every update so the SwiftUI
-/// picker overlay can anchor to it.
-private struct DemoTextView: NSViewRepresentable {
-    let committedText: String
-    let queryText: String
-    let commitEmoji: String?
-    @Binding var caretRect: CGRect
-
-    private static let font = NSFont.systemFont(ofSize: 21)
-
-    final class Coordinator {
-        var lastRenderedText: String = ""
-    }
-    func makeCoordinator() -> Coordinator { Coordinator() }
-
-    func makeNSView(context: Context) -> Container {
-        // Editable + first-responder for the native caret blink;
-        // `NoTypingTextView` eats key events so users can't disrupt the demo.
-        let textView = NoTypingTextView()
-        textView.isEditable = true
-        textView.isSelectable = true
-        textView.drawsBackground = false
-        textView.textContainerInset = NSSize(width: 16, height: 17)
-        textView.font = Self.font
-        textView.textColor = .labelColor
-        textView.insertionPointColor = NSColor(OnboardingStyle.greenText)
-        textView.isAutomaticTextReplacementEnabled = false
-        textView.isAutomaticQuoteSubstitutionEnabled = false
-        textView.isAutomaticSpellingCorrectionEnabled = false
-        textView.isRichText = false
-        textView.allowsUndo = false
-        textView.baseWritingDirection = .leftToRight
-        textView.alignment = .left
-
-        let container = Container(textView: textView)
-        container.translatesAutoresizingMaskIntoConstraints = false
-
-        textView.translatesAutoresizingMaskIntoConstraints = false
-        container.addSubview(textView)
-        NSLayoutConstraint.activate([
-            textView.leadingAnchor.constraint(equalTo: container.leadingAnchor),
-            textView.trailingAnchor.constraint(equalTo: container.trailingAnchor),
-            textView.topAnchor.constraint(equalTo: container.topAnchor),
-            textView.bottomAnchor.constraint(equalTo: container.bottomAnchor),
-        ])
-
-        // Deferred because the window may not be set on first call.
-        DispatchQueue.main.async {
-            container.window?.makeFirstResponder(textView)
-        }
-        return container
-    }
-
-    func updateNSView(_ container: Container, context: Context) {
-        let textView = container.textView
-        let combined = committedText + queryText
-        let full = commitEmoji != nil ? committedText : combined
-        let coord = context.coordinator
-
-        // Without this guard, every parent re-render (incl. our own
-        // caretRect writeback) queues another rect query and balloons
-        // layout caches.
-        if coord.lastRenderedText == full {
-            return
-        }
-        coord.lastRenderedText = full
-
-        if textView.string != full {
-            textView.string = full
-            let attrs: [NSAttributedString.Key: Any] = [
-                .font: Self.font,
-                .foregroundColor: NSColor.labelColor,
-            ]
-            textView.textStorage?.setAttributes(attrs, range: NSRange(location: 0, length: (full as NSString).length))
-        }
-
-        let endIndex = (full as NSString).length
-        textView.setSelectedRange(NSRange(location: endIndex, length: 0))
-
-        if container.window?.firstResponder !== textView {
-            container.window?.makeFirstResponder(textView)
-        }
-
-        // Force layout so `firstRect(forCharacterRange:)` returns the
-        // post-update position synchronously.
-        textView.layoutManager?.ensureLayout(for: textView.textContainer!)
-
-        let caretRange = NSRange(location: endIndex, length: 0)
-        let rectInTextView = textView.firstRect(forCharacterRange: caretRange, actualRange: nil)
-        guard let window = textView.window else { return }
-        let rectInWindow = window.convertFromScreen(rectInTextView)
-        let rectInContainer = container.convert(rectInWindow, from: nil)
-        // Sub-pixel rounding would re-enter every tick. Only react to
-        // changes the eye can see.
-        let dx = abs(rectInContainer.minX - caretRect.minX)
-        let dy = abs(rectInContainer.minY - caretRect.minY)
-        if rectInContainer.maxY.isFinite, (dx > 0.5 || dy > 0.5) {
-            // Defer so we're not mutating state during view evaluation.
-            DispatchQueue.main.async {
-                caretRect = rectInContainer
-            }
-        }
-    }
-
-    final class Container: NSView {
-        let textView: NSTextView
-        init(textView: NSTextView) {
-            self.textView = textView
-            super.init(frame: .zero)
-        }
-        required init?(coder: NSCoder) { fatalError() }
-        // Match SwiftUI's top-left origin so `convert(_, from: nil)` y
-        // values feed into `.offset(y:)` correctly.
-        override var isFlipped: Bool { true }
-    }
-}
-
-/// `isEditable = true` so the OS draws the native caret; key events are
-/// swallowed so the user can't disrupt the demo. textStorage edits still work.
-private final class NoTypingTextView: NSTextView {
-    override func keyDown(with event: NSEvent) {}
-    override func keyUp(with event: NSEvent) {}
-    override func insertText(_ string: Any, replacementRange: NSRange) {}
-    override func performKeyEquivalent(with event: NSEvent) -> Bool { false }
-    override var shouldDrawInsertionPoint: Bool { true }
-}
-
 /// Solid chrome — the production Liquid Glass picker samples through the
 /// onboarding window and reads as wrong with nothing meaningful behind it.
 private struct OnboardingPickerChrome: ViewModifier {
@@ -515,6 +431,6 @@ private struct OnboardingPickerChrome: ViewModifier {
                     .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5)
             )
             .clipShape(RoundedRectangle(cornerRadius: PickerLayout.cornerRadius, style: .continuous))
-            .shadow(color: Color(red: 0, green: 0.18, blue: 0.12).opacity(0.28), radius: 18, y: 8)
+            .shadow(color: .black.opacity(0.32), radius: 18, y: 8)
     }
 }

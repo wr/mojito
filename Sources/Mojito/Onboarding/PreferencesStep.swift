@@ -1,8 +1,6 @@
 import SwiftUI
 
 struct PreferencesStep: View {
-    let scene: SodaScene
-
     @AppStorage(PrefsKey.skinTone) private var skinToneRaw: String = SkinTone.default.rawValue
     @AppStorage(PrefsKey.replaceSystemEmojiPickerEnabled) private var replacePicker: Bool = false
     @AppStorage(PrefsKey.launchAtLogin) private var launchAtLogin: Bool = false
@@ -13,14 +11,20 @@ struct PreferencesStep: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            GlassBubble(diameter: 84) {
-                Text(tone.swatchEmoji)
-                    .font(.system(size: 42))
-                    .id(tone)
-                    .transition(.scale(scale: 0.5).combined(with: .opacity))
+            AppWindow(title: "Maya") {
+                HStack(alignment: .top) {
+                    ChatBubble(message: .theirs(0, "live long and prosper"))
+                    Spacer()
+                    Text(tone.swatchEmoji)
+                        .font(.system(size: 58))
+                        .id(tone)
+                        .transition(.scale(scale: 0.5).combined(with: .opacity))
+                }
+                .padding(.horizontal, 14)
+                .padding(.top, 12)
             }
             .animation(.spring(duration: 0.4, bounce: 0.45), value: tone)
-            .frame(height: OnboardingStep.preferences.stageHeight)
+            .onStage(.preferences)
             .accessibilityHidden(true)
             .entrance(0)
 
@@ -91,7 +95,6 @@ struct PreferencesStep: View {
                 let selected = item == tone
                 Button {
                     skinToneRaw = item.rawValue
-                    scene.celebrate(item.swatchEmoji, count: 4)
                 } label: {
                     Text(item.swatchEmoji)
                         .font(.system(size: 19))
