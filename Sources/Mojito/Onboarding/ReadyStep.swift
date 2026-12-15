@@ -3,10 +3,13 @@ import SwiftUI
 struct ReadyStep: View {
     /// Shows where the app lives, starting from the icon's frame on screen.
     let greet: (CGRect?) -> Void
+    /// Takes a pulse from the icon's centre to the rest of the display.
+    let glow: (CGPoint) -> Void
 
     @State private var iconFrame: CGRect?
     @State private var presses = 0
     @State private var pulses = 0
+    @State private var reach: CGFloat = 760
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private static let side: CGFloat = 148
@@ -36,7 +39,7 @@ struct ReadyStep: View {
                 .entrance(2)
         }
         .background(alignment: .top) {
-            WarmPulse(center: Self.center, pulses: pulses)
+            WarmPulse(center: Self.center, reach: reach, pulses: pulses)
         }
         .task {
             // Once the icon has settled.
@@ -69,9 +72,18 @@ struct ReadyStep: View {
     }
 
     private func pulse() {
-        guard !reduceMotion else { return pulses += 1 }
+        guard !reduceMotion else { return send() }
         presses += 1
-        DispatchQueue.main.asyncAfter(deadline: .now() + Self.pressTime) { pulses += 1 }
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.pressTime, execute: send)
+    }
+
+    private func send() {
+        if let iconFrame {
+            let origin = CGPoint(x: iconFrame.midX, y: iconFrame.midY)
+            reach = ScreenGlow.reach(from: origin) ?? reach
+            glow(origin)
+        }
+        pulses += 1
     }
 }
 

@@ -1,9 +1,12 @@
 import SwiftUI
 
-/// Ripples of light that leave the window in a warm glow.
+/// Ripples of light that leave the window in a warm glow. `ScreenGlow` takes
+/// them on from the window's edge.
 struct WarmPulse: View {
     /// Where the ripples start, from the top left of the window.
     let center: CGPoint
+    /// How far they go, which is well past the window.
+    let reach: CGFloat
     /// Goes up by one for each pulse. The first one brings the glow.
     let pulses: Int
 
@@ -11,28 +14,20 @@ struct WarmPulse: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    /// From the icon to the far corners, with room for the soft edge.
-    private static let reach: CGFloat = 760
-
     var body: some View {
         ZStack {
             if reduceMotion {
                 glow.opacity(spread)
             } else {
-                glow.mask { Spread(progress: spread, center: unit, reach: Self.reach) }
-                if pulses > 0 {
-                    ForEach(0..<3, id: \.self) { index in
-                        Ripple(order: index, center: unit, reach: Self.reach, color: tone.ripple)
-                    }
-                    .id(pulses)
-                }
+                glow.mask { Spread(progress: spread, center: unit, reach: reach) }
+                Ripples(pulses: pulses, center: center, reach: reach, color: NSColor(tone.ripple))
             }
         }
         .frame(width: OnboardingRoot.windowSize.width, height: OnboardingRoot.windowSize.height)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
         .onChange(of: pulses) {
-            withAnimation(reduceMotion ? .easeInOut(duration: 0.8) : Ripple.travel) {
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.8) : RippleView.travel) {
                 spread = 1
             }
         }
@@ -75,55 +70,9 @@ private struct Spread: View, Animatable {
     var body: some View {
         let radius = max(progress * reach, 1)
         RadialGradient(
-            stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.72), .init(color: .clear, location: 1)],
+            stops: [.init(color: .black, location: 0), .init(color: .black, location: RippleView.solid), .init(color: .clear, location: 1)],
             center: center, startRadius: 0, endRadius: radius
         )
         .opacity(min(progress * 12, 1))
-    }
-}
-
-/// One ring of light on its way out, sharper in front than behind.
-private struct Ripple: View {
-    static let travel = Animation.timingCurve(0.3, 0.35, 0.45, 1, duration: 2.6)
-
-    let order: Int
-    let center: UnitPoint
-    let reach: CGFloat
-    let color: Color
-
-    @State private var progress: CGFloat = 0
-
-    var body: some View {
-        Ring(progress: progress, center: center, reach: reach, color: color, strength: 0.75 - 0.2 * CGFloat(order))
-            .onAppear {
-                withAnimation(Self.travel.delay(0.3 * Double(order))) { progress = 1 }
-            }
-    }
-
-    private struct Ring: View, Animatable {
-        var progress: CGFloat
-        let center: UnitPoint
-        let reach: CGFloat
-        let color: Color
-        let strength: CGFloat
-
-        var animatableData: CGFloat {
-            get { progress }
-            set { progress = newValue }
-        }
-
-        var body: some View {
-            let front = max(progress * reach, 1)
-            let trail = min((36 + 90 * progress) / front, 1)
-            RadialGradient(
-                stops: [
-                    .init(color: color.opacity(0), location: 1 - trail),
-                    .init(color: color, location: 1 - trail * 0.2),
-                    .init(color: color.opacity(0), location: 1),
-                ],
-                center: center, startRadius: 0, endRadius: front
-            )
-            .opacity(strength * (1 - progress) * min(progress * 12, 1))
-        }
     }
 }

@@ -7,6 +7,7 @@ struct OnboardingRoot: View {
     let repairing: Bool
     let guide: SettingsGuide
     let greeting: MenuBarGreeting
+    let glow: ScreenGlow
 
     @EnvironmentObject private var permissions: PermissionsCoordinator
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -15,10 +16,11 @@ struct OnboardingRoot: View {
     @State private var practiced: Set<OnboardingStep> = []
     @State private var steps: [OnboardingStep]
 
-    init(repairing: Bool, permissionsGranted: Bool, guide: SettingsGuide, greeting: MenuBarGreeting) {
+    init(repairing: Bool, permissionsGranted: Bool, guide: SettingsGuide, greeting: MenuBarGreeting, glow: ScreenGlow) {
         self.repairing = repairing
         self.guide = guide
         self.greeting = greeting
+        self.glow = glow
         // Not `object(forKey:) as? Int`: a launch argument arrives as a string.
         let defaults = UserDefaults.standard
         let saved = defaults.object(forKey: PrefsKey.onboardingStep) == nil
@@ -83,7 +85,7 @@ struct OnboardingRoot: View {
         case .preferences:
             PreferencesStep()
         case .ready:
-            ReadyStep(greet: greeting.play)
+            ReadyStep(greet: greeting.play, glow: glow.pulse)
         }
     }
 

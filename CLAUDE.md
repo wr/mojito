@@ -204,7 +204,7 @@ Both windows route through `DockIconManager.windowDidOpen()` / `.windowDidClose(
 
 Each kind of shortcut has its own practice screen, and `OnboardingStep.all(for:)` leaves out the ones that are turned off. Don't count steps from `allCases`.
 
-On the last screen the backdrop fills the window, and the app icon sends out a pulse that leaves it all in a warm glow (`WarmPulse`). Clicking the icon sends another. With Reduce Motion the glow only fades in. Elsewhere the backdrop is green, so `StepIcon` tints stick to its own hues (green, yellow, teal).
+On the last screen the backdrop fills the window, and the app icon sends out a pulse that leaves the window in a warm glow (`WarmPulse`). `ScreenGlow` carries the same pulse on across the whole display, over the menu bar and Dock, then fades away. It's a click-through panel under the onboarding window, which is raised above everything while it's there. `RippleView` draws the rings in both, so they line up at the window's edge. Clicking the icon sends another. With Reduce Motion the glow only fades in and out. Elsewhere the backdrop is green, so `StepIcon` tints stick to its own hues (green, yellow, teal).
 
 The permissions step opens System Settings and docks `SettingsGuide` beside it. `SettingsWindows` works out which step the user is on from the sizes of System Settings' windows, which need no permission to read; it never touches their contents. If a macOS update changes those sheets, the guide still shows every step but may highlight the wrong one.
 

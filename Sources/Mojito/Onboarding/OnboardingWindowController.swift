@@ -5,6 +5,7 @@ import SwiftUI
 final class OnboardingWindowController {
     private var window: NSWindow?
     private let guide = SettingsGuide()
+    private let glow = ScreenGlow()
     private var greeting: MenuBarGreeting?
 
     /// - Parameter menuBarIcon: the menu-bar icon's frame on screen, or nil
@@ -22,7 +23,8 @@ final class OnboardingWindowController {
             repairing: UserDefaults.standard.bool(forKey: PrefsKey.onboardingComplete) && permissions.needsSetup,
             permissionsGranted: !permissions.needsSetup,
             guide: guide,
-            greeting: greeting
+            greeting: greeting,
+            glow: glow
         )
         .environmentObject(permissions)
 
@@ -44,6 +46,7 @@ final class OnboardingWindowController {
         OnboardingWindowDelegate.shared.bind(controller: self)
 
         self.window = window
+        glow.window = window
         DockIconManager.windowDidOpen()
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -51,6 +54,7 @@ final class OnboardingWindowController {
 
     func close() {
         guide.dismiss()
+        glow.dismiss()
         greeting?.dismiss()
         greeting = nil
         window?.close()
