@@ -63,7 +63,10 @@ final class ScreenGlow {
                 RippleView.spread(glow, with: [])
             }
         }
-        if !still { view.pulse(from: center, reach: reach, color: tone.ripple) }
+        if !still {
+            view.stayAwake(color: tone.rim)
+            view.pulse(from: center, reach: reach, color: tone.ripple)
+        }
 
         ending?.cancel()
         ending = Task { [weak self] in

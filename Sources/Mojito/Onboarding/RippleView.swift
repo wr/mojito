@@ -5,6 +5,8 @@ import SwiftUI
 /// stay smooth across a whole display and match inside and outside the window.
 final class RippleView: NSView {
     static let duration: TimeInterval = 3.4
+    private static let rings = 3
+    private static let stagger: TimeInterval = 0.3
     /// The same curve in both animation systems.
     static let pace = CAMediaTimingFunction(controlPoints: 0.3, 0.35, 0.45, 1)
     static let travel = Animation.timingCurve(0.3, 0.35, 0.45, 1, duration: duration)
@@ -24,7 +26,7 @@ final class RippleView: NSView {
 
     func pulse(from center: CGPoint, reach: CGFloat, color: NSColor) {
         let clear = color.withAlphaComponent(0)
-        for order in 0..<3 {
+        for order in 0..<Self.rings {
             let ring = Self.disc([(clear, 0.8), (color, 0.96), (clear, 1)], center: center, reach: reach)
             ring.opacity = 0
             layer?.addSublayer(ring)
@@ -35,9 +37,27 @@ final class RippleView: NSView {
             fade.keyTimes = [0, 0.08, 1]
             CATransaction.begin()
             CATransaction.setCompletionBlock { ring.removeFromSuperlayer() }
-            Self.spread(ring, with: [fade], delay: 0.3 * Double(order))
+            Self.spread(ring, with: [fade], delay: Self.stagger * Double(order))
             CATransaction.commit()
         }
+    }
+
+    /// Call with each pulse that starts behind another window. macOS stops
+    /// drawing animations that are wholly covered by a solid window and only
+    /// looks again once a second, so the rings would come out late. A layer too
+    /// faint to see, animating across the whole view, keeps them going.
+    func stayAwake(color: NSColor) {
+        let veil = CALayer()
+        veil.frame = bounds
+        veil.backgroundColor = color.withAlphaComponent(0.004).cgColor
+        layer?.addSublayer(veil)
+        let fade = CABasicAnimation(keyPath: "opacity")
+        fade.fromValue = 0.5
+        fade.duration = Self.duration + Self.stagger * Double(Self.rings - 1)
+        CATransaction.begin()
+        CATransaction.setCompletionBlock { veil.removeFromSuperlayer() }
+        veil.add(fade, forKey: "fade")
+        CATransaction.commit()
     }
 
     /// A circle `reach` in radius, coloured from its centre to its edge.
