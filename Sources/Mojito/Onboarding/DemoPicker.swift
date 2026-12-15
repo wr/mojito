@@ -60,45 +60,43 @@ struct DemoPicker: View {
     }
 }
 
-/// The panels' own material, over whatever is behind it in this window.
-private struct PanelGlass<Content: View>: NSViewRepresentable {
+/// The panels' frosted glass, for use inside a window. Glass itself can't be
+/// used here: in an active window, which the real panels never are, the style
+/// they use turns clear enough to read through.
+private struct PanelGlass<Content: View>: View {
     let cornerRadius: CGFloat
     @ViewBuilder let content: Content
     @Environment(\.colorScheme) private var colorScheme
 
-    func makeCoordinator() -> NSHostingView<Content> { NSHostingView(rootView: content) }
-
-    func makeNSView(context: Context) -> NSView {
-        let hosting = context.coordinator
-        // It would otherwise make room for the title bar it sits under.
-        hosting.safeAreaRegions = []
-        if #available(macOS 26.0, *) {
-            return PopoverGlass.make(contentView: hosting, cornerRadius: cornerRadius)
-        }
-        let effect = NSVisualEffectView()
-        effect.material = .menu
-        effect.blendingMode = .withinWindow
-        effect.state = .active
-        effect.wantsLayer = true
-        effect.layer?.cornerRadius = cornerRadius
-        effect.layer?.masksToBounds = true
-        hosting.frame = effect.bounds
-        hosting.autoresizingMask = [.width, .height]
-        effect.addSubview(hosting)
-        return effect
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        content
+            .background {
+                FrostedBackdrop()
+                    .overlay(.white.opacity(veil))
+                    .clipShape(shape)
+            }
+            .clipShape(shape)
+            .overlay(shape.strokeBorder(.white.opacity(colorScheme == .dark ? 0.14 : 0.6), lineWidth: 0.5))
     }
 
-    func updateNSView(_ view: NSView, context: Context) {
-        context.coordinator.rootView = content
-        if #available(macOS 26.0, *), let glass = view as? NSGlassEffectView,
-           let appearance = NSAppearance(named: colorScheme == .dark ? .darkAqua : .aqua) {
-            PopoverGlass.match(glass, to: appearance)
-        }
+    /// Brings the material to the panels' own brightness.
+    private var veil: Double {
+        guard #available(macOS 26.0, *) else { return 0 }
+        return colorScheme == .dark ? 0.15 : 0.2
+    }
+}
+
+private struct FrostedBackdrop: NSViewRepresentable {
+    func makeNSView(context: Context) -> NSVisualEffectView {
+        let view = NSVisualEffectView()
+        if #available(macOS 26.0, *) { view.material = .hudWindow } else { view.material = .menu }
+        view.blendingMode = .withinWindow
+        view.state = .active
+        return view
     }
 
-    func sizeThatFits(_ proposal: ProposedViewSize, nsView: NSView, context: Context) -> CGSize? {
-        proposal.replacingUnspecifiedDimensions()
-    }
+    func updateNSView(_ view: NSVisualEffectView, context: Context) {}
 }
 
 /// A panel's drop shadow, left out from under the panel because it's see-through.
