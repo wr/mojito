@@ -53,9 +53,6 @@ struct StepIcon: View {
     var tint: Color = OnboardingStyle.green
     var side: CGFloat = 84
 
-    @State private var arrived = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
     var body: some View {
         RoundedRectangle(cornerRadius: side * 0.235, style: .continuous)
             .fill(tint.gradient)
@@ -65,15 +62,10 @@ struct StepIcon: View {
                     .font(.system(size: side * 0.46, weight: .medium))
                     .foregroundStyle(.white)
                     .contentTransition(.symbolEffect(.replace))
-                    .symbolEffect(.bounce, value: arrived)
             }
             .shadow(color: .black.opacity(0.22), radius: 14, y: 7)
             .animation(.easeInOut(duration: 0.25), value: tint)
             .animation(.default, value: symbol)
             .accessibilityHidden(true)
-            .task {
-                try? await Task.sleep(for: .milliseconds(420))
-                arrived = !reduceMotion
-            }
     }
 }
