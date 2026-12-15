@@ -51,6 +51,7 @@
 		340DAC1A3E1A94B6CB4C21D1 /* TextInserter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F34180D15CF8B53F58B2A2 /* TextInserter.swift */; };
 		360D9A77047F8C93CAFD35A2 /* ControlAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = B149788E0755856D2000EF59 /* ControlAccess.swift */; };
 		368FCAE7AAA6BB9F89291A1D /* SosumiSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300590ABBE9E070A97FCFF92 /* SosumiSound.swift */; };
+		3850271F88798240370EC85D /* EmojiPile.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1ED8BD91A6F607E02A45D83 /* EmojiPile.swift */; };
 		385A6398C10A67B807AF56BC /* KlipyAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = C95680766E7F3D9EEC81CC04 /* KlipyAPI.swift */; };
 		39B9D624EF57D466C90D82B6 /* FlyingToasters.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF44D58B49F923004BEED6E7 /* FlyingToasters.swift */; };
 		3A1D0703956CF479D99BBB1A /* WordleGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB7ACE7E64FDA50492BD8570 /* WordleGame.swift */; };
@@ -413,6 +414,7 @@
 		CDDFF6254C8A58E63AC223D5 /* DiskOptimizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskOptimizer.swift; sourceTree = "<group>"; };
 		D05EB6710B1D2B6310DE45AC /* s14.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = s14.bin; sourceTree = "<group>"; };
 		D1732A13138B365E5C880F62 /* EggSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EggSound.swift; sourceTree = "<group>"; };
+		D1ED8BD91A6F607E02A45D83 /* EmojiPile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiPile.swift; sourceTree = "<group>"; };
 		D2C4C16E01184684E33C3437 /* MyLegSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyLegSound.swift; sourceTree = "<group>"; };
 		D2F34180D15CF8B53F58B2A2 /* TextInserter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInserter.swift; sourceTree = "<group>"; };
 		D3C7F5A4189B7652C993C384 /* v11.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = v11.bin; sourceTree = "<group>"; };
@@ -615,6 +617,7 @@
 			children = (
 				8F65B4AA9FDADABDE5375BFB /* DemoApps.swift */,
 				316F4B21B9003F877F40761B /* DemoPicker.swift */,
+				D1ED8BD91A6F607E02A45D83 /* EmojiPile.swift */,
 				353F0990B0FAB3A9B2464301 /* FeaturesStep.swift */,
 				16DD612F75A8413F6199A473 /* MenuBarGreeting.swift */,
 				25392484BF6E6DFE17C1C80D /* OnboardingHeader.swift */,
@@ -1106,6 +1109,7 @@
 				A637DCA2905238217427E806 /* EmojiBrowserCatalog.swift in Sources */,
 				8D584DDFB9305768A3547EAA /* EmojiBrowserViewModel.swift in Sources */,
 				786D4AD196F221CD0F7887DA /* EmojiDatabase.swift in Sources */,
+				3850271F88798240370EC85D /* EmojiPile.swift in Sources */,
 				67560B8C0EC9028ED9659937 /* EmojiRain.swift in Sources */,
 				2B36C9A8EE648C8DC1836F33 /* EmoticonTable.swift in Sources */,
 				75BBF0FDC76C3BB733E4C6C8 /* Engine.swift in Sources */,

@@ -4,22 +4,28 @@ struct ReadyStep: View {
     /// Shows where the app lives, starting from the icon's frame on screen.
     let greet: (CGRect?) -> Void
 
-    @State private var icon: CGRect?
+    @State private var iconFrame: CGRect?
+    @State private var dropped = false
+    @State private var landings = 0
+    @State private var hops = 0
+    @State private var hopping = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private static let side: CGFloat = 132
 
     var body: some View {
         VStack(spacing: 0) {
-            Group {
-                if let image = AppInfo.appIcon {
-                    Image(nsImage: image)
-                        .resizable()
-                        .frame(width: 148, height: 148)
-                        .shadow(color: .black.opacity(0.35), radius: 22, y: 12)
+            ZStack(alignment: reduceMotion ? .center : .bottom) {
+                if reduceMotion {
+                    icon(AppInfo.appIcon).background(ScreenFrameReader { iconFrame = $0 }).entrance(0)
+                } else {
+                    EmojiPile(landings: landings, hops: hops, iconSide: Self.side)
+                    droppingIcon
                 }
             }
-            .background(ScreenFrameReader { icon = $0 })
-            .frame(height: OnboardingStep.ready.stageHeight)
+            .frame(width: OnboardingStage.size.width, height: OnboardingStep.ready.stageHeight)
+            .clipped()
             .accessibilityHidden(true)
-            .entrance(0)
 
             OnboardingCopy(
                 title: Text("\(AppInfo.displayName) is ready"),
@@ -34,9 +40,71 @@ struct ReadyStep: View {
                 .entrance(2)
         }
         .task {
-            // Once the icon has settled.
-            try? await Task.sleep(for: .milliseconds(900))
-            if !Task.isCancelled { greet(icon) }
+            guard !reduceMotion else {
+                try? await Task.sleep(for: .milliseconds(900))
+                if !Task.isCancelled { greet(iconFrame) }
+                return
+            }
+            // Once the stage has its height.
+            try? await Task.sleep(for: .milliseconds(350))
+            withAnimation(.timingCurve(0.55, 0.085, 0.68, 0.53, duration: 0.4)) { dropped = true }
+            try? await Task.sleep(for: .milliseconds(400))
+            guard !Task.isCancelled else { return }
+            landings += 1
+            // Once most of the emoji are down.
+            try? await Task.sleep(for: .milliseconds(1900))
+            if !Task.isCancelled { greet(iconFrame) }
+        }
+    }
+
+    @ViewBuilder
+    private func icon(_ image: NSImage?) -> some View {
+        if let image {
+            Image(nsImage: image)
+                .resizable()
+                .frame(width: Self.side, height: Self.side)
+                .shadow(color: .black.opacity(0.3), radius: 16, y: 8)
+        }
+    }
+
+    private var droppingIcon: some View {
+        Button(action: hop) { icon(AppInfo.appIcon) }
+            .buttonStyle(.plain)
+            .pointingHand()
+            .keyframeAnimator(initialValue: CGSize(width: 1, height: 1), trigger: landings) { view, scale in
+                view.scaleEffect(scale, anchor: UnitPoint(x: 0.5, y: 1 - EmojiPile.iconMargin))
+            } keyframes: { _ in
+                KeyframeTrack(\.height) {
+                    CubicKeyframe(0.82, duration: 0.07)
+                    SpringKeyframe(1, duration: 0.55, spring: .bouncy)
+                }
+                KeyframeTrack(\.width) {
+                    CubicKeyframe(1.1, duration: 0.07)
+                    SpringKeyframe(1, duration: 0.55, spring: .bouncy)
+                }
+            }
+            .keyframeAnimator(initialValue: CGFloat.zero, trigger: hops) { view, lift in
+                view.offset(y: -lift)
+            } keyframes: { _ in
+                CubicKeyframe(44, duration: Self.hopTime / 2, startVelocity: 440, endVelocity: 0)
+                CubicKeyframe(0, duration: Self.hopTime / 2, startVelocity: 0, endVelocity: -440)
+            }
+            .offset(y: dropped ? 0 : -OnboardingStep.ready.stageHeight)
+            // Where it comes to rest, wherever it is now.
+            .background(ScreenFrameReader { iconFrame = $0 })
+            // The drawn icon stands on the edge, not the empty margin around it.
+            .offset(y: Self.side * EmojiPile.iconMargin)
+    }
+
+    private static let hopTime = 0.4
+
+    private func hop() {
+        guard dropped, !hopping else { return }
+        hopping = true
+        hops += 1
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.hopTime) {
+            hopping = false
+            landings += 1
         }
     }
 }
@@ -68,9 +136,7 @@ private struct DiscordInvite: View {
             .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
         .buttonStyle(.plain)
-        .onHover { inside in
-            if inside { NSCursor.pointingHand.push() } else { NSCursor.pop() }
-        }
+        .pointingHand()
     }
 
     /// The bracketed phrase marks which words get the link styling; its target is ignored.
