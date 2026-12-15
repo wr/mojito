@@ -24,6 +24,19 @@ final class RippleView: NSView {
         stagger / duration * (launch * launch + 4 * (1 - launch) * progress).squareRoot()
     }
 
+    /// How thick a ring is there, on the same scale. It starts thin and fills
+    /// the gap by the end, so the rings swell as they go but never overlap.
+    private static func thickness(at progress: CGFloat) -> CGFloat {
+        gap(at: progress) * (0.25 + 0.75 * progress.squareRoot())
+    }
+
+    /// Across a ring, from its back to its front: where each stop is and how
+    /// strong. Both edges ease to nothing.
+    private static let profile = (0...8).map { step in
+        let across = CGFloat(step) / 8
+        return (across: across, strength: pow(sin(across * .pi), 2))
+    }
+
     override var isFlipped: Bool { true }
 
     override init(frame: NSRect) {
@@ -36,16 +49,15 @@ final class RippleView: NSView {
     required init?(coder: NSCoder) { fatalError() }
 
     func pulse(from center: CGPoint, reach: CGFloat, color: NSColor) {
-        let clear = color.withAlphaComponent(0)
+        let colors = Self.profile.map { color.withAlphaComponent(color.alphaComponent * $0.strength) }
         for order in 0..<Self.rings {
             let strength = 0.75 - 0.15 * Double(order)
             let fade = CAKeyframeAnimation(keyPath: "opacity")
             fade.values = [0, strength, 0]
             fade.keyTimes = [0, 0.08, 1]
             CATransaction.begin()
-            // Half as thick as the gap, and brightest near the front.
-            let ring = Self.disc([clear, color, clear], center: center, reach: reach) {
-                [1 - Self.gap(at: $0) * 0.5 / $0, 1 - Self.gap(at: $0) * 0.1 / $0, 1]
+            let ring = Self.disc(colors, center: center, reach: reach) { size in
+                Self.profile.map { 1 - Self.thickness(at: size) * (1 - $0.across) / size }
             }
             ring.opacity = 0
             CATransaction.setCompletionBlock { ring.removeFromSuperlayer() }
