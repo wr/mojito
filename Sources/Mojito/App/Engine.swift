@@ -617,6 +617,13 @@ final class Engine: ObservableObject, KeyMonitorDelegate {
         if case .stickyPick = output.action, viewModel.topResult == nil, !wasInStickySession {
             consumesKey = false
         }
+        // `)` in `:)` is the emoticon's tail: swallow it so the app never
+        // holds `:)`. Apps with their own `:)` autocorrect (Outlook) rewrite
+        // it the instant `)` lands, and a later two-char delete then strands
+        // the `:` (`:🙂`).
+        if case .checkEmoticon(let q, let term) = output.action, emoticonSwallowsTerminator(query: q, terminator: term) {
+            consumesKey = true
+        }
 
         // Snapshot before `apply` — teardown paths inside it (e.g. a dead-end
         // stickyPick's cancelCapture) clear the flag, and the consume decision
@@ -719,6 +726,18 @@ final class Engine: ObservableObject, KeyMonitorDelegate {
             let wasExcluded = captureIsExcluded
             clearCaptureState()
             if wasExcluded { break }
+            if let match = EmoticonTable.match(query: q, terminator: term), match.consumesTerminator {
+                // `handle` swallowed the terminator, so the app holds only
+                // `:<query>` — nothing in flight to wait for.
+                guard emoticonsEnabled else { break }
+                DebugRecorder.record(.emoticon, "convert", ["consumesTerminator": "true"])
+                convertEmoticon(
+                    charsToDelete: 1 + q.count,
+                    replacement: match.emoji,
+                    originalText: ":" + q + String(term)
+                )
+                break
+            }
             // 80ms gives the passed-through terminator time to land in slow
             // text fields before synth-backspaces fire. One-tick wasn't
             // enough — terminator could end up stranded after the emoji
@@ -1523,6 +1542,12 @@ final class Engine: ObservableObject, KeyMonitorDelegate {
             guard emoticonsEnabled else { return nil }
         }
         return AmbientEmoticonTable.emoji(for: word)
+    }
+
+    /// True when `terminator` completes an enabled emoticon (`)` in `:)`), so
+    /// the key is swallowed rather than passed to the app.
+    private func emoticonSwallowsTerminator(query: String, terminator: Character) -> Bool {
+        emoticonsEnabled && EmoticonTable.match(query: query, terminator: terminator)?.consumesTerminator == true
     }
 
     /// Convert `:query<terminator>` into an emoticon, or no-op.
