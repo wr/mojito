@@ -5,6 +5,11 @@ single source of truth for that release: `scripts/release.sh` extracts it for
 both the GitHub Release body and the Sparkle update notes shown in the in-app
 updater.
 
+## v1.12.2
+
+## Fixed
+- Typing `:)` in Outlook no longer leaves an extra colon before the emoji. ([#287](https://github.com/wr/mojito/pull/287))
+
 ## v1.12.1
 
 ## Fixed
