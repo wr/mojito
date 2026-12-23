@@ -74,7 +74,7 @@ final class Engine: ObservableObject, KeyMonitorDelegate {
     /// successful undo, timeout, focus change, any text-mutating keystroke,
     /// app switch, or shutdown.
     private var pendingEmoticonUndo: EmoticonUndo?
-    /// Bumped on every conversion, so a deferred check can tell its own undo entry from a newer one.
+    /// Bumped on every conversion, so a deferred check can tell it's been superseded.
     private var emoticonUndoSerial = 0
     /// Captured at dispatch time by deferred conversion handlers; if it has
     /// advanced when the handler fires, the user typed past us and we skip the
@@ -730,18 +730,17 @@ final class Engine: ObservableObject, KeyMonitorDelegate {
             if wasExcluded { break }
             if let match = EmoticonTable.match(query: q, terminator: term), match.consumesTerminator {
                 // `handle` swallowed the terminator, so the app holds only
-                // `:<query>` — nothing in flight to wait for.
-                // One tick later keeps `TextInserter`'s AX field-length read
-                // out of the event-tap callback.
+                // `:<query>` — nothing in flight to wait for. Synchronous so
+                // the next keystroke can't be handled first and move the
+                // caret; deferring wouldn't spare the tap the AX read, since
+                // the tap runs on the main thread too.
                 guard emoticonsEnabled else { break }
                 DebugRecorder.record(.emoticon, "convert", ["consumesTerminator": "true"])
-                DispatchQueue.main.async { [weak self] in
-                    self?.convertEmoticon(
-                        charsToDelete: 1 + q.count,
-                        replacement: match.emoji,
-                        originalText: ":" + q + String(term)
-                    )
-                }
+                convertEmoticon(
+                    charsToDelete: 1 + q.count,
+                    replacement: match.emoji,
+                    originalText: ":" + q + String(term)
+                )
                 break
             }
             // 80ms gives the passed-through terminator time to land in slow
@@ -749,9 +748,10 @@ final class Engine: ObservableObject, KeyMonitorDelegate {
             // enough — terminator could end up stranded after the emoji
             // (`:)` → `🙂)`).
             let seqAtDispatch = inputSeq
+            let serialAtDispatch = emoticonUndoSerial
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { [weak self] in
                 guard let self else { return }
-                self.runDeferredEmoticon(dispatchedAt: seqAtDispatch) {
+                self.runDeferredEmoticon(seq: seqAtDispatch, serial: serialAtDispatch) {
                     self.handleEmoticon(query: q, terminator: term)
                 }
             }
@@ -763,9 +763,10 @@ final class Engine: ObservableObject, KeyMonitorDelegate {
             let context = AppContextDetector.current()
             if exclusions.isExcluded(bundleID: context.bundleID, url: context.url) { break }
             let seqAtDispatch = inputSeq
+            let serialAtDispatch = emoticonUndoSerial
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { [weak self] in
                 guard let self else { return }
-                self.runDeferredEmoticon(dispatchedAt: seqAtDispatch) {
+                self.runDeferredEmoticon(seq: seqAtDispatch, serial: serialAtDispatch) {
                     self.handleAmbientEmoticon(word: word, terminator: term)
                 }
             }
@@ -776,6 +777,7 @@ final class Engine: ObservableObject, KeyMonitorDelegate {
             // No terminator; the last char of `word` was the trigger and
             // was passed through. Same 80ms wait as above.
             let seqAtDispatch = inputSeq
+            let serialAtDispatch = emoticonUndoSerial
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { [weak self] in
                 guard let self else { return }
                 // `<3` typed flush before a digit (`<30`) means a number — if
@@ -787,7 +789,7 @@ final class Engine: ObservableObject, KeyMonitorDelegate {
                    self.lastDigitSeq == seqAtDispatch &+ 1 {
                     return
                 }
-                self.runDeferredEmoticon(dispatchedAt: seqAtDispatch) {
+                self.runDeferredEmoticon(seq: seqAtDispatch, serial: serialAtDispatch) {
                     self.handleAmbientEmoticonImmediate(word: word, trailing: trailing)
                 }
             }
@@ -1554,12 +1556,13 @@ final class Engine: ObservableObject, KeyMonitorDelegate {
         return AmbientEmoticonTable.emoji(for: word)
     }
 
-    /// Runs a deferred emoticon check. If the user typed on before it fired,
-    /// an undo entry it just created points at a stale caret, so drop it —
-    /// but only its own: a newer conversion that landed in the meantime
-    /// (`Hi :)` typed inside the 80ms window) keeps its entry.
-    private func runDeferredEmoticon(dispatchedAt seq: Int, _ body: () -> Void) {
-        let serial = emoticonUndoSerial
+    /// Runs a deferred emoticon check, given `inputSeq` and
+    /// `emoticonUndoSerial` as of its keystroke. Skipped if another conversion
+    /// landed since: the caret is past this one's text, so it would delete the
+    /// newer emoji. If the user merely typed on, the undo entry it creates
+    /// points at a stale caret, so that's dropped.
+    private func runDeferredEmoticon(seq: Int, serial: Int, _ body: () -> Void) {
+        guard emoticonUndoSerial == serial else { return }
         body()
         if inputSeq != seq, emoticonUndoSerial != serial { pendingEmoticonUndo = nil }
     }
