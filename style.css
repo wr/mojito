@@ -211,6 +211,14 @@ code {
 .home-cta .nav-cta { font-size: 15px; padding: 10px 18px 10px 16px; }
 .cta-note { margin: 0; font-size: 13px; color: var(--text-soft); }
 
+.hero-press a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hero-press a:hover { color: var(--text); }
+
 .hero-card {
   position: relative;
   max-width: 1100px;

@@ -8,6 +8,7 @@
   "hero.title": "どこでも <code>:emoji:</code> をオートコンプリート。",
   "hero.sub": "<code>:</code> を入力すれば、どんな絵文字・記号・GIF も数秒で検索できます。",
   "cta.note": "無料・オープンソース · macOS 14以降",
+  "hero.press": "<a href='https://9to5mac.com/2026/05/27/mojito-for-mac-is-a-new-and-free-emoji-picker-with-auto-complete/' target='_blank' rel='noopener'>9to5Mac</a>で紹介されました",
   "cta.h2": "Mojitoを入手",
   "demo.folderLabel": "ウェブサイト",
   "demo.achievement.lead": "最初のイースターエッグ発見！",
