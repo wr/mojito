@@ -13,6 +13,10 @@
 </p>
 
 <p align="center">
+  As featured in <a href="https://9to5mac.com/2026/05/27/mojito-for-mac-is-a-new-and-free-emoji-picker-with-auto-complete/">9to5Mac</a>
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/demo-dark.gif">
     <img src="docs/demo-light.gif" width="100%" alt="Mojito's picker expanding emoji shortcodes in iMessage and Terminal">
