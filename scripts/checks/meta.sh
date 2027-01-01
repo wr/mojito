@@ -126,6 +126,27 @@ for page in $(git ls-files '*/index.html' | grep -v '^node_modules/'); do
   fi
 done
 
+# Sitemap: no noindex pages, and lastmod matches the page's own modified date.
+for page in stats.html $(git ls-files '*/index.html' | grep -v '^node_modules/'); do
+  slug="${page%/index.html}"
+  loc="https://mojito.wells.ee/$slug/"
+  [[ "$page" == stats.html ]] && loc="https://mojito.wells.ee/stats"
+  entry="$(grep -F "<loc>$loc</loc>" sitemap.xml || true)"
+  HTML="$(cat "$page")"
+  if [[ "$(attr_val name robots)" == *noindex* ]]; then
+    if [[ -n "$entry" ]]; then
+      red "  sitemap.xml lists $loc, which is noindex"
+      fail=1
+    fi
+    continue
+  fi
+  modified="$(attr_val property article:modified_time || true)"
+  if [[ -n "$entry" && -n "$modified" && "$entry" != *"<lastmod>$modified</lastmod>"* ]]; then
+    red "  sitemap.xml lastmod for $loc should be $modified"
+    fail=1
+  fi
+done
+
 if [[ $fail -eq 1 ]]; then
   red "meta check failed"
   exit 1
