@@ -1,6 +1,6 @@
 {
-  "meta.title": "Mojito for Mac: the emoji autocomplete app",
-  "meta.description": "Autocomplete :emoji: everywhere on macOS. Type a colon and search any emoji, symbol, or shortcode in seconds — in TextEdit, iMessage, Terminal, anywhere.",
+  "meta.title": "Mojito, a free emoji picker for Mac",
+  "meta.description": "Type a colon to find emoji, symbols and GIFs right at your cursor. Mojito is free and open source, with no ads, account or paid version.",
 
   "nav.github": "GitHub",
   "nav.donate": "Donate",
@@ -8,9 +8,9 @@
   "nav.download": "Download for macOS",
 
   "hero.title": "Autocomplete <code>:emoji:</code> everywhere.",
-  "hero.sub": "Type <code>:</code> to search any emoji, symbol, or GIF in seconds.",
+  "hero.sub": "Type <code>:</code> for emoji, <code>::</code> for symbols, and <code>:::</code> for GIFs, right at your cursor.",
 
-  "cta.note": "Free and open source · macOS 14 or later",
+  "cta.note": "Free and open source · No paid version · macOS 14 or later",
   "hero.press": "As featured in <a href='https://9to5mac.com/2026/05/27/mojito-for-mac-is-a-new-and-free-emoji-picker-with-auto-complete/' target='_blank' rel='noopener'>9to5Mac</a>",
   "cta.h2": "Get Mojito",
 
@@ -87,7 +87,7 @@
   "picker.insert": "insert",
   "picker.dismiss": "dismiss",
 
-  "about.body": "I built Mojito because Slack's <code>:tada:</code> → 🎉 should work everywhere on macOS, not just in Slack. It's free and open source.",
+  "about.body": "I built Mojito because Slack's <code>:tada:</code> → 🎉 should work everywhere on macOS, not just in Slack. It’s free and open source, with no paid version.",
 
   "faq.h2": "FAQ",
   "faq.q1.q": "How is this different from macOS's built-in emoji picker?",
@@ -99,7 +99,7 @@
   "faq.q8.q": "Is it open source?",
   "faq.q8.a": "Full source on <a href=\"https://github.com/wr/mojito\">GitHub</a>, AGPL-3.0.",
   "faq.q9.q": "Is it really free? How can I support it?",
-  "faq.q9.a": "Yes — no trial, no ads, no upsells. If you'd like to chip in, <a href=\"https://buymeacoffee.com/wellsworkshop\">Buy Me a Coffee</a> is much appreciated.",
+  "faq.q9.a": "Yes. Every feature is free. There’s no paid version, no ads, no upsells and no account to create. If you’d like to chip in, you can <a href=\"https://buymeacoffee.com/wellsworkshop\">buy me a coffee</a>.",
   "faq.q10.q": "Is the app full of easter eggs for me to find?",
   "faq.q10.a": "Yes — unlike most software built today, Mojito is both useful <em>and</em> soulful. Have fun with it.",
 

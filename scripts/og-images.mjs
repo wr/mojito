@@ -34,6 +34,7 @@ const CARDS = {
   'mac-emoji-picker':                { glyph: '☕', chip: ':coffee:' },
   'emoji-picker-not-working-mac':    { glyph: '🛠️', keys: ['fn', 'E'] },
   'best-emoji-app-for-mac':          { glyph: '🏆', chip: ':trophy:' },
+  'rocket-alternative-mac':          { glyph: '🚀', chip: ':deploy' },
   'mojito-vs-comoji':                { glyph: '⚖️', chip: '::up' },
   'how-to-send-gifs-on-mac':         { glyph: 'GIF', chip: ':::party' },
   'tenor-gif-keyboard-mac':          { glyph: 'GIF', chip: ':::party' },
