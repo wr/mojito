@@ -715,7 +715,7 @@
   font-size: 13px !important;
 }
 @media (max-width: 520px) {
-  .get-mojito { grid-template-columns: 1fr; padding: 20px 18px; }
+  .get-mojito { grid-template-columns: minmax(0, 1fr); padding: 20px 18px; }
   .get-mojito > img { grid-row: auto; width: 48px; height: 48px; }
 }
 

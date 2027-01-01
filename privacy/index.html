@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mojito privacy: permissions, data, and what leaves your Mac</title>
-<meta name="description" content="What Mojito can see, why it needs Accessibility and Input Monitoring, exactly what it sends and when, and how to check it yourself.">
+<meta name="description" content="Why Mojito needs System &amp; App Protection Override (formerly Accessibility) and Input Monitoring, what it sends, and how to check it yourself.">
 <link rel="canonical" href="https://mojito.wells.ee/privacy/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mojito">
 <meta property="og:url" content="https://mojito.wells.ee/privacy/">
 <meta property="og:title" content="Mojito privacy: permissions, data, and what leaves your Mac">
-<meta property="og:description" content="What Mojito can see, why it needs Accessibility and Input Monitoring, exactly what it sends and when, and how to check it yourself.">
+<meta property="og:description" content="Why Mojito needs System &amp; App Protection Override (formerly Accessibility) and Input Monitoring, what it sends, and how to check it yourself.">
 <meta property="og:image" content="https://mojito.wells.ee/og/privacy.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="article:modified_time" content="2026-12-12">
+<meta property="article:modified_time" content="2027-01-01">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@WellsWorkshop">
 <meta name="twitter:title" content="Mojito privacy: permissions, data, and what leaves your Mac">
-<meta name="twitter:description" content="What Mojito can see, why it needs Accessibility and Input Monitoring, exactly what it sends and when, and how to check it yourself.">
+<meta name="twitter:description" content="Why Mojito needs System &amp; App Protection Override (formerly Accessibility) and Input Monitoring, what it sends, and how to check it yourself.">
 <meta name="twitter:image" content="https://mojito.wells.ee/og/privacy.png">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=86">
-<link rel="stylesheet" href="/guides.css?v=2">
+<link rel="stylesheet" href="/guides.css?v=3">
 <script src="/guide-demo.js?v=1" defer></script>
 </head>
 <body>
@@ -47,7 +47,7 @@
   <p class="guide-crumb"><a href="/">Mojito</a> / Privacy</p>
   <h1 class="guide-title">Mojito and your privacy</h1>
   <p class="guide-sub">Mojito reads your keystrokes. Here’s every permission it asks for, everything it sends, and everything it keeps, checked against its code.</p>
-  <p class="guide-byline"><img src="/avatar.jpg" alt="" width="22" height="22"><span>By <a href="https://wells.ee">Wells Riley</a> of Wells Workshop, maker of <a href="/">Mojito</a></span><span class="sep">·</span><span>Updated <time datetime="2026-12-12">December 12, 2026</time></span><span class="sep">·</span><span>Checked against Mojito 1.11.0</span></p>
+  <p class="guide-byline"><img src="/avatar.jpg" alt="" width="22" height="22"><span>By <a href="https://wells.ee">Wells Riley</a> of Wells Workshop, maker of <a href="/">Mojito</a></span><span class="sep">·</span><span>Updated <time datetime="2027-01-01">January 1, 2027</time></span><span class="sep">·</span><span>Checked against Mojito 1.11.0</span></p>
 
   <h2>Is Mojito safe to give keystroke access?</h2>
   <p><a href="/">Mojito</a> watches for shortcodes like <code>:tada:</code> on your Mac. What you type isn’t saved or sent anywhere, except <strong>GIF search words</strong>, which go to KLIPY. It never opens in password fields, and it’s <a href="https://github.com/wr/mojito">open source</a>.</p>
@@ -65,14 +65,16 @@
   </table>
   </div>
 
-  <h2>Why does Mojito need Accessibility and Input Monitoring?</h2>
+  <h2>Why does Mojito need System &amp; App Protection Override and Input Monitoring?</h2>
+  <p>System &amp; App Protection Override lets Mojito find your cursor and insert the emoji. It’s the same access under a new name. macOS called it Accessibility through version 26 and Device Control and Data Access in 27.0 to 27.2. Input Monitoring is a separate permission that lets Mojito spot a shortcode.</p>
+  <p>On macOS 27.3 or later, pick <strong>“Override System Protections”</strong>. Mojito won’t work if you pick “Choose Apps”.</p>
   <h3>Input Monitoring: seeing the shortcode</h3>
   <ul>
     <li><strong>Watches for</strong> <code>:</code>, <code>::</code>, <code>:::</code>, or <code>:)</code>. Ignores <kbd>⌘</kbd>, <kbd>⌃</kbd>, and <kbd>⌥</kbd> combinations, except <kbd>⌘</kbd> <kbd>Z</kbd>.</li>
     <li><strong>Holds only</strong> the shortcode you’re typing (until you insert or cancel) and the current word (until a space or a second’s pause), in memory.</li>
     <li><strong>Can swallow keys</strong>, so <kbd>Return</kbd> and the arrows drive the open picker. Never in excluded apps; the hook is removed while paused.</li>
   </ul>
-  <h3>Accessibility: finding your cursor and inserting the emoji</h3>
+  <h3>System &amp; App Protection Override: finding your cursor and inserting the emoji</h3>
   <ul>
     <li><strong>Find your cursor</strong>, reading only the one character before it, not your document.</li>
     <li><strong>Check the field type</strong>, to stay out of password fields.</li>
@@ -81,7 +83,7 @@
   </ul>
   <h3>Everything else</h3>
   <ul>
-    <li><strong>Automation, Arc only:</strong> Arc hides its address bar from Accessibility, so Mojito asks Arc for the tab’s address with AppleScript. macOS asks you first.</li>
+    <li><strong>Automation, Arc only:</strong> Even with System &amp; App Protection Override, Mojito can’t read Arc’s address bar, so it asks Arc for the tab’s address with AppleScript. macOS asks you first.</li>
     <li><strong>Never requested:</strong> Screen Recording, Full Disk Access, camera, microphone, location, or contacts.</li>
   </ul>
 
@@ -241,7 +243,7 @@
    "headline": "Mojito and your privacy",
    "image": "https://mojito.wells.ee/og/privacy.png",
    "datePublished": "2026-10-05",
-   "dateModified": "2026-12-12",
+   "dateModified": "2027-01-01",
    "author": {"@type": "Person", "name": "Wells Riley", "url": "https://wells.ee", "worksFor": {"@id": "https://wells.ee/#org"}},
    "publisher": {"@id": "https://wells.ee/#org"},
    "mainEntityOfPage": "https://mojito.wells.ee/privacy/"
