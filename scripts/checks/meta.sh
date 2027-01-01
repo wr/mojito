@@ -127,11 +127,19 @@ for page in $(git ls-files '*/index.html' | grep -v '^node_modules/'); do
 done
 
 # Sitemap: no noindex pages, and lastmod matches the page's own modified date.
+# Flattened to one "loc lastmod" line per <url>, however the XML is formatted.
+SITEMAP="$(python3 - <<'PY'
+import xml.etree.ElementTree as ET
+ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+for url in ET.parse("sitemap.xml").getroot().iter(ns + "url"):
+    print(url.findtext(ns + "loc", "").strip(), url.findtext(ns + "lastmod", "-").strip())
+PY
+)"
 for page in stats.html $(git ls-files '*/index.html' | grep -v '^node_modules/'); do
   slug="${page%/index.html}"
   loc="https://mojito.wells.ee/$slug/"
   [[ "$page" == stats.html ]] && loc="https://mojito.wells.ee/stats"
-  entry="$(grep -F "<loc>$loc</loc>" sitemap.xml || true)"
+  entry="$(awk -v l="$loc" '$1 == l' <<<"$SITEMAP")"
   HTML="$(cat "$page")"
   if [[ "$(attr_val name robots)" == *noindex* ]]; then
     if [[ -n "$entry" ]]; then
@@ -141,7 +149,7 @@ for page in stats.html $(git ls-files '*/index.html' | grep -v '^node_modules/')
     continue
   fi
   modified="$(attr_val property article:modified_time || true)"
-  if [[ -n "$entry" && -n "$modified" && "$entry" != *"<lastmod>$modified</lastmod>"* ]]; then
+  if [[ -n "$entry" && -n "$modified" && "$entry" != "$loc $modified" ]]; then
     red "  sitemap.xml lastmod for $loc should be $modified"
     fail=1
   fi
